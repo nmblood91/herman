@@ -23,6 +23,24 @@ there where you need more.
   [SENSOR_WIRING.md](SENSOR_WIRING.md))
 - A computer with [Raspberry Pi Imager](https://www.raspberrypi.com/software/)
 
+### Pi header
+
+Pair 1 is the end farthest from the USB ports. Count along the outer row.
+
+```
+           inner (odd)    outer (even, board edge)
+pair  1:   1  3.3V hub    2  5V   ← Pico cable
+pair  2:   3  SDA hub     4  5V   ← Pico cable
+pair  3:   5  SCL hub     6  GND  ← Pico cable
+pair  4:   7  —           8  TX   ← Pico cable
+pair  5:   9  GND hub    10  RX   ← Pico cable
+pair  6:  11  —          12  —
+pair  7:  13  —          14  —
+pair  8:  15  —          16  —
+pair  9:  17  —          18  —
+pair 10:  19  LED DATA   20  LED GND  ← strip
+```
+
 Wire the hardware before step 5 if you can. The installer reads the sensors
 and reports what it cannot find. Re-running it later is safe.
 
