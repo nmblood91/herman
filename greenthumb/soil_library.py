@@ -74,9 +74,10 @@ LIBRARY: tuple[LibrarySoil, ...] = (
             "lettuce, spinach, kale, basil, parsley, mint, cilantro; ferns, "
             "calatheas, peace lilies, begonias, fittonia."
         ),
-        # Measured on the reference build, 2026-10-26: 887-889 over three
-        # runs on a soaked and drained Bell Pepper pot, saved as 890.
-        field_capacity_raw=890,
+        # Set 2026-12-01, replacing the 890 measured on the reference build on
+        # 2026-10-26 (887-889 over three runs on a soaked and drained Bell
+        # Pepper pot).
+        field_capacity_raw=1000,
     ),
     LibrarySoil(
         name="Fast-Draining Mix",
@@ -91,6 +92,8 @@ LIBRARY: tuple[LibrarySoil, ...] = (
             "For: echeveria, aloe vera, jade, haworthia, cacti; snake plants, "
             "ZZ plants, ponytail palms; rosemary, thyme, lavender, oregano."
         ),
+        # Set 2026-12-01 on the reference build.
+        field_capacity_raw=950,
     ),
     LibrarySoil(
         name="Ultra-Coarse Epiphytic Mix",
@@ -107,6 +110,8 @@ LIBRARY: tuple[LibrarySoil, ...] = (
             "anthuriums, monsteras, philodendrons, syngoniums; Christmas and "
             "Thanksgiving cactus, hoyas, staghorn ferns, tillandsia."
         ),
+        # Set 2026-12-01 on the reference build.
+        field_capacity_raw=950,
     ),
 )
 

@@ -333,7 +333,9 @@ path = temp_state()
 soil_library.install(path=path)
 
 # With no wilting point yet, a probe in open air is the floor: soil never
-# reads below it.
+# reads below it. A refused figure leaves whatever was there, which may be the
+# shipped default.
+installed = state.load_soils(path)["Fast-Draining Mix"].get("field_capacity_raw")
 for raw, why in (
     (settings.moisture_raw_dry, "the air reading itself"),
     (0, "zero"),
@@ -344,7 +346,7 @@ for raw, why in (
         pass
     else:
         raise AssertionError(f"accepted {why}: {raw}")
-    assert state.load_soils(path)["Fast-Draining Mix"].get("field_capacity_raw") is None, raw
+    assert state.load_soils(path)["Fast-Draining Mix"].get("field_capacity_raw") == installed, raw
 
 # With one, field capacity has to clear it by a usable span, or every pot on
 # the soil profile reads -1.
