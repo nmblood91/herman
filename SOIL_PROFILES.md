@@ -156,6 +156,11 @@ in the Soil Profile Editor with that pot's probe selected. It replaces the
 default for every pot using that soil profile. The reading can also be typed in
 if you already know it, for example after reinstalling.
 
+If one probe reads the same soaked mix differently from the rest, give that
+pot **its own field capacity reading** on its card on the Plants tab, under
+Soil Profile. Type the reading in or press **Measure in this pot**. Only that
+pot uses it, and it is cleared if the pot is given a different soil profile.
+
 **Wilting point is worked out, not measured.** The planter takes each probe's
 air reading as 0% water and its field capacity reading as the mix's field
 capacity %, and places wilting point the same fraction of the way up as the

@@ -35,9 +35,11 @@ from greenthumb.hardware.led_strip import pixel_count
 from greenthumb.hardware.pump import PumpController
 from greenthumb import sweep
 from greenthumb.hardware.soil_sensors import (
+    MIN_CALIBRATION_SPAN,
     SoilSensorHub,
     calibrate,
     measure_endpoint,
+    scale_for,
     unavailable_sample,
     wilting_point_for,
 )
@@ -337,12 +339,13 @@ class GreenThumbAutomation:
     def _sync_scales(self) -> None:
         """Hand the hub both ends of each pot's scale.
 
-        The top is the pot's soil profile's field capacity reading. The bottom
-        is its soil profile's wilting point reading if it has one, otherwise an
-        estimate from that field capacity, the pot's probe's air reading and
-        the soil's % figures (soil_sensors.wilting_point_for). Both are looked
-        up live: a pot stores neither, so a soil profile's new reading reaches
-        every pot using it at once.
+        The top is the pot's own field capacity reading if it has one,
+        otherwise its soil profile's. The bottom is its soil profile's wilting
+        point reading if it has one, otherwise an estimate from that field
+        capacity, the pot's probe's air reading and the soil's % figures; a pot
+        with its own field capacity prefers the estimate (soil_sensors.
+        scale_for). The soil profile's readings are looked up live, so a new
+        one reaches every pot using it at once, apart from a pot with its own.
 
         The hub reads raw counts and knows nothing about soils or plants, so it
         is given plain address-to-count maps. Called after every write that can
@@ -355,11 +358,16 @@ class GreenThumbAutomation:
         for plant in self.plants:
             address = plant.sensor_address
             soil = self._soil_entry(plant, soils)
-            top = soil.get("field_capacity_raw")
-            if isinstance(top, bool) or not isinstance(top, (int, float)):
+            # A pot with no soil profile has no scale, own reading or not: the
+            # % figures and the meaning of the reading both come from the mix.
+            if not soil:
                 continue
-            capacity[address] = int(top)
-            bottom = wilting_point_for(soil, int(top), self.sensor_hub.dry_for(address))
+            top, bottom = scale_for(
+                soil, plant.field_capacity_raw, self.sensor_hub.dry_for(address)
+            )
+            if top is None:
+                continue
+            capacity[address] = top
             if bottom is not None:
                 wilting[address] = bottom
         self.sensor_hub.field_capacity = capacity
@@ -386,9 +394,21 @@ class GreenThumbAutomation:
         """"reading" when the soil profile has one, "estimated" or "" for none."""
         if self.sensor_hub.wilting_point.get(plant.sensor_address) is None:
             return ""
-        if self._soil_entry(plant).get("wilting_point_raw") is not None:
+        soil = self._soil_entry(plant)
+        # Mirrors scale_for: a pot with its own field capacity estimates when
+        # the soil profile's % figures allow it, whatever reading it has.
+        if plant.field_capacity_raw is not None and state.available_water_fraction(soil) is not None:
+            return "estimated"
+        if soil.get("wilting_point_raw") is not None:
             return "reading"
         return "estimated"
+
+    def field_capacity_source(self, plant: PlantSpec) -> str:
+        """"pot" for the pot's own reading, "soil" for its soil profile's, ""
+        while it has none."""
+        if self.sensor_hub.field_capacity.get(plant.sensor_address) is None:
+            return ""
+        return "pot" if plant.field_capacity_raw is not None else "soil"
 
     def scale_problem(self, plant: PlantSpec) -> str | None:
         """Why this pot has no moisture reading, or None when it has a scale.
@@ -471,6 +491,17 @@ class GreenThumbAutomation:
                     setattr(plant, text_field, value.strip())
             if isinstance(saved.get("enabled"), bool):
                 plant.enabled = saved["enabled"]
+            # A record carrying field_capacity_source is from the build before
+            # soil profiles held field capacity, which copied the soil's figure
+            # onto every pot as well. Its number is not this pot's own, so it
+            # is left where it is rather than read as an override.
+            own = None if "field_capacity_source" in saved else saved.get("field_capacity_raw")
+            if isinstance(own, int) and not isinstance(own, bool) and own > 0:
+                plant.field_capacity_raw = own
+                measured = saved.get("field_capacity_measured_at")
+                plant.field_capacity_measured_at = measured if isinstance(measured, str) else ""
+            elif own is not None:
+                logger.warning("Ignoring bad field_capacity_raw %r", own)
             planted_at = saved.get("planted_at")
             if isinstance(planted_at, (int, float)) and not isinstance(planted_at, bool) and planted_at > 0:
                 plant.planted_at = int(planted_at)
@@ -660,6 +691,8 @@ class GreenThumbAutomation:
                     "sweep_min_mm": plant.sweep_min_mm,
                     "sweep_max_mm": plant.sweep_max_mm,
                     "soil": plant.soil,
+                    "field_capacity_raw": plant.field_capacity_raw,
+                    "field_capacity_measured_at": plant.field_capacity_measured_at,
                     "profile": plant.profile,
                     "planted_at": plant.planted_at,
                     "light_color": list(plant.light_color),
@@ -1029,7 +1062,7 @@ class GreenThumbAutomation:
 
         # Nothing above raised, so nothing below can leave the pot half saved.
         plant.position_mm = position
-        plant.soil = wanted_soil
+        self._fill_pot(plant, wanted_soil)
         plant.sweep_min_mm, plant.sweep_max_mm = low, high
         plant.watering_mode = mode
         self._persist()
@@ -1044,11 +1077,27 @@ class GreenThumbAutomation:
             "position_mm": plant.position_mm,
             "soil": plant.soil,
             "field_capacity_raw": self.sensor_hub.field_capacity.get(plant.sensor_address),
+            "field_capacity_source": self.field_capacity_source(plant),
             "sweep_min_mm": plant.sweep_min_mm,
             "sweep_max_mm": plant.sweep_max_mm,
             "sweep_span_mm": plant.sweep_max_mm - plant.sweep_min_mm,
             "watering_mode": plant.watering_mode,
         }
+
+    @staticmethod
+    def _fill_pot(plant: PlantSpec, soil: str) -> None:
+        """Set the mix a pot is filled with, dropping its own field capacity
+        reading if the mix is a different one.
+
+        That reading was taken in the old mix, so it says nothing about the
+        new one, and keeping it would read the new soil against the old soil's
+        top. The same mix again keeps it: the name is the same whether the pot
+        was re-saved or the plant profile that prefers it was loaded again.
+        """
+        if soil.casefold() != plant.soil.casefold():
+            plant.field_capacity_raw = None
+            plant.field_capacity_measured_at = ""
+        plant.soil = soil
 
     def _checked_sweep(
         self, plant: PlantSpec, min_mm: object, max_mm: object
@@ -2490,6 +2539,7 @@ class GreenThumbAutomation:
                     "calibrated_dry": "dry" in stored.get(address, {}),
                     "soil": plant.soil if plant else "",
                     "field_capacity_raw": self.sensor_hub.field_capacity.get(address),
+                    "field_capacity_source": self.field_capacity_source(plant) if plant else "",
                     "wilting_point_raw": self.sensor_hub.wilting_point.get(address),
                     "wilting_point_source": self.wilting_point_source(plant) if plant else "",
                     # The pot's scale runs wilting point to field capacity; the
@@ -2538,8 +2588,9 @@ class GreenThumbAutomation:
         per mix beats four nobody got round to taking, and one figure per mix
         is far simpler to explain than one per pot.
 
-        Every pot filled with this mix reads against it at once. Their names
-        are reported, because it changes how those pots read.
+        Every pot filled with this mix reads against it at once, apart from
+        one with a reading of its own. Their names are reported, because it
+        changes how those pots read.
         """
         plant = self.get_plant(plant_id)
         if plant is None:
@@ -2579,8 +2630,90 @@ class GreenThumbAutomation:
         return outcome
 
     def _pots_using(self, soil: str) -> list[str]:
-        """Names of the pots filled with this soil profile."""
-        return [pot.name for pot in self.plants if pot.soil.casefold() == soil.casefold()]
+        """Names of the pots that read against this soil profile's field
+        capacity: filled with it, and without a reading of their own."""
+        return [
+            pot.name for pot in self.plants
+            if pot.soil.casefold() == soil.casefold() and pot.field_capacity_raw is None
+        ]
+
+    def _pot_field_capacity_result(self, plant: PlantSpec) -> dict[str, object]:
+        return {
+            "status": "ok",
+            "plant_id": plant.plant_id,
+            "name": plant.name,
+            "soil": plant.soil,
+            "own_field_capacity_raw": plant.field_capacity_raw,
+            "field_capacity_measured_at": plant.field_capacity_measured_at,
+            "field_capacity_raw": self.sensor_hub.field_capacity.get(plant.sensor_address),
+            "field_capacity_source": self.field_capacity_source(plant),
+            "scale_problem": self.scale_problem(plant),
+        }
+
+    def set_pot_field_capacity(self, plant_id: str, raw: object) -> dict[str, object]:
+        """Type in this pot's own field capacity reading, or None to go back to
+        its soil profile's.
+
+        Refused below this probe's air reading plus MIN_CALIBRATION_SPAN, the
+        same floor a measurement has to clear: anything closer reads a few
+        counts of noise as whole water levels, or is the probe still in air.
+        """
+        plant = self._plant_or_error(plant_id)
+        if raw is None:
+            plant.field_capacity_raw = None
+            plant.field_capacity_measured_at = ""
+        else:
+            if not plant.soil:
+                raise ValueError(
+                    "Set this pot's soil profile first: its own field capacity "
+                    "is a reading in that mix."
+                )
+            if isinstance(raw, bool):
+                raise ValueError("Field capacity must be a whole number")
+            try:
+                number = float(raw)
+            except (TypeError, ValueError):
+                raise ValueError("Field capacity must be a whole number") from None
+            if not math.isfinite(number):
+                raise ValueError("Field capacity must be a whole number")
+            value = round(number)
+            dry = self.sensor_hub.dry_for(plant.sensor_address)
+            floor = dry + MIN_CALIBRATION_SPAN
+            if value < floor:
+                raise ValueError(
+                    f"{value} is too low: it has to read at least "
+                    f"{MIN_CALIBRATION_SPAN} above this probe's air reading of "
+                    f"{dry}, so {floor} or more."
+                )
+            plant.field_capacity_raw = value
+            plant.field_capacity_measured_at = ""
+        self._persist()
+        self._sync_scales()
+        return self._pot_field_capacity_result(plant)
+
+    def measure_pot_field_capacity(self, plant_id: str, seconds: int = 20) -> dict[str, object]:
+        """Measure this pot's own field capacity with its own probe.
+
+        The pot's mix should be soaked through and left to drain for a day,
+        exactly as for a soil profile's. The figure is kept on this pot only;
+        the soil profile and the other pots filled with it are left alone.
+        """
+        plant = self._plant_or_error(plant_id)
+        if not plant.soil:
+            raise ValueError(
+                "Set this pot's soil profile first: its own field capacity is a "
+                "reading in that mix."
+            )
+        outcome = self._capture_field_capacity(plant, seconds)
+        outcome["measured_with"] = plant.name
+        if not outcome.get("written"):
+            return outcome
+        plant.field_capacity_raw = int(outcome["value"])
+        plant.field_capacity_measured_at = datetime.now().isoformat(timespec="seconds")
+        self._persist()
+        self._sync_scales()
+        logger.info("Field capacity for %s is %s, its own", plant.name, outcome["value"])
+        return {**outcome, **self._pot_field_capacity_result(plant)}
 
     def calibrate_soil_wilting_point(
         self, soil_name: str, plant_id: str, seconds: int = 20
@@ -3543,7 +3676,7 @@ class GreenThumbAutomation:
                 )
             else:
                 plant.preferred_soil = soil_key
-                plant.soil = soil_key
+                self._fill_pot(plant, soil_key)
 
         self._persist()
         self._sync_scales()

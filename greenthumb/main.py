@@ -14,6 +14,7 @@ from fastapi.responses import JSONResponse, Response, StreamingResponse
 from greenthumb.config import settings
 from greenthumb.hardware.camera import CameraStream, MJPEG_CONTENT_TYPE, mjpeg_stream
 from greenthumb.hardware.lighting import DEFAULT_RAINBOW_SPEED
+from greenthumb.hardware.soil_sensors import MIN_CALIBRATION_SPAN
 from greenthumb.logging_setup import log_event, read_recent_logs, setup_logging
 from greenthumb import firmware_info, system_clock, system_hostname, system_power, version
 from greenthumb.plants import sweep_edge_limits, zone_for
@@ -600,6 +601,14 @@ def list_plants() -> list[dict[str, object]]:
             "profile": plant.profile,
             **care_fields(plant),
             "soil": plant.soil,
+            # The pot's own field capacity reading, None while it uses its
+            # soil profile's; "" for measured_at means typed in.
+            "own_field_capacity_raw": plant.field_capacity_raw,
+            "field_capacity_measured_at": plant.field_capacity_measured_at,
+            # Air reading plus the span the planter insists on, for the card's
+            # input to say what it will accept before a save is refused.
+            "field_capacity_floor": automation.sensor_hub.dry_for(plant.sensor_address)
+            + MIN_CALIBRATION_SPAN,
             "led_start_index": plant.led_start_index,
             "led_end_index": plant.led_end_index,
             "light_color": list(plant.light_color),
@@ -807,6 +816,39 @@ def save_pot(plant_id: str, payload: dict[str, object] = Body(default_factory=di
         f"Saved {result['name']}'s pot: {result['position_mm']} mm, "
         f"soil {result['soil'] or 'unset'}, {result['watering_mode']} watering"
     )
+    return result
+
+
+@app.post(f"{settings.api_prefix}/plants/{{plant_id}}/field-capacity")
+def set_pot_field_capacity(
+    plant_id: str, payload: dict[str, object] = Body(default_factory=dict)
+) -> dict[str, object]:
+    """Type in this pot's own field capacity reading: {"raw": 950}.
+
+    {"raw": null} drops it, and the pot goes back to its soil profile's.
+    """
+    if "raw" not in payload:
+        raise ValueError('Expected {"raw": <reading>} or {"raw": null}')
+    result = automation.set_pot_field_capacity(plant_id, payload["raw"])
+    if result["own_field_capacity_raw"] is None:
+        log_event(f"{result['name']} uses its soil profile's field capacity again")
+    else:
+        log_event(f"{result['name']}'s own field capacity set to {result['own_field_capacity_raw']} by hand")
+    return result
+
+
+@app.post(f"{settings.api_prefix}/plants/{{plant_id}}/field-capacity/measure")
+def measure_pot_field_capacity(
+    plant_id: str, payload: dict[str, object] = Body(default_factory=dict)
+) -> dict[str, object]:
+    """Measure this pot's own field capacity with its own probe: {"seconds": 20}."""
+    result = automation.measure_pot_field_capacity(
+        plant_id, int(payload.get("seconds", 20) or 20)
+    )
+    if result.get("written"):
+        log_event(f"{result['measured_with']}'s own field capacity measured at {result['value']}")
+    else:
+        log_event(f"Field capacity for {plant_id} not stored: {result.get('reason')}")
     return result
 
 

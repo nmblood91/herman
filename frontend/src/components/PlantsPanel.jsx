@@ -3,6 +3,7 @@ import { API_BASE } from '../api'
 import { describeLighting, useClock24h } from '../time'
 import { cardTitle } from '../potLabel'
 import { groupByCategory } from '../profileGroups'
+import { PotFieldCapacity } from './PotFieldCapacity'
 import { PotLightColor } from './PotLightColor'
 import { OnOff } from './Segmented'
 
@@ -237,16 +238,15 @@ const describeSoil = (soil, name) => {
       </>
     )
   }
-  // The two sensor readings, since those are what the pot is read against.
-  // Wilting point is estimated when the soil profile has no reading of its own.
-  const capacity = soil.field_capacity_raw
+  // Wilting point is estimated when the soil profile has no reading of its
+  // own. Field capacity is said under it by PotFieldCapacity, since a pot can
+  // have its own.
   const wilting =
     soil.wilting_point_raw ??
     (soil.wilting_fraction != null ? 'estimated' : 'not set')
   return (
     <>
-      <strong>{soil.name}</strong> — field capacity reading{' '}
-      {capacity ?? 'not set'}, wilting point reading {wilting}.
+      <strong>{soil.name}</strong> — wilting point reading {wilting}.
     </>
   )
 }
@@ -619,6 +619,16 @@ export function PlantsPanel({
                         <p className="field-hint">
                           {describeSoil(soilList.find((soil) => soil.name === draft.soil), draft.soil)}
                         </p>
+                        {/* Only once the soil choice is saved: the pot's own
+                            reading belongs to the mix on the planter, and a
+                            change still on its way would clear it. */}
+                        {plant.soil === draft.soil && (
+                          <PotFieldCapacity
+                            plant={plant}
+                            soil={soilList.find((soil) => soil.name === plant.soil)}
+                            onSaved={onRefresh}
+                          />
+                        )}
                         {/* The plant asked for a different mix: say so, with
                             a way to switch rather than only a complaint. */}
                         {plant.preferred_soil && plant.preferred_soil !== draft.soil && (

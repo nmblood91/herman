@@ -373,6 +373,35 @@ def wilting_point_for(soil: dict | None, capacity_raw: int | None, dry_raw: int)
         return None
     return round(dry_raw + (int(capacity_raw) - dry_raw) * fraction)
 
+
+def scale_for(
+    soil: dict | None, own_capacity: int | None, dry_raw: int
+) -> tuple[int | None, int | None]:
+    """(field capacity, wilting point) readings for one pot; either may be None.
+
+    Field capacity is the pot's own reading when it has one, otherwise its soil
+    profile's. With its own, wilting point is estimated from that and this
+    probe's air reading before the soil profile's wilting point reading is
+    used: the pot has its own figure because its probe reads differently, and
+    the soil profile's reading was taken on some other probe. The soil
+    profile's is the fallback when there are no % figures to estimate with.
+    """
+    soil = soil if isinstance(soil, dict) else {}
+    if own_capacity is not None:
+        capacity = int(own_capacity)
+        estimate = wilting_point_for(
+            {key: value for key, value in soil.items() if key != "wilting_point_raw"},
+            capacity,
+            dry_raw,
+        )
+        if estimate is not None:
+            return capacity, estimate
+        return capacity, wilting_point_for(soil, capacity, dry_raw)
+    top = soil.get("field_capacity_raw")
+    if isinstance(top, bool) or not isinstance(top, (int, float)):
+        return None, None
+    return int(top), wilting_point_for(soil, int(top), dry_raw)
+
 # Quality thresholds for a sampling run, both relative to the reading itself.
 #
 # An absolute count does not work here: sensor noise scales with the value, so
@@ -633,7 +662,12 @@ def _print_calibration(hub: SoilSensorHub, state_path=None) -> int:
             else:
                 width = "none" if wilting is None else "too narrow"
             entry = plants.get(address) or {}
-            origin = f"soil {entry.get('soil') or '?'!r}"
+            if hub.field_capacity.get(address) is not None and isinstance(
+                entry.get("field_capacity_raw"), int
+            ) and "field_capacity_source" not in entry:
+                origin = f"this pot, in soil {entry.get('soil') or '?'!r}"
+            else:
+                origin = f"soil {entry.get('soil') or '?'!r}"
 
         print(
             f"{label_for(address, state_path=state_path):<20} {dry:>6} "
@@ -719,11 +753,15 @@ if __name__ == "__main__":
     for plant in stored_plants:
         address = plant["sensor_address"]
         soil = soils.get(str(plant.get("soil") or "").casefold()) or {}
-        top = soil.get("field_capacity_raw")
-        if isinstance(top, bool) or not isinstance(top, (int, float)):
+        # Skipped on a record with field_capacity_source, as the service does:
+        # that build copied the soil's figure onto every pot.
+        own = None if "field_capacity_source" in plant else plant.get("field_capacity_raw")
+        if isinstance(own, bool) or not isinstance(own, int):
+            own = None
+        top, wilting = scale_for(soil, own, hub.dry_for(address))
+        if top is None:
             continue
-        hub.field_capacity[address] = int(top)
-        wilting = wilting_point_for(soil, int(top), hub.dry_for(address))
+        hub.field_capacity[address] = top
         if wilting is not None:
             hub.wilting_point[address] = wilting
 

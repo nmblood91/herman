@@ -157,11 +157,9 @@ auto.save_pot(second.plant_id, soil="")
 assert capacity_of(auto, second) is None, "a pot with no soil profile kept a scale"
 print("ok: changing a pot's soil profile changes its scale, and clearing it leaves none")
 
-# A pot has no field capacity of its own any more. A state file from a build
-# that had one must not bring it back.
-assert not hasattr(first, "field_capacity_raw")
-assert not hasattr(auto, "calibrate_plant_field_capacity")
-assert not hasattr(auto, "clear_plant_field_capacity")
+# A pot can have a field capacity of its own again (test_pot_field_capacity),
+# but a state file from the build that copied the soil's figure onto every
+# pot must not turn those copies into overrides.
 legacy = temp_state()
 one = build(legacy)
 one._persist()
@@ -170,7 +168,7 @@ blob["plants"][0].update(field_capacity_raw=915, field_capacity_source="pot")
 state.save_state(blob, legacy)
 again = build(legacy)
 assert again.sensor_hub.field_capacity == {}, again.sensor_hub.field_capacity
-print("ok: there is no per-pot field capacity, and an old state file cannot revive one")
+print("ok: a per-pot field capacity from an old state file is not revived")
 
 # A file written by an older build still carries a per-address "wet". It must
 # not come back into play either.

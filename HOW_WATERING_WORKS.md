@@ -39,7 +39,15 @@ one for each kind of plant — see [SOIL_PROFILES.md](SOIL_PROFILES.md) for the
 recipes. Each comes with a default field capacity reading, so a new planter
 can water straight away. To use your own, type the reading into the **Soil
 Profile Editor** or measure it there with one pot's probe. Every pot using that
-soil profile reads against it.
+soil profile reads against it, unless the pot has its own.
+
+Probes read the same soaked mix a little differently, so a pot can have **its
+own field capacity reading**. Open the pot's card on the Plants tab and, under
+Soil Profile, type the reading in or press **Measure in this pot**. That pot
+then reads against its own reading, and its wilting point is estimated from it.
+**Use soil profile's** goes back to the shared reading. Giving the pot a
+different soil profile clears its own reading, because it was taken in the old
+mix.
 
 Wilting point is worked out for each pot from its field capacity reading, its
 probe's **air reading** (Calibration → Moisture probes), which counts as 0%

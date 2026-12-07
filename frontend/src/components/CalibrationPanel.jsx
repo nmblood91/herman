@@ -277,7 +277,11 @@ export function CalibrationPanel() {
                             ? marked(sensor.wilting_point_raw, 'estimated')
                             : sensor.wilting_point_raw}
                         </td>
-                        <td className="number">{sensor.field_capacity_raw}</td>
+                        <td className="number">
+                          {sensor.field_capacity_source === 'pot'
+                            ? marked(sensor.field_capacity_raw, 'this pot')
+                            : sensor.field_capacity_raw}
+                        </td>
                         <td className="number">
                           {sensor.field_capacity_raw - sensor.wilting_point_raw}
                         </td>

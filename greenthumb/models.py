@@ -38,9 +38,17 @@ class PlantSpec:
     # rest of them for that reason: the mix is physically in the pot, so
     # loading a plant profile leaves it alone.
     soil: str = ""
-    # No field capacity of its own: a pot reads against its soil profile's
-    # readings, looked up live (GreenThumbAutomation._sync_scales).
+    # This pot's own field capacity reading, or None to use its soil profile's,
+    # which is looked up live (GreenThumbAutomation._sync_scales). Probes of
+    # the same kind still read a soaked pot of the same mix differently, so a
+    # figure taken on one probe can sit well off on another; this is where the
+    # pot's own probe gets its own figure.
     #
+    # Taken in this pot's mix, so it goes when the pot is given a different
+    # soil profile: a reading in coir says nothing about cactus mix.
+    field_capacity_raw: int | None = None
+    # When it was measured on this probe, or "" for a figure typed in.
+    field_capacity_measured_at: str = ""
     # How the dose is laid down. "point" empties it at position_mm, which suits
     # a small pot. "sweep" walks the nozzle between the two bounds below for
     # the length of the dose, so a wide pot is watered across its width instead
