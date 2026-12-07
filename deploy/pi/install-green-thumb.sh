@@ -14,20 +14,23 @@ if [ "$ARCH" != "arm64" ]; then
 fi
 
 # Which motion board drives the gantry. The planter is built around the SKR
-# Pico, on the Pi's GPIO UART, so a fresh install sets up for that. The USB
-# boards are still supported and are named once:
+# Pico, on the Pi's GPIO UART, and every run sets up for it unless told
+# otherwise. The USB boards are still supported, named on every run:
 #
 #   sudo bash install-green-thumb.sh --board skr-mini-e3
 #
-# The choice is remembered, so a later plain re-run keeps it. A Pi installed
-# before the board was remembered has a printer.cfg and no record, and was a
-# Mini E3; it stays one rather than being switched to the UART unasked.
+# The board is recorded, but only so a change of board can be noticed below
+# (the motor direction override and test pass are for the old one). It is not
+# reused as the default: a Pi left on a USB board after the hardware moved to
+# the Pico could never find the board, with nothing saying why. A Pi installed
+# before the board was recorded has a printer.cfg and no record, and was a
+# Mini E3.
 BOARD_FILE=/home/pi/printer_data/motion-board
 SAVED_BOARD=$(cat "$BOARD_FILE" 2>/dev/null || true)
 if [ -z "$SAVED_BOARD" ] && [ -f /home/pi/printer_data/config/printer.cfg ]; then
   SAVED_BOARD=skr-mini-e3
 fi
-BOARD=${SAVED_BOARD:-skr-pico}
+BOARD=skr-pico
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --board)

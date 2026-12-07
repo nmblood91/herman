@@ -190,10 +190,10 @@ sudo bash /opt/greenthumb/deploy/pi/install-green-thumb.sh
 sudo reboot
 ```
 
-The Pico is the board the installer sets up for unless told otherwise. A Pi
-that was installed for a USB board stays on it: the installer remembers the
-board, and a plain re-run keeps it. Pass `--board skr-pico` once to move that
-Pi over. For the Pico it:
+The installer always sets up for the Pico unless told otherwise, including on a
+Pi that was installed for a USB board: a plain run moves it to the Pico. The
+USB board needs `--board skr-mini-e3`
+on every run. For the Pico it:
 
 - writes `enable_uart=1` and `dtoverlay=disable-bt` to `config.txt`
 - removes the serial console from `cmdline.txt`
@@ -230,8 +230,7 @@ the test on the Calibration tab has been run again.
 3. Load the Pi with the four-`yes` loop for a minute (see
    [pi/PI3A_RESET_HANDOFF.md](pi/PI3A_RESET_HANDOFF.md)), then check
    `get_throttled` again.
-4. Run the installer and reboot. On a Pi that has been running a USB board,
-   add `--board skr-pico`.
+4. Run the installer and reboot.
 5. Check `sudo systemctl status klipper`. The app's status bar should show the
    motion board connected.
 6. Run the motor direction test on the Calibration tab, then home.
