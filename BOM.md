@@ -182,8 +182,9 @@ pixel, so it is 20 pixels. WS2815 and GS8208 are also supported and are one
 pixel per LED, so 60. All three are 12 V; no 5 V chip is
 offered, since sixty 5 V pixels would pull about 3.6 A on top of the Pi.
 
-Strip power comes off the same 12 V supply, and its data line runs straight
-from the Pi with no level shifter.
+Strip power comes off the same 12 V supply, and its data line comes from the
+SKR Pico's RGB header, which the board already buffers to 5 V, so no level
+shifter is needed.
 
 ## Power and electronics
 

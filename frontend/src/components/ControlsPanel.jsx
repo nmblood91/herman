@@ -542,9 +542,9 @@ export function ControlsPanel({
             </div>
           )}
 
-          {lighting && lighting.spi_ready === false && (
+          {lighting && lighting.ready === false && (
             <p className="field-hint warning">
-              LED output unavailable, SPI did not open
+              LED strip unreachable through the motion board
               {lighting.error ? `: ${lighting.error}` : ''}
             </p>
           )}

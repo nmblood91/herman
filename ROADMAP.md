@@ -182,7 +182,7 @@ device altogether, but memory no longer forces it.
 
 **Nothing on this unit encodes video**, which is what makes 512 MB a
 comfortable budget rather than a tight one. The load is four I2C reads a minute,
-an SPI write per LED update, a Klipper host loop, and a web API nobody is
+a few LED commands through Klipper, a Klipper host loop, and a web API nobody is
 usually looking at. The one thing that ever threatened the figure was a camera,
 and there is no camera.
 
@@ -211,35 +211,27 @@ What the host actually has to provide:
 2. **Hardware I2C with a settable slow clock.** 50 kHz, set by
    `dtparam=i2c_arm_baudrate` on a Pi. Driven by bus capacitance, not by the
    sensors - see [SENSOR_WIRING.md](../SENSOR_WIRING.md).
-3. **Hardware SPI that can hit two specific rates**, roughly 2.4 MHz and
-   3.2 MHz. This is the constraint nobody expects and it is written up in
-   `greenthumb/hardware/led_strip.py`; the short version is that the LED
-   waveform is built out of SPI bits, so the achievable clock decides whether
-   the strip works, and the two supported chip families need rates in windows
-   that barely touch.
-4. **WiFi**, there being no Ethernet in the chassis plan.
-5. **A UART on the header** for the SKR Pico's link, on the cable that also
+3. **WiFi**, there being no Ethernet in the chassis plan.
+4. **A UART on the header** for the SKR Pico's link, on the cable that also
    carries the Pi's power — see [deploy/SKR_PICO.md](deploy/SKR_PICO.md).
 
-Requirement 3 is the one that eliminates whole categories, because `spidev`
-silently substitutes the nearest rate its driver supports. A host that cannot
-land in those windows fails as "the strip looks wrong", with nothing in the
-code detecting it.
+The LED strip used to add a fourth: hardware SPI at two specific rates, since
+the waveform was built out of SPI bits on the Pi. The strip now runs off the
+SKR Pico's RGB header through Klipper, so the host needs nothing for it.
 
 **Other ARM SBCs** - Orange Pi Zero 2W, Radxa Zero 3W, NanoPi - are the only
 genuine like-for-like. Klipper on Armbian is well-trodden, so that is not the
 blocker it is assumed to be. But they run $20-35, which is not cheaper than a
 $30 A+, and every Pi-specific line in `deploy/pi/install-green-thumb.sh`
 becomes per-vendor device-tree work: `raspi-config nonint do_i2c`,
-`/boot/firmware/config.txt`, the I2C baudrate parameter, the module loads. Then
-the SPI windows need re-verifying on unfamiliar silicon. More work, no saving,
+`/boot/firmware/config.txt`, the I2C baudrate parameter, the module loads. More work, no saving,
 community OS images, and no availability guarantee.
 
 **An x86 thin client or mini PC** - Wyse 3040, HP t620, a used NUC - is $20-40,
 far more capable, has first-class Debian and better longevity than any SBC.
-It has no GPIO, no I2C and no SPI, and USB bridges do not rescue it: a USB-SPI
-adapter adds millisecond jitter to a protocol needing microsecond precision and
-continuous streaming. The LED strip alone disqualifies this category.
+It has no GPIO and no I2C on a header. A USB-I2C bridge could reach the soil
+sensors, but the slow-clock, long-bus setup in SENSOR_WIRING.md would need
+proving again on it, and the SKR's UART link would become USB.
 
 **A microcontroller with no Linux at all**, an ESP32-S3 at $5-8, is the real
 cost floor. It also means dropping Klipper, and with half a megabyte of RAM

@@ -3,8 +3,9 @@
     python tests/run_all.py
 
 Each module is a plain script of asserts rather than a pytest suite, so the
-project needs no test dependency on the Pi. They stub smbus2 and spidev, so they
-run on a development machine with no hardware attached.
+project needs no test dependency on the Pi. They stub smbus2 (and spidev, a
+leftover from when the LEDs used SPI), so they run on a development machine
+with no hardware attached.
 """
 
 import subprocess

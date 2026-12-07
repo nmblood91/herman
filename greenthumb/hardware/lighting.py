@@ -8,7 +8,13 @@ from typing import Literal
 
 from greenthumb.care import DEFAULT_LIGHT_BRIGHTNESS, DEFAULT_LIGHT_COLOR
 
-from greenthumb.hardware.led_strip import CHIPS, DEFAULT_CHIP, AddressableStrip, pixel_count
+from greenthumb.hardware.led_strip import (
+    CHIPS,
+    DEFAULT_CHIP,
+    RESYNC_SECONDS,
+    KlipperStrip,
+    pixel_count,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -36,7 +42,12 @@ class Zone:
     manual_color: tuple[int, int, int] = DEFAULT_LIGHT_COLOR
     manual_brightness: int = DEFAULT_LIGHT_BRIGHTNESS
 
-FRAME_INTERVAL = 1 / 30
+# Five frames a second while the rainbow runs. Each frame is a SET_LED per
+# changed pixel through Klipper (20 on the WS2811 strip, so 100 commands a
+# second), which is light work for Klipper and the UART but not free, and it
+# shares Klipper with the gantry. Static modes only send when something
+# changes, and every RESYNC_SECONDS in case Klipper restarted.
+FRAME_INTERVAL = 1 / 5
 IDLE_INTERVAL = 0.5
 
 
@@ -53,10 +64,12 @@ def color_wheel(position: int) -> tuple[int, int, int]:
 
 # Rainbow speed is 0-100. 0 holds the rainbow still where it is; 1-100 is
 # mapped onto the time one full trip round the color wheel takes: two minutes
-# at 1, two seconds at 100. Exponential, so each step of the slider feels like
+# at 1, twenty seconds at 100. Not faster: at five frames a second, twenty
+# seconds is already a hundredth of the wheel a frame, and much more than
+# that shows as steps. Exponential, so each step of the slider feels like
 # the same change whether it is slow or fast.
 SLOWEST_CYCLE_SECONDS = 120.0
-FASTEST_CYCLE_SECONDS = 2.0
+FASTEST_CYCLE_SECONDS = 20.0
 PAUSED_RAINBOW_SPEED = 0
 
 
@@ -87,8 +100,8 @@ DEFAULT_MODE = "schedule"
 DEFAULT_COLOR = DEFAULT_LIGHT_COLOR
 DEFAULT_BRIGHTNESS = DEFAULT_LIGHT_BRIGHTNESS
 DEFAULT_MANUAL_SCOPE = "all"
-# About 4 s a cycle, the speed the rainbow ran at before it had a setting.
-DEFAULT_RAINBOW_SPEED = 82
+# About 40 s a cycle, a gentle drift at five frames a second.
+DEFAULT_RAINBOW_SPEED = 62
 
 
 class LedController:
@@ -97,11 +110,10 @@ class LedController:
     def __init__(
         self,
         led_count: int | None = None,
-        strip: AddressableStrip | None = None,
+        strip: KlipperStrip | None = None,
         chip: str = DEFAULT_CHIP,
         color_order: str | None = None,
-        spi_bus: int = 0,
-        spi_device: int = 0,
+        klipper: object | None = None,
     ) -> None:
         # A count given here is fixed (LED_COUNT in .env, or a test). Without
         # one, the count follows the chip on the standard one-meter strip, and
@@ -112,8 +124,9 @@ class LedController:
         self.brightness = DEFAULT_BRIGHTNESS
         self.rainbow_speed = DEFAULT_RAINBOW_SPEED
         self.manual_scope = DEFAULT_MANUAL_SCOPE
-        self.strip = strip if strip is not None else AddressableStrip(
-            bus=spi_bus, device=spi_device, chip=chip, color_order=color_order
+        # The strip hangs off the motion board, so frames go through Klipper.
+        self.strip = strip if strip is not None else KlipperStrip(
+            klipper, chip=chip, color_order=color_order
         )
         self.led_count = self._count_for(getattr(self.strip, "chip", chip))
 
@@ -122,6 +135,7 @@ class LedController:
         # frame.
         self._rainbow_offset = 0.0
         self._last_frame: list[tuple[int, int, int]] | None = None
+        self._last_sent_at = 0.0
         self._wake = threading.Event()
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
@@ -168,10 +182,14 @@ class LedController:
 
     def _render(self) -> None:
         frame = self._build_frame()
-        if frame == self._last_frame:
+        # An unchanged frame still goes now and then: Klipper forgets the
+        # strip when it restarts, and a static mode would leave it dark.
+        stale = time.monotonic() - self._last_sent_at >= RESYNC_SECONDS
+        if frame == self._last_frame and not stale:
             return
         if self.strip.show(frame):
             self._last_frame = frame
+            self._last_sent_at = time.monotonic()
 
     def _build_frame(self) -> list[tuple[int, int, int]]:
         if self.mode == "schedule":
@@ -306,6 +324,6 @@ class LedController:
             "color_order_options": list(VALID_COLOR_ORDERS),
             # Whether frames can be sent, not whether a strip is listening: the
             # data line is write-only, so an attached strip is not detectable.
-            "spi_ready": self.strip.available,
+            "ready": self.strip.available,
             "error": self.strip.error,
         }

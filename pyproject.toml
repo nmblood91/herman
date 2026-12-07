@@ -18,10 +18,9 @@ dependencies = [
   "uvicorn[standard]>=0.30.6",
   "pydantic-settings>=2.4.0",
   "apscheduler>=3.10.4",
-  # Hardware buses: smbus2 for the soil sensors over I2C, spidev for the LED
-  # strip over SPI, both imported by greenthumb.hardware.
+  # The soil sensors' I2C bus, imported by greenthumb.hardware. The LED strip
+  # needs nothing here: it is driven through Klipper.
   "smbus2>=0.4.3",
-  "spidev>=3.6",
 ]
 
 [tool.setuptools]

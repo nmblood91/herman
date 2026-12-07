@@ -85,10 +85,11 @@ them: they already are, and swapping them puts TX on TX. Five
 female-to-female jumpers work as well, wired as in the table.
 
 **The soil-sensor hub's ground goes on pin 9**, not pin 6, which this cable
-takes (see *Wiring the Soil Sensors* in [README.md](README.md)). The hub's 3.3 V (pin 1), SDA and SCL (pins 3 and 5),
-and the LED strip's data and ground (pins 19 and 20) are not affected.
+takes (see *Wiring the Soil Sensors* in [README.md](README.md)). The hub's 3.3 V (pin 1), SDA and SCL (pins 3 and 5)
+are not affected. The LED strip no longer uses the Pi's header at all: it is on
+the Pico's RGB header, below.
 
-### Gantry and pump
+### Gantry, pump and LED strip
 
 The installer writes these pins into `printer.cfg`, from
 [klipper/skr-pico/pins.map](klipper/skr-pico/pins.map):
@@ -98,6 +99,7 @@ The installer writes these pins into `printer.cfg`, from
 | Gantry motor | X | gpio11 step, gpio10 dir, gpio12 enable |
 | Home switch | X-STOP (`IO4 GND 5V`) | gpio4: signal and GND only, leave 5V empty |
 | Pump | HB screw terminal (`IO21 12/24V`) | gpio21 |
+| LED strip data | RGB (`GND IO24 5V`), bottom edge next to Y-STOP | gpio24: data and GND only, leave 5V empty. Buffered to 5V on the board. The strip's 12V comes from the busbar, fused at 2A |
 | 12 V in | POWER | — |
 
 ![SKR Pico pinout](images/skr-pico-pinout.png)
@@ -206,8 +208,8 @@ connection check and asks for the reboot instead.
 
 **Bluetooth is turned off.** On a Pi 3 or 4, the good UART (the PL011) is wired
 to Bluetooth, and the header gets the mini-UART, whose baud rate follows the
-core clock. The installer leaves the Pi 3's core clock unpinned on purpose,
-after the A+ reset with it pinned. `disable-bt` gives the PL011 to the header
+core clock. The installer leaves the core clock unpinned on purpose, after
+the A+ reset with it pinned. `disable-bt` gives the PL011 to the header
 instead, so Klipper's link doesn't depend on the clock at all. Nothing uses
 Bluetooth today. BLE provisioning ([ROADMAP.md](../ROADMAP.md)) would need it
 back, which means `miniuart-bt` and, for that, a pinned core clock. That's a

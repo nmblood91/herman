@@ -109,7 +109,7 @@ For a clean installation with the latest OS, start here:
    ```
 
    The install script also prints an interface check at the end. If it reports
-   `/dev/i2c-1` or `/dev/spidev0.0` missing, reboot and re-run it — the script is
+   `/dev/i2c-1` missing, reboot and re-run it — the script is
    idempotent and safe to run repeatedly.
 
    Read the sensors directly, without going through the API:
@@ -735,7 +735,7 @@ Not pin 6: the SKR Pico's cable takes pins 2–10 of the outer row, 6 included
 
 Bus 1 is what `i2cdetect -y 1` queries and what the install script's
 `dtparam=i2c_arm_baudrate` applies to. Nothing else in the build touches these
-pins — the LED data line is GPIO10 (pin 19).
+pins — the LED strip is on the SKR Pico's RGB header, not the Pi.
 
 **Power the sensors from 3.3V, not 5V.** The STEMMA boards and the Pi's I2C pins
 are both 3.3V parts, and the pull-ups discussed below reference whatever the
@@ -902,62 +902,69 @@ All 12V. A 5V strip is deliberately not supported: sixty 5V pixels pull about
 | WS2815 | 12V | one per LED | 4 | 4th pad is a backup data line |
 | GS8208 | 12V | one per LED | 3 | Often sold as "12V WS2812B" |
 
-They use different bit timing, so picking the wrong one gives no light or
-garbage rather than a subtle color shift. **To tell 12V strips apart, check the
+Klipper drives all three with the same 800 kHz timing, so the type sets how
+many pixels there are and the usual channel order. Picking the wrong one lights
+the wrong number of pixels in the wrong colors. Only the WS2811 has been run on
+this build since the strip moved to the motion board; WS2815 and GS8208 should
+work at that timing but are untested. **To tell 12V strips apart, check the
 cut marks.** Cuttable between every LED means one pixel per LED (WS2815 /
 GS8208); cuttable only every third LED means WS2811.
 
 ```
 12V Busbar (+) --[2A Fuse]--> Strip +V
-Busbar GND -----> Strip GND --+-- Pi GND (pin 20)
-Pi GPIO10 (pin 19, MOSI) -----+---------------------------> Strip DIN
-
-(12V strips. A 5V strip needs its own 5V supply, not the Pico's.)
+Busbar GND -----------------> Strip GND --+-- SKR Pico RGB header GND
+SKR Pico RGB header IO24 -----------------+-> Strip DIN
+SKR Pico RGB header 5V: leave empty
 ```
+
+**The strip runs off the SKR Pico's RGB header** (`GND IO24 5V`, on the bottom
+edge next to Y-STOP), driven by Klipper's `[neopixel strip]` on `gpio24`. The
+board buffers that pin to 5V through a 74HCT365, so the strip gets a clean 5V
+data signal. It used to hang off the Pi's GPIO10 at a bare 3.3V, which one
+batch of WS2811 strip misread (stable colors, with random groups latching the
+wrong one now and then), and which cost a Pi 3 A+ its pin 19. Nothing for the
+strip goes on the Pi's header any more.
+
+**Only IO24 and GND come from the header.** The strip takes its 12V from the
+busbar through the 2A fuse. The header's 5V pin stays empty: it is the same
+5V rail that feeds the Pi.
 
 The 2A fuse is what keeps a shorted solder joint at the strip's input end from
-taking down the Pi and the motion board with it. Sizing and the 5V case are in
-[POWER_SYSTEM.md](../POWER_SYSTEM.md).
+taking down the Pi and the motion board with it. Don't skip it. Sizing and the
+5V case are in [POWER_SYSTEM.md](../POWER_SYSTEM.md).
 
-**The data pin must be GPIO10 (header pin 19).** The driver clocks the waveform
-out of the SPI peripheral, which only exists on that pin. This avoids needing
-root, which the usual PWM/DMA approach requires.
+**Ground goes to both the busbar and the header.** The data line is measured
+against ground, and without a shared reference the strip sees garbage or
+nothing. Connect ground before power, and check with a meter that the strip's
+12V pad and its data pad are not connected to each other.
 
-**The installer pins the Pi's core clock**, because the SPI clock is divided
-down from it and the firmware otherwise changes it with load. A change in the
-middle of a frame shows as an occasional flicker, mostly in Rainbow, the only
-mode that sends frames nonstop. On a Pi 4 it sets `core_freq=500` and
-`core_freq_min=500` in `/boot/firmware/config.txt`, the board's normal top core
-speed, held there instead of dropping when idle. It takes effect after a reboot.
-**A Pi 3 is left unpinned**, and a pin from an earlier install is commented out:
-the Pi 3 A+ reset under load with the pin in place, so Rainbow may flicker on a
-Pi 3.
-
-**Take the Pi's ground from pin 20**, right beside it in the same row of the
-header, so data and ground can share one 2-pin connector:
-
-```
-         3.3V  (17) (18)  GPIO24
-LED data  GPIO10 (19) (20)  GND   to busbar GND
-         GPIO9 (21) (22)  GPIO25
-```
-
-Run the two wires side by side, twisted together if you can, all the way to
+Run data and ground side by side, twisted together if you can, all the way to
 the strip end. A data line with its ground return right next to it picks up
-far less interference than one routed on its own. The header is the same on
-every supported Pi (3 A+, 3 B+ and 4).
+far less interference than one routed on its own.
 
-The data line runs straight from pin 19 to the strip, with no level shifter;
-the reference build's strip reads the Pi's 3.3V signal fine.
+**12V, not 5V.** The data side is 5V either way, but a 5V strip would also
+need 5V *power*, up to about 3.6A at 60 LEDs, and the only 5V on the planter is
+the Pico's rail that already runs the Pi. The 12V strips draw around 1.2-1.5A at
+60 LEDs full white from the 12V supply, which never touches that rail.
 
-**Pi ground must tie to the supply ground.** It looks like a software fault but
-is not: the data line is measured against ground, and without a shared
-reference the strip sees nothing. It is the most common failure.
+**How frames reach the strip.** The planter sends `SET_LED` commands through
+Klipper: one command when the whole strip is one color, otherwise one per
+pixel that changed (at most 20 on the WS2811 strip). Static modes send only
+when something changes, plus a full resend every 30 seconds in case Klipper
+restarted. Rainbow runs at 5 frames a second, about 100 commands a second, and
+its fastest setting is a 20-second cycle. Klipper runs commands one at a time
+and every move waits for the gantry to stop, so **the lights pause while the
+gantry moves** and catch up when it stops. That is deliberate: LED traffic
+never interleaves with motion. Check from the Pi with:
 
-**Do not power the strip from the Pi.** The supported 12V strips draw around
-1.2-1.5A at 60 LEDs full white, and a 5V strip of the same length would pull
-about 3.6A -- which is one of the reasons 5V is not supported. Either way the
-strip's supply must not touch the Pi's pins.
+```bash
+python3 /opt/greenthumb/deploy/pi/send-gcode.py "SET_LED LED=strip RED=1 GREEN=0 BLUE=0 SYNC=0"
+```
+
+Every group on the strip should go the same solid red. In printer.cfg the
+chain is declared as 60 pixels in RGB order whatever the strip: the planter
+sends only as many pixels as the strip has and does its own channel ordering,
+so changing the strip type or color order never touches printer.cfg.
 
 If red and green come out swapped, change **LED color order** in settings.
 Selecting a strip type resets that order to the one that chip normally uses, so
@@ -1034,7 +1041,7 @@ Dress the wiring as **two groups that do not run alongside each other**:
   POWER / MOTION  (may share one bundle)      SIGNAL  (separate runs)
   ────────────────────────────────────        ──────────────────────────
   stepper motor leads                         I2C soil sensor tree
-  pump power (HB pair)                       LED data line to GPIO10
+  pump power (HB pair)                       LED data line (Pico RGB)
   X endstop pair (X-STOP)                     camera ribbon
 ```
 

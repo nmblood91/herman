@@ -178,6 +178,28 @@ pin: PC9
 value: 0
 shutdown_value: 0
 
+# The LED strip's data line, on the SKR Pico's RGB header (GND IO24 5V). The
+# board buffers that pin to 5V through a 74HCT365, which a 12V strip reads
+# cleanly where the Pi's bare 3.3V was marginal. Only IO24 and GND are wired;
+# the strip takes its 12V from the busbar, and the header's 5V stays empty.
+#
+# The planter sends the frames (SET_LED, greenthumb/hardware/led_strip.py).
+# chain_count is the longest strip it supports and color_order is fixed at
+# RGB on purpose: the app addresses only the pixels the strip has and does its
+# own channel reordering, so changing the strip type or the color order in the
+# app never means rewriting this file. Keep chain_count equal to CHAIN_COUNT
+# there.
+#
+# The pin below is the board's NEOPIXEL/RGB header. On a Mini E3 that pin
+# comes from BTT's pinout and is unverified on this build.
+[neopixel strip]
+pin: PA8
+chain_count: 60
+color_order: RGB
+initial_RED: 0
+initial_GREEN: 0
+initial_BLUE: 0
+
 [gcode_macro HOME_GANTRY]
 description: Home the gantry on the X axis
 gcode:

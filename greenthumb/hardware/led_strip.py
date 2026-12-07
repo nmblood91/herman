@@ -1,41 +1,41 @@
 from __future__ import annotations
 
 import logging
+import time
 from dataclasses import dataclass
+from typing import Any
+
+from greenthumb.hardware.klipper_client import MOTION_TIMEOUT
 
 logger = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)
 class ChipSpec:
-    spi_hz: int
-    symbol_bits: int
-    zero: int
-    one: int
     color_order: str
     description: str
     # How many LEDs one controller IC drives, all showing the same color.
     leds_per_pixel: int = 1
 
 
-# These chips share a 1.25us bit period and encode a bit by how long the line
-# stays high, but they disagree on how long. Rather than clock SPI at the bit
-# rate, clock it faster and spend several SPI bits per data bit, choosing a rate
-# where the high time lands mid-tolerance and a whole data byte still maps onto a
-# whole number of SPI bytes.
-# 12V only. A 5V strip is not offered here on purpose: sixty 5V pixels pull
-# about 3.6A, which the 12V-to-5V converter cannot supply on top of the Pi, so
-# listing one would invite wiring a strip this power system cannot feed. See
+# The strip is driven by Klipper's [neopixel strip] on the SKR Pico's RGB
+# header, which the board buffers to 5V (a 74HCT365). Klipper clocks out
+# WS2812-family timing at 800 kHz, which all three accept, so the chip only
+# decides how many pixels there are and the usual channel order.
+#
+# 12V only. A 5V strip is not offered on purpose: sixty 5V pixels pull about
+# 3.6A, which the Pico's 5V rail cannot supply on top of the Pi, so listing one
+# would invite wiring a strip this power system cannot feed. See
 # POWER_SYSTEM.md.
 CHIPS = {
     # 12V, one pixel per LED, four pads because it carries a backup data line.
-    # T0H 300ns, T1H 900ns: the same 417/833 sits inside both windows.
-    "WS2815": ChipSpec(2_400_000, 3, 0b100, 0b110, "GRB", "12V, one pixel per LED, 4 pads"),
+    # Untested on this build since the move to Klipper's timing.
+    "WS2815": ChipSpec("GRB", "12V, one pixel per LED, 4 pads"),
     # 12V, one pixel per LED, three pads. Often sold as "12V WS2812B".
-    "GS8208": ChipSpec(2_400_000, 3, 0b100, 0b110, "GRB", "12V, one pixel per LED, 3 pads"),
-    # T0H 250ns, T1H 600ns. Needs the faster clock, where a SPI bit is 312ns, so
-    # 1000 holds high 312ns and 1100 holds 625ns. Drives three LEDs per pixel.
-    "WS2811": ChipSpec(3_200_000, 4, 0b1000, 0b1100, "RGB", "12V, three LEDs per pixel", leds_per_pixel=3),
+    # Untested on this build since the move to Klipper's timing.
+    "GS8208": ChipSpec("GRB", "12V, one pixel per LED, 3 pads"),
+    # Drives three LEDs per pixel. 12V WS2811 strips run the 800 kHz mode.
+    "WS2811": ChipSpec("RGB", "12V, three LEDs per pixel", leds_per_pixel=3),
 }
 
 # The strip is always one meter, the length of the table, at 60 LEDs a meter.
@@ -44,134 +44,175 @@ CHIPS = {
 # whoever is wiring it up. A strip of another density needs LED_COUNT in .env.
 STRIP_LEDS = 60
 
+# WS2811 is what this build ships with. It drives three LEDs per pixel, which
+# pixel_count takes care of.
+DEFAULT_CHIP = "WS2811"
+
+# Must match [neopixel strip] in deploy/klipper/printer.cfg.example. The
+# chain is declared at its longest, with Klipper's own order fixed at RGB, so
+# changing the strip type or the color order here never means rewriting
+# printer.cfg and restarting Klipper. A shorter strip just has the unused tail
+# clocked off its far end, and the reordering is done in show().
+KLIPPER_LED = "strip"
+CHAIN_COUNT = 60
+
+# Klipper loses the strip's state when it restarts, and a static mode sends
+# nothing until something changes, so the whole frame goes again this often.
+RESYNC_SECONDS = 30.0
+# After a failed send, Klipper is down or not ready. Waiting this long before
+# trying again keeps the log from filling with one failure every half second.
+RETRY_SECONDS = 5.0
+
 
 def pixel_count(chip: str) -> int:
     """Addressable pixels on the one-meter, 60-LED strip with this chip."""
     spec = CHIPS.get(chip, CHIPS[DEFAULT_CHIP])
     return STRIP_LEDS // spec.leds_per_pixel
 
-# These rates are a hardware requirement on the host, not a preference, and it
-# is the tightest constraint this project puts on the board.
-#
-# Because the waveform is made of SPI bits, the achievable clock decides whether
-# the high times land inside the chip's tolerance. Both families allow +/-150ns:
-#
-#   chip       zero      one       bit period gives     working window
-#   WS2811     1 bit     2 bits    312ns at 3.2MHz      ~2.7 - 4.4 MHz
-#   WS2815 /
-#   GS8208     1 bit     2 bits    417ns at 2.4MHz      ~2.2 - 2.7 MHz
-#
-# The windows barely touch, so a host cannot serve both from one rate -- and the
-# strip type is selectable at runtime from Settings, so it has to reach both.
-# That is two specific clocks, which is a good deal more than "has SPI".
-#
-# The failure mode is quiet. spidev treats max_speed_hz as a ceiling and
-# substitutes the nearest rate its driver can produce, reporting nothing, so a
-# host that cannot land in these windows shows up as a strip with wrong or
-# flickering colors rather than as an error. Anyone porting this to a board
-# that is not a Pi should scope the line before believing the colors.
 
-# WS2811 is what this build ships with. It drives three LEDs per pixel, which
-# pixel_count takes care of.
-DEFAULT_CHIP = "WS2811"
-
-# The strip latches on a long low. Later WS281x revisions want 280us rather than
-# the original 50us, and idle bytes are nearly free. Sized for the fastest clock
-# here, so it still clears 280us at WS2811's 3.2MHz.
-RESET = b"\x00" * 120
+def _level(value: int) -> str:
+    """One channel, 0-255, as the 0-1 fraction SET_LED takes."""
+    value = max(0, min(int(value), 255))
+    if value == 0:
+        return "0"
+    if value == 255:
+        return "1"
+    # Four places is finer than Klipper's own 1/255 step, so it rounds back to
+    # the same byte.
+    return f"{value / 255:.4f}"
 
 
-def encoding_table(chip: str) -> list[bytes]:
-    """Maps each byte value to the SPI bytes that clock it out as a waveform."""
-    spec = CHIPS[chip]
-    table = []
-    for value in range(256):
-        bits = 0
-        for index in range(8):
-            symbol = spec.one if (value >> (7 - index)) & 1 else spec.zero
-            bits = (bits << spec.symbol_bits) | symbol
-        table.append(bits.to_bytes(spec.symbol_bits, "big"))
-    return table
+class KlipperStrip:
+    """Drives the addressable LED strip through Klipper's SET_LED.
 
-
-class AddressableStrip:
-    """Drives an addressable LED strip from the Pi's SPI MOSI line."""
+    Every frame is one gcode/script call. Klipper runs scripts one at a time,
+    and every script that moves the gantry ends in M400, so a frame sent while
+    the gantry moves waits until the move is done: frames never interleave
+    with motion, and at most one is ever waiting. The caller builds the next
+    frame from the state at that point, so a frame held up by a move never
+    arrives stale.
+    """
 
     def __init__(
         self,
-        bus: int = 0,
-        device: int = 0,
+        klipper: Any = None,
         chip: str = DEFAULT_CHIP,
         color_order: str | None = None,
     ) -> None:
+        self.klipper = klipper
         self.chip = chip if chip in CHIPS else DEFAULT_CHIP
         self.color_order = (color_order or CHIPS[self.chip].color_order).upper()
-        self._table = encoding_table(self.chip)
-        self.spi = None
-        self.error: str | None = None
-
-        try:
-            import spidev
-
-            self.spi = spidev.SpiDev()
-            self.spi.open(bus, device)
-            self.spi.max_speed_hz = CHIPS[self.chip].spi_hz
-            self.spi.mode = 0
-            logger.info(
-                "LED strip ready on SPI %d.%d, chip %s, order %s",
-                bus,
-                device,
-                self.chip,
-                self.color_order,
-            )
-        except Exception as exc:
-            # Left unavailable rather than faked: the API reports the output as
-            # offline so a wiring problem is visible instead of silent.
-            self.error = str(exc)
-            self.spi = None
-            logger.error("LED strip unavailable on SPI %d.%d: %s", bus, device, exc)
+        self.error: str | None = None if klipper is not None else "No connection to Klipper"
+        # The frame Klipper holds, as sent: wire-order channels per pixel. None
+        # when that is not known, which makes the next frame go out whole.
+        self._sent: list[tuple[int, int, int]] | None = None
+        self._last_full = 0.0
+        self._retry_at = 0.0
 
     @property
     def available(self) -> bool:
-        return self.spi is not None
+        """Whether frames can be sent, not whether a strip is listening: the
+        data line is write-only, so an attached strip is not detectable."""
+        return self.klipper is not None and self.error is None
 
     def set_chip(self, chip: str) -> ChipSpec:
-        """Switch chip timing, and adopt that chip's usual channel order with it."""
+        """Switch chip, and adopt that chip's usual channel order with it."""
         if chip not in CHIPS:
             raise ValueError(f"Unsupported LED chip: {chip}. Known: {', '.join(CHIPS)}")
 
         spec = CHIPS[chip]
         self.chip = chip
-        self._table = encoding_table(chip)
         self.color_order = spec.color_order
-        if self.spi:
-            self.spi.max_speed_hz = spec.spi_hz
+        # The pixel count changes with the chip: start from a blank chain.
+        self._sent = None
         logger.info("LED chip set to %s (%s, %s)", chip, spec.description, spec.color_order)
         return spec
 
+    def _wire(self, pixel: tuple[int, int, int]) -> tuple[int, int, int]:
+        """A pixel's channels in the order the strip wants them, which become
+        Klipper's RED, GREEN and BLUE since printer.cfg fixes its order at RGB."""
+        red, green, blue = pixel
+        channels = {"R": red, "G": green, "B": blue}
+        first, second, third = (channels[name] for name in self.color_order)
+        return (first, second, third)
+
+    def script(self, pixels: list[tuple[int, int, int]]) -> tuple[str, list[tuple[int, int, int]]]:
+        """The SET_LED script that brings the strip to this frame, and the
+        frame as it will then stand. An empty script means nothing changed."""
+        wanted = [self._wire(pixel) for pixel in pixels]
+        base = self._sent
+        lines: list[str] = []
+
+        def command(color: tuple[int, int, int], index: int | None, transmit: bool) -> str:
+            red, green, blue = color
+            text = f"SET_LED LED={KLIPPER_LED} RED={_level(red)} GREEN={_level(green)} BLUE={_level(blue)}"
+            if index is not None:
+                text += f" INDEX={index}"
+            if not transmit:
+                text += " TRANSMIT=0"
+            # Applied at once, not lined up behind queued moves.
+            return text + " SYNC=0"
+
+        if wanted and len(set(wanted)) == 1:
+            # One color everywhere, the off and manual modes: one command sets
+            # the whole chain, the tail past the strip included.
+            if base == wanted:
+                return "", wanted
+            return command(wanted[0], None, True), wanted
+
+        if base is None or len(base) != len(wanted):
+            # Not known what Klipper holds: blank the whole chain first, so a
+            # pixel this frame leaves dark is dark, then send every lit one.
+            lines.append(command((0, 0, 0), None, False))
+            changed = [index for index, color in enumerate(wanted) if color != (0, 0, 0)]
+        else:
+            changed = [index for index, color in enumerate(wanted) if color != base[index]]
+
+        for position, index in enumerate(changed):
+            last = position == len(changed) - 1
+            lines.append(command(wanted[index], index + 1, last))
+        if not changed and lines:
+            # Blanked with nothing lit after it: send the blank.
+            lines[-1] = command((0, 0, 0), None, True)
+        return "\n".join(lines), wanted
+
     def show(self, pixels: list[tuple[int, int, int]]) -> bool:
-        if not self.spi:
+        if self.klipper is None:
+            return False
+        if len(pixels) > CHAIN_COUNT:
+            self.error = (
+                f"{len(pixels)} LEDs is more than the {CHAIN_COUNT} that printer.cfg "
+                "declares for the strip; lower LED_COUNT in .env"
+            )
             return False
 
-        payload = bytearray()
-        for red, green, blue in pixels:
-            channels = {"R": red, "G": green, "B": blue}
-            for name in self.color_order:
-                payload += self._table[max(0, min(channels[name], 255))]
-        payload += RESET
-
-        try:
-            self.spi.writebytes2(payload)
-            return True
-        except Exception as exc:
-            self.error = str(exc)
-            logger.error("Failed to write LED frame: %s", exc)
+        now = time.monotonic()
+        if self.error is not None and now < self._retry_at:
             return False
+        if now - self._last_full >= RESYNC_SECONDS:
+            # Klipper may have restarted since: send the whole frame again.
+            self._sent = None
+
+        full = self._sent is None
+        text, wanted = self.script(pixels)
+        if text:
+            # The motion timeout: a frame waits behind any move in progress.
+            result = self.klipper.send_gcode(text, timeout=MOTION_TIMEOUT)
+            if not result.get("ok"):
+                if self.error is None:
+                    logger.error("Failed to send LED frame: %s", result.get("error"))
+                self.error = str(result.get("error") or "Klipper refused the LED frame")
+                self._sent = None
+                self._retry_at = now + RETRY_SECONDS
+                return False
+        if self.error is not None:
+            logger.info("LED strip reachable through Klipper again")
+        self.error = None
+        self._sent = wanted
+        if full:
+            self._last_full = now
+        return True
 
     def close(self) -> None:
-        if self.spi:
-            try:
-                self.spi.close()
-            except Exception:
-                pass
-            self.spi = None
+        # Nothing held open: each frame is its own request.
+        pass

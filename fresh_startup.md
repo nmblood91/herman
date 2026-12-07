@@ -19,13 +19,17 @@ there where you need more.
     home switch* in [deploy/SKR_PICO.md](deploy/SKR_PICO.md) and check it with
     a multimeter first.
 - The pump, wired to the SKR's HB connector with its fuse and flyback diode
+- The LED strip: data and ground from the SKR's **RGB** header (IO24 and GND,
+  leave its 5V empty), 12V from the busbar through a 2A fuse (see *Wiring the
+  LED Strip* in [deploy/README.md](deploy/README.md))
 - The four soil sensors on their hub, each at its own address (see
   [SENSOR_WIRING.md](SENSOR_WIRING.md))
 - A computer with [Raspberry Pi Imager](https://www.raspberrypi.com/software/)
 
 ### Pi header
 
-Pair 1 is the end farthest from the USB ports. Count along the outer row.
+Pair 1 is the end farthest from the USB ports. Everything past pair 5 is
+empty: the LED strip is on the Pico, not the Pi.
 
 ```
            inner (odd)    outer (even, board edge)
@@ -34,11 +38,6 @@ pair  2:   3  SDA hub     4  5V   ← Pico cable
 pair  3:   5  SCL hub     6  GND  ← Pico cable
 pair  4:   7  —           8  TX   ← Pico cable
 pair  5:   9  GND hub    10  RX   ← Pico cable
-pair  6:  11  —          12  —
-pair  7:  13  —          14  —
-pair  8:  15  —          16  —
-pair  9:  17  —          18  —
-pair 10:  19  LED DATA   20  LED GND  ← strip
 ```
 
 Wire the hardware before step 5 if you can. The installer reads the sensors
@@ -110,7 +109,7 @@ Do the clone **without `sudo`**. A root-owned checkout breaks every later
 sudo bash /opt/greenthumb/deploy/pi/install-green-thumb.sh
 ```
 
-It takes about 6 minutes on a Pi 4 and 15 on a Pi 3 A+. It enables I2C and SPI, installs
+It takes about 6 minutes on a Pi 4 and 15 on a Pi 3 A+. It enables I2C, installs
 Klipper, installs the starter soil and plant libraries, builds the web app, and
 starts three services: `klipper`, `greenthumb-api` and `nginx`.
 
@@ -121,7 +120,7 @@ It ends with "GreenThumb install complete" and prints the address to open.
 
 **Reboot after the first run**, even if it does not ask. It changes the I2C clock
 and sets up the UART the SKR talks over, and both only take effect after a
-reboot. If it says I2C or SPI is missing,
+reboot. If it says I2C is missing,
 reboot and run the same command again:
 
 ```bash

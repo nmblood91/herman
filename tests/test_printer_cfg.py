@@ -78,7 +78,20 @@ for axis, address in (("stepper_x", "0"), ("stepper_y", "2"), ("stepper_z", "1")
 assert (cfg["stepper_y"]["step_pin"], cfg["stepper_y"]["dir_pin"], cfg["stepper_y"]["enable_pin"]) == ("gpio6", "gpio5", "!gpio7")
 assert (cfg["stepper_z"]["step_pin"], cfg["stepper_z"]["dir_pin"], cfg["stepper_z"]["enable_pin"]) == ("gpio19", "gpio28", "!gpio2")
 assert cfg["output_pin pump"]["pin"] == "gpio21"
-print("ok: the Pico's motor, endstop, driver and pump pins match Klipper's stock config")
+# The RGB header, buffered to 5V on the board: board_neopixel in the stock config.
+assert cfg["neopixel strip"]["pin"] == "gpio24"
+print("ok: the Pico's motor, endstop, driver, pump and LED pins match Klipper's stock config")
+
+# The app's view of the chain has to match what Klipper declares, or a frame
+# addresses pixels Klipper refuses (INDEX past chain_count) or leaves the tail
+# of a longer strip unreachable. Klipper's own order stays RGB: the app
+# reorders the channels itself.
+from greenthumb.hardware import led_strip
+
+assert cfg["neopixel strip"]["chain_count"] == str(led_strip.CHAIN_COUNT)
+assert cfg["neopixel strip"]["color_order"] == "RGB"
+assert led_strip.CHAIN_COUNT >= max(led_strip.pixel_count(chip) for chip in led_strip.CHIPS)
+print("ok: the strip's chain in printer.cfg matches the app's, in RGB order")
 
 # Nothing else moved: every setting that is not a pin or the serial line is
 # the same on both boards.

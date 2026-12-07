@@ -22,3 +22,4 @@ PC2         gpio25   # Z-STOP, a spare input
 PC15        gpio16   # E0-STOP, the Y placeholder's endstop
 PC14        gpio22   # PROBE, the Z placeholder's endstop
 PC9         gpio21   # HB, the pump
+PA8         gpio24   # RGB, the LED strip's data (buffered to 5V on the board)

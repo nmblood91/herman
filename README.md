@@ -494,8 +494,8 @@ line mean that sensor could not be read; failed reads are never stored.
 python tests/run_all.py
 ```
 
-Plain assert scripts, no test dependency to install on the Pi. They stub `smbus2`
-and `spidev`, so they run on a development machine with no hardware attached.
+Plain assert scripts, no test dependency to install on the Pi. They stub `smbus2`,
+so they run on a development machine with no hardware attached.
 
 ## Hardware status
 
@@ -504,7 +504,7 @@ and `spidev`, so they run on a development machine with no hardware attached.
 | Soil sensors | Real — I2C via the seesaw protocol, no simulation |
 | Gantry | Real — Klipper over its Unix socket |
 | Pump | Real — Klipper `output_pin` on the SKR's HB MOSFET |
-| LEDs | Real — WS2811 (default), WS2815 or GS8208 over SPI, 12V only, strip type selectable in Settings |
+| LEDs | Real — WS2811 (default), WS2815 or GS8208 through Klipper on the SKR Pico's RGB header, 12V only, strip type selectable in Settings |
 | Watering check | Real — each dose is confirmed from the pot's own moisture probe; see HOW_WATERING_WORKS.md |
 | Camera | API only — Camera Module 3 Wide via rpicam-vid, MJPEG over HTTP. An optional add-on, with no UI and no timelapse |
 

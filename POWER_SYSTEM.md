@@ -177,7 +177,7 @@ joints have to open for service without a soldering iron.
 | Wago → SKR, which also feeds the Pi | 0.9 A | none | **14 AWG** |
 | Wago → LED strip, ~750 mm | 1.5 A peak | 2 A | **18 AWG** |
 | SKR HB pin → pump, ~500 mm | 0.3 A | 1 A | **18 AWG** |
-| LED data, Pi ground reference | signal | — | 22 AWG |
+| LED data and ground, from the SKR's RGB header | signal | — | 22 AWG |
 
 There are three fuses in all: the 5 A main, the 2 A LED fuse and the 1 A pump
 fuse. A run marked "none" has no fuse of its own, but the 5 A main still sits
@@ -242,10 +242,12 @@ run, so this costs nothing but stiffness.
 ### LED Strip Wiring
 - 18 AWG — set by the 2 A fuse rather than by drop, which is 47 mV over a
   750 mm run
-- Power the strip from the busbar through its own 2A fuse; **never from the Pi**
-- Tie the strip's ground to the busbar ground, and run a separate ground wire
-  from a Pi GND pin to the busbar — the data line needs a shared reference or
-  the strip sees noise instead of a signal
+- Power the strip from the busbar through its own 2A fuse; **never from the
+  Pi or the SKR's 5V**
+- Data and ground come from the SKR Pico's RGB header (IO24 and GND), which
+  buffers the data to 5V; leave its 5V pin empty
+- Tie the strip's ground to the busbar ground and to the RGB header's GND — the
+  data line needs a shared reference or the strip sees noise instead of a signal
 
 ## Safety Considerations
 
@@ -274,9 +276,9 @@ run, so this costs nothing but stiffness.
 | Pump doesn't run | Blown 1A fuse | Check for shorts in pump wiring, and that the flyback diode is not reversed |
 | Strip dead but everything else fine | Blown 2A LED fuse | Inspect the strip's input end for a solder bridge |
 | LEDs flicker or dim | Voltage sag under LED draw | Upgrade charger or add capacitor |
-| LEDs do nothing at all | Pi and strip grounds not tied together | Run a ground wire from a Pi GND pin to the busbar ground |
-| Occasional flicker, mostly in Rainbow | Pi core clock not pinned, so the SPI timing drifts | Re-run the installer, which pins it for the board, then reboot |
-| LEDs flicker or show junk on the first pixels | Noise on the data line | Check the Pi ground reaches the busbar, and run the data wire alongside it, twisted if you can |
+| LEDs do nothing at all | Grounds not tied together, or Klipper not running | Tie the strip ground to the busbar and the RGB header's GND; check `sudo systemctl status klipper` |
+| LEDs flicker or show junk on the first pixels | Noise on the data line | Check the RGB header's ground reaches the strip, and run the data wire alongside it, twisted if you can |
+| Lights freeze for a while, then catch up | The gantry was moving | Expected: LED frames wait for each move to finish |
 | Red and green are swapped | Strip uses a different channel order | Press Red/Green/Blue under LED strip on the Calibration tab to see which is which, then change the color order there |
 | Charger warm/hot | Overload or internal short | Reduce load; check for shorts; consider larger PSU |
 | Fuses blow immediately | Direct short somewhere | Inspect all wiring for damage before replacing |

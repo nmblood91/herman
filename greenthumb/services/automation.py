@@ -189,8 +189,8 @@ class GreenThumbAutomation:
             led_count=settings.led_count or None,
             chip=settings.led_chip,
             color_order=settings.led_color_order,
-            spi_bus=settings.led_spi_bus,
-            spi_device=settings.led_spi_device,
+            # The strip is on the SKR's RGB header, driven by Klipper.
+            klipper=self.klipper,
         )
 
         # The gantry, the pump, and the I2C bus all tolerate exactly one user at
@@ -1360,8 +1360,10 @@ class GreenThumbAutomation:
         It waters nothing. Watering is the hourly live patrol's job, which
         homes first and visits every pot in one trip down the rail.
         """
-        # Lighting first and outside the lock: the strip is on its own SPI bus,
-        # so it should keep following its schedule even while the gantry is busy.
+        # Lighting first and outside the lock: this only updates what the LED
+        # thread draws, so it should keep following its schedule even while the
+        # gantry is busy. The frame itself reaches the strip through Klipper,
+        # after any move in progress.
         try:
             self._apply_lighting()
         except Exception:

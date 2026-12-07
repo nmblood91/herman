@@ -5,7 +5,7 @@ echo "Installing GreenThumb on the Pi..."
 
 # arm64 only (see ROADMAP.md). Checked first, because on 32-bit Pi OS the
 # NodeSource step fails with "Unsupported architecture: armhf" only after
-# I2C, SPI and the packages have all been set up.
+# I2C and the packages have both been set up.
 ARCH=$(dpkg --print-architecture)
 if [ "$ARCH" != "arm64" ]; then
   echo "⚠️  This Pi runs $ARCH Pi OS; GreenThumb needs 64-bit (arm64)."
@@ -87,53 +87,16 @@ else
   echo "⚠️  No boot config found, leaving the I2C clock at its default"
 fi
 
-# Enable SPI; the LED strip is clocked out over MOSI (GPIO10, header pin 19)
-echo "Enabling SPI interface..."
-sudo raspi-config nonint do_spi 0
-
-# Pin the core clock. The SPI peripheral divides its clock down from the VPU
-# core clock, and the firmware raises and lowers that clock with load unless
-# it is fixed. A change in the middle of a frame stretches the LED waveform and
-# the strip shows a glitch -- seen as an occasional flicker in Rainbow, the one
-# mode that sends 30 frames a second. The value depends on the board, so it is
-# chosen from the model the firmware reports. A board not listed is left alone.
-MODEL=$(tr -d '\0' </proc/device-tree/model 2>/dev/null || true)
-case "$MODEL" in
-  *"Pi 4"*) CORE_CLOCK_SETTINGS="core_freq=500 core_freq_min=500" ;;
-  # Not pinned on a Pi 3. The A+ reset under load with both 250 and 400 pins
-  # and no under-voltage, and a 400 pin holds the core clock up while the
-  # firmware lowers the voltage at the 60 C soft limit. The LEDs may flicker
-  # in Rainbow; a reset is worse. A pin left by an earlier run is commented out.
-  *"Pi 3"*) CORE_CLOCK_SETTINGS="none" ;;
-  *) CORE_CLOCK_SETTINGS="" ;;
-esac
+# The core clock is left to the firmware. It used to be pinned because the LED
+# strip was clocked out of the Pi's SPI, whose clock divides down from it; the
+# strip now hangs off the SKR's RGB header, so nothing on the Pi needs it. A
+# pin left by an earlier install is commented out: on the Pi 3 A+ the pins
+# were tied to resets under load.
 CORE_CLOCK_CHANGED=0
-if [ "$CORE_CLOCK_SETTINGS" = "none" ]; then
-  if [ -f "$BOOT_CONFIG" ] && grep -qE "^core_freq(_min)?=" "$BOOT_CONFIG"; then
-    sudo sed -i -E 's/^(core_freq(_min)?=)/#\1/' "$BOOT_CONFIG"
-    echo "✓ Unpinned the core clock ($MODEL; applies after reboot)"
-  else
-    echo "✓ Core clock left unpinned ($MODEL)"
-  fi
-elif [ -n "$CORE_CLOCK_SETTINGS" ] && [ -f "$BOOT_CONFIG" ]; then
-  for SETTING in $CORE_CLOCK_SETTINGS; do
-    KEY=${SETTING%%=*}
-    if grep -q "^$SETTING$" "$BOOT_CONFIG"; then
-      continue
-    elif grep -q "^$KEY=" "$BOOT_CONFIG"; then
-      sudo sed -i "s/^$KEY=.*/$SETTING/" "$BOOT_CONFIG"
-    else
-      echo "$SETTING" | sudo tee -a "$BOOT_CONFIG" >/dev/null
-    fi
-    CORE_CLOCK_CHANGED=1
-  done
-  if [ "$CORE_CLOCK_CHANGED" -eq 1 ]; then
-    echo "✓ Pinned the core clock for the LED strip ($MODEL: $CORE_CLOCK_SETTINGS, applies after reboot)"
-  else
-    echo "✓ Core clock already pinned for the LED strip"
-  fi
-elif [ -z "$CORE_CLOCK_SETTINGS" ]; then
-  echo "⚠️  Unrecognized board ($MODEL); leaving the core clock as it is"
+if [ -f "$BOOT_CONFIG" ] && grep -qE "^core_freq(_min)?=" "$BOOT_CONFIG"; then
+  sudo sed -i -E 's/^(core_freq(_min)?=)/#\1/' "$BOOT_CONFIG"
+  CORE_CLOCK_CHANGED=1
+  echo "✓ Unpinned the core clock (applies after reboot)"
 fi
 
 # The SKR Pico's link: the Pi's GPIO UART on header pins 8 and 10, as
@@ -182,15 +145,14 @@ if [ "$BOARD" = "skr-pico" ]; then
   fi
 fi
 
-# The API runs as pi, so it needs these groups to reach /dev/i2c-1 and
-# /dev/spidev0.0. Raspberry Pi OS usually grants them to the first user, but not
+# The API runs as pi, so it needs these groups to reach /dev/i2c-1. Raspberry
+# Pi OS usually grants them to the first user, but not
 # to one created later, and the failure looks like a wiring fault.
-sudo usermod -aG i2c,spi,gpio pi
+sudo usermod -aG i2c,gpio pi
 
 # raspi-config normally applies these live, but on a first boot the device nodes
 # can be absent until the modules load.
 sudo modprobe i2c-dev 2>/dev/null || true
-sudo modprobe spi-bcm2835 2>/dev/null || true
 
 # Keep the system log across reboots. Raspberry Pi OS holds it in RAM, so when
 # a Pi resets or drops off the network its log is gone by the time anyone can
@@ -648,21 +610,12 @@ else
   REBOOT_NEEDED=1
 fi
 
-if [ -e /dev/spidev0.0 ]; then
-  # Write-only bus: whether a strip is actually on the other end is not
-  # detectable, so claim only what this proves.
-  echo "✓ SPI enabled (required for the LED strip; cannot detect the strip itself)"
-else
-  echo "⚠️  /dev/spidev0.0 missing — LED strip will not light"
-  REBOOT_NEEDED=1
-fi
-
 printf "\nGreenThumb install complete.\n"
 printf "Open: http://$(hostname -I | awk '{print $1}')\n"
 printf "API docs: http://$(hostname -I | awk '{print $1}')/docs\n"
 
 if [ "$REBOOT_NEEDED" -eq 1 ]; then
-  printf "\n⚠️  Reboot required to finish enabling I2C/SPI, then re-run this script.\n"
+  printf "\n⚠️  Reboot required to finish enabling I2C, then re-run this script.\n"
 elif [ "$UART_CHANGED" -eq 1 ]; then
   printf "\n⚠️  Reboot to bring up the SKR Pico's UART: sudo reboot\n"
 elif [ "$I2C_CLOCK_CHANGED" -eq 1 ] || [ "$CORE_CLOCK_CHANGED" -eq 1 ]; then

@@ -32,21 +32,20 @@ class Settings(BaseSettings):
     # roughly a percent. Halving it from 120 also halves what a forgotten run
     # can put on the floor.
     pump_max_run_seconds: int = 60
-    # Strip chip: sets the bit timing and the usual channel order. Selectable in
-    # the Calibration tab. All 12V: WS2815 and GS8208 are one pixel per LED, WS2811
+    # Strip chip: sets the pixel count and the usual channel order. Selectable
+    # in the Calibration tab. All 12V: WS2815 and GS8208 are one pixel per LED, WS2811
     # drives three LEDs per pixel so led_count is LEDs/3 for it. No 5V chip is
-    # offered -- sixty 5V pixels would pull about 3.6A, past what the DC-DC can
-    # give on top of the Pi.
+    # offered -- sixty 5V pixels would pull about 3.6A, past what the SKR's 5V
+    # rail can give on top of the Pi.
     led_chip: str = "WS2811"
     # 0 means the chip decides: the strip is always one meter at 60 LEDs a
     # meter, so WS2811 is 20 pixels and the others 60 (led_strip.pixel_count).
     # Set it only for a strip of another density, and then in pixels, not LEDs.
+    # At most 60, the chain printer.cfg declares.
     led_count: int = 0
     # Overrides the chip's usual order, for strips wired differently. BRG is
     # what the reference build's WS2811 strip turned out to need.
     led_color_order: str = "BRG"
-    led_spi_bus: int = 0
-    led_spi_device: int = 0
     # Usable X travel, not the length of the rail. The extrusion is 1000 mm, but
     # the carriage and the end holders take up the rest, leaving 890 mm it can
     # actually move through. Klipper's position_max is the real limit and is

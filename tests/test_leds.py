@@ -3,7 +3,8 @@ from datetime import time as dtime
 
 sys.modules["smbus2"] = types.ModuleType("smbus2")
 
-from greenthumb.hardware.led_strip import AddressableStrip, CHIPS, DEFAULT_CHIP, encoding_table, RESET
+from greenthumb.hardware import led_strip
+from greenthumb.hardware.led_strip import CHAIN_COUNT, KlipperStrip
 from greenthumb.hardware.lighting import (
     DEFAULT_RAINBOW_SPEED,
     FASTEST_CYCLE_SECONDS,
@@ -14,46 +15,6 @@ from greenthumb.hardware.lighting import (
     rainbow_cycle_seconds,
 )
 from greenthumb.services.automation import within_window
-
-# --- bit encoding, per chip: this is what the strip actually sees on the wire ---
-# Datasheet high times, in ns: (T0H, T1H), each with +/-150 tolerance.
-DATASHEET = {
-    "WS2815": (300, 900),
-    "GS8208": (300, 900),
-    "WS2811": (250, 600),
-}
-
-for chip, spec in CHIPS.items():
-    table = encoding_table(chip)
-    zero_bits = f"{spec.zero:0{spec.symbol_bits}b}"
-    one_bits = f"{spec.one:0{spec.symbol_bits}b}"
-
-    for value in range(256):
-        encoded = table[value]
-        assert len(encoded) == spec.symbol_bits, (chip, value)
-        bits = "".join(f"{b:08b}" for b in encoded)
-        groups = [bits[i:i + spec.symbol_bits] for i in range(0, len(bits), spec.symbol_bits)]
-        decoded = 0
-        for group in groups:
-            assert group in (zero_bits, one_bits), (chip, value, group)
-            decoded = (decoded << 1) | (1 if group == one_bits else 0)
-        assert decoded == value, (chip, value, decoded)
-
-    bit_ns = 1e9 / spec.spi_hz
-    zero_high = bit_ns * zero_bits.count("1")
-    one_high = bit_ns * one_bits.count("1")
-    period = bit_ns * spec.symbol_bits
-    t0h, t1h = DATASHEET[chip]
-
-    assert t0h - 150 <= zero_high <= t0h + 150, f"{chip} T0H {zero_high:.0f}ns vs {t0h}+/-150"
-    assert t1h - 150 <= one_high <= t1h + 150, f"{chip} T1H {one_high:.0f}ns vs {t1h}+/-150"
-    assert 1150 < period < 1350, (chip, period)
-    assert len(RESET) * 8 * bit_ns > 280_000, f"{chip} reset too short"
-    print(
-        f"ok: {chip:8s} T0H={zero_high:3.0f}ns (spec {t0h}) "
-        f"T1H={one_high:3.0f}ns (spec {t1h}) period={period:.0f}ns"
-    )
-
 
 # --- frame building ---
 class FakeStrip:
@@ -122,13 +83,15 @@ led._render()
 assert strip.frames[-1] != first, "rainbow did not advance"
 print(f"ok: rainbow spans {len(set(first))} distinct colors and animates")
 
-# The speed slider runs from a two-minute cycle to a two-second one, and the
-# default keeps the speed the rainbow had before the slider existed.
+# The speed slider runs from a two-minute cycle to a twenty-second one, which
+# is as fast as five frames a second stays smooth, and the default drifts.
 assert rainbow_cycle_seconds(1) == SLOWEST_CYCLE_SECONDS
 assert abs(rainbow_cycle_seconds(100) - FASTEST_CYCLE_SECONDS) < 1e-9
 cycles = [rainbow_cycle_seconds(speed) for speed in range(1, 101)]
 assert cycles == sorted(cycles, reverse=True), "a faster setting gave a slower rainbow"
-assert 3.5 < rainbow_cycle_seconds(DEFAULT_RAINBOW_SPEED) < 5, rainbow_cycle_seconds(DEFAULT_RAINBOW_SPEED)
+assert 30 < rainbow_cycle_seconds(DEFAULT_RAINBOW_SPEED) < 50, rainbow_cycle_seconds(DEFAULT_RAINBOW_SPEED)
+# At most a hundredth of the wheel a frame at the fastest setting.
+assert 256 * FRAME_INTERVAL / FASTEST_CYCLE_SECONDS <= 2.56 + 1e-9
 assert led.set_rainbow_speed(-5)["rainbow_speed"] == 0
 assert led.set_rainbow_speed(250)["rainbow_speed"] == 100
 for bad in (True, "fast", None):
@@ -139,10 +102,10 @@ for bad in (True, "fast", None):
     else:
         raise AssertionError(f"accepted rainbow speed {bad!r}")
 assert led.rainbow_speed == 100
-print("ok: rainbow speed maps 1-100 onto a 2 min to 2 s cycle and refuses junk")
+print("ok: rainbow speed maps 1-100 onto a 2 min to 20 s cycle and refuses junk")
 
 # Even the slowest setting must still move: the offset is fractional, so the
-# per-frame step of about 0.07 accumulates instead of rounding to nothing.
+# per-frame step of about 0.4 accumulates instead of rounding to nothing.
 led.set_rainbow_speed(1)
 led._rainbow_offset = 0.0
 frames = round(rainbow_cycle_seconds(1) / FRAME_INTERVAL)
@@ -263,46 +226,140 @@ led._render()
 assert len(strip.frames[-1]) == 60
 print("ok: an over-long segment is clipped to the strip")
 
-# color order actually reorders the wire bytes
-# This had been claimed by a comment for a while without being tested: the two
-# FakeStrips that used to sit here were assigned and never used, and the
-# assertion below them checks something else entirely.
-class _Spi:
-    def __init__(self): self.written = bytearray()
-    def writebytes2(self, payload): self.written += payload
+# --- the strip, through Klipper ---
+class FakeKlipper:
+    """Records each script; answers ok unless told to fail."""
+
+    def __init__(self):
+        self.scripts = []
+        self.fail = None
+
+    def send_gcode(self, gcode, timeout=None):
+        self.scripts.append(gcode)
+        if self.fail:
+            return {"ok": False, "error": self.fail}
+        return {"ok": True, "result": {}}
 
 
-def _wire_bytes(order, pixel):
-    strip = AddressableStrip.__new__(AddressableStrip)
-    strip.spi = _Spi()
-    strip.color_order = order
-    strip.chip = DEFAULT_CHIP
-    strip._table = encoding_table(DEFAULT_CHIP)
-    strip.error = None
-    assert strip.show([pixel]) is True
-    return bytes(strip.spi.written)
+def commands(script):
+    """Each SET_LED line as {param: value}."""
+    found = []
+    for line in script.splitlines():
+        words = line.split()
+        assert words[0] == "SET_LED", line
+        found.append(dict(word.split("=", 1) for word in words[1:]))
+    return found
 
 
-# One channel at a time, so the position of the non-zero run in the payload
-# says which channel went out first.
-red_first = _wire_bytes("RGB", (255, 0, 0))
-green_first = _wire_bytes("GRB", (255, 0, 0))
-assert red_first != green_first, "RGB and GRB produced identical bytes"
-# Under GRB a pure red pixel puts green (zero) on the wire first, so the two
-# payloads are each other's first two channel blocks swapped.
-per_channel = (len(red_first) - len(RESET)) // 3
-assert red_first[:per_channel] == green_first[per_channel:per_channel * 2], (
-    "swapping R and G in the order did not swap those blocks on the wire"
-)
-assert red_first[per_channel * 2:] == green_first[per_channel * 2:], (
-    "the blue block should be unaffected by swapping R and G"
-)
-print("ok: color order reorders the channel bytes on the wire")
+# Every byte survives the trip: Klipper turns the fraction back into a byte
+# with int(v * 255 + .5).
+for value in range(256):
+    assert int(float(led_strip._level(value)) * 255 + 0.5) == value, value
+print("ok: every channel value reaches Klipper as the same byte")
 
-real = AddressableStrip.__new__(AddressableStrip)
-real.spi = None
-assert real.show([(1, 2, 3)]) is False
-print("ok: an unavailable strip reports failure instead of pretending")
+klip = FakeKlipper()
+strip = KlipperStrip(klip, color_order="RGB")
+assert strip.available
+assert strip.show([(255, 0, 0)] * 20) is True
+(only,) = commands(klip.scripts[-1])
+assert only == {"LED": "strip", "RED": "1", "GREEN": "0", "BLUE": "0", "SYNC": "0"}, only
+print("ok: one color everywhere is one command, applied at once")
+
+sent = len(klip.scripts)
+assert strip.show([(255, 0, 0)] * 20) is True
+assert len(klip.scripts) == sent, "an unchanged frame was sent again"
+print("ok: a frame Klipper already holds is not sent")
+
+frame = [(255, 0, 0)] * 20
+frame[2] = (0, 255, 0)
+frame[7] = (0, 0, 255)
+assert strip.show(frame) is True
+lines = commands(klip.scripts[-1])
+assert [line["INDEX"] for line in lines] == ["3", "8"], lines
+assert lines[0]["TRANSMIT"] == "0" and "TRANSMIT" not in lines[1], lines
+assert lines[0]["GREEN"] == "1" and lines[1]["BLUE"] == "1"
+print("ok: only changed pixels are sent, 1-based, transmitted once at the end")
+
+# A strip that does not know what Klipper holds blanks the chain, then sends
+# only the lit pixels.
+klip = FakeKlipper()
+strip = KlipperStrip(klip, color_order="RGB")
+frame = [(0, 0, 0)] * 20
+frame[0] = (10, 20, 30)
+frame[19] = (40, 50, 60)
+strip.show(frame)
+lines = commands(klip.scripts[-1])
+assert "INDEX" not in lines[0] and lines[0]["RED"] == "0" and lines[0]["TRANSMIT"] == "0", lines[0]
+assert [line.get("INDEX") for line in lines[1:]] == ["1", "20"], lines
+assert len(lines) == 3
+print("ok: a first frame blanks the chain and sends only the lit pixels")
+
+# Color order is done here, since printer.cfg fixes Klipper's at RGB: the
+# first channel the strip wants goes out as RED.
+klip = FakeKlipper()
+strip = KlipperStrip(klip, color_order="GRB")
+strip.show([(255, 0, 0)] * 5)
+(only,) = commands(klip.scripts[-1])
+assert (only["RED"], only["GREEN"], only["BLUE"]) == ("0", "1", "0"), only
+strip.color_order = "BRG"
+strip.show([(10, 20, 30)] * 5)
+(only,) = commands(klip.scripts[-1])
+level = led_strip._level
+assert (only["RED"], only["GREEN"], only["BLUE"]) == (level(30), level(10), level(20)), only
+print("ok: color order reorders the channels before they reach Klipper")
+
+# A failed send: reported, not retried every half second, and the next frame
+# that goes is whole, since Klipper may have restarted.
+klip = FakeKlipper()
+strip = KlipperStrip(klip, color_order="RGB")
+strip.show([(1, 2, 3)] * 20)
+klip.fail = "Printer is not ready"
+mixed = [(0, 0, 0)] * 20
+mixed[4] = (9, 9, 9)
+assert strip.show(mixed) is False
+assert not strip.available and strip.error == "Printer is not ready", strip.error
+tries = len(klip.scripts)
+assert strip.show(mixed) is False
+assert len(klip.scripts) == tries, "retried straight away instead of waiting"
+klip.fail = None
+strip._retry_at = 0.0
+assert strip.show(mixed) is True and strip.available and strip.error is None
+lines = commands(klip.scripts[-1])
+assert "INDEX" not in lines[0] and [line.get("INDEX") for line in lines[1:]] == ["5"], lines
+print("ok: a failed send is reported, waits before retrying, then sends the whole frame")
+
+# Klipper forgets the strip when it restarts, so the whole frame goes again
+# every RESYNC_SECONDS even when nothing changed.
+strip._last_full -= led_strip.RESYNC_SECONDS + 1
+sent = len(klip.scripts)
+assert strip.show(mixed) is True
+assert len(klip.scripts) == sent + 1, "the resync sent nothing"
+assert "INDEX" not in commands(klip.scripts[-1])[0]
+print("ok: the whole frame is resent now and then, in case Klipper restarted")
+
+assert strip.show([(0, 0, 0)] * (CHAIN_COUNT + 1)) is False
+assert str(CHAIN_COUNT) in strip.error and not strip.available
+print("ok: a strip longer than the chain printer.cfg declares is refused")
+
+lost = KlipperStrip(None)
+assert not lost.available and lost.show([(1, 1, 1)]) is False
+print("ok: with no Klipper the strip reports unavailable instead of pretending")
+
+# The controller's default strip is this one, on the automation's client.
+klip = FakeKlipper()
+led = LedController(klipper=klip)
+assert isinstance(led.strip, KlipperStrip) and led.strip.klipper is klip
+assert led.status()["ready"] is True
+led.set_mode("off")
+led._render()
+assert len(klip.scripts) == 1
+led._render()
+assert len(klip.scripts) == 1, "an unchanged frame was sent again"
+led._last_sent_at -= led_strip.RESYNC_SECONDS + 1
+led.strip._last_full -= led_strip.RESYNC_SECONDS + 1
+led._render()
+assert len(klip.scripts) == 2, "the controller never resent an unchanged frame"
+print("ok: the controller drives Klipper, and resends a static frame now and then")
 
 # --- schedule window maths ---
 assert within_window(dtime(12, 0), dtime(8, 0), dtime(20, 0)) is True
