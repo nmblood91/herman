@@ -111,6 +111,14 @@ pressing the lever shorts 5V to GND, which browns out the board, the Qwiic hub
 and the Pi. Common goes to the middle GND pin, NC goes to IO4, and nothing
 touches 5V.
 
+> **Wired wrong, the switch can destroy the Pico.** Plugged in one-to-one, the
+> switch connects the board's 5V straight to IO4 while the lever is released.
+> The RP2040's pins run at 3.3V and are not rated for 5V, so the pin, or the
+> whole chip, can fail. Each press of the lever then shorts the 5V rail to
+> ground, which overloads the board's 5V regulator and the Pi it feeds. The
+> board may look fine after the first time and fail later. Do the continuity
+> check below before the plug ever touches X-STOP with power on.
+
 Starting from a straight 3-wire cable, all the changes are at the switch end:
 
 1. **Leave the Pico-end plug as it is.** It plugs into X-STOP one-to-one.
@@ -140,8 +148,9 @@ rail, and `IO21` is the low-side MOSFET.
 driver's DIAG output to that axis's endstop pin, and BTT notes that an external
 endstop can't be used with one fitted. Herman homes on a real switch.
 
-**Leave the USB Power jumper off.** It feeds the board from its USB-C port, and
-with 12 V connected, BTT says to remove it.
+**Leave the USB Power jumper off in normal running.** It feeds the board from
+its USB-C port, and with 12 V connected, BTT says to remove it. It goes on only
+for flashing, with 12 V unplugged (see *Flashing*).
 
 ## Flashing
 
@@ -149,14 +158,24 @@ with 12 V connected, BTT says to remove it.
 bootloader, talking over UART0 on GPIO0/GPIO1 at 250000 baud. These match
 BTT's Klipper instructions, built from the commit in `KLIPPER_COMMIT`.
 
-1. With the board powered off, fit a jumper on the **Boot** pins.
-2. Connect the Pico's USB-C to a computer and power it, either from 12 V or
-   with the USB Power jumper fitted.
+![SKR Pico Boot, Reset and USB Power jumpers](images/skr-pico-boot-jumpers.png)
+
+*Boot is the 2-pin header below the BIGTREETECH logo, left of the big
+capacitor; USB Power is the 2-pin header beside the USB-C port; Reset is the
+button by the SWD header. Image: BigTreeTech.*
+
+The board is flashed on USB power alone, never with 12 V connected.
+
+1. With the board unpowered, **12 V unplugged and the Pi cable disconnected**,
+   fit jumpers on the **Boot** and **USB Power** pins. With USB Power fitted,
+   the board's 5 V rail comes from the USB port, so 12 V must not be connected,
+   and the Pi cable would try to power the Pi from your computer's USB port.
+2. Connect the Pico's USB-C to a computer.
 3. Press **Reset**. A USB drive named `RPI-RP2` appears.
 4. Copy `firmware.uf2` onto it. The board reboots by itself and the drive goes
    away.
-5. Remove the Boot jumper (and the USB Power jumper, if you fitted it) and
-   press Reset.
+5. Unplug the USB cable, then remove both the Boot and USB Power jumpers. The
+   new firmware runs the next time the board powers up from 12 V.
 
 The USB-C port stays the recovery path whatever firmware is on the board. The
 Boot jumper starts the RP2040's boot ROM, which flashing never touches, so a bad

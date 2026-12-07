@@ -13,6 +13,11 @@ there where you need more.
 - A BTT SKR Pico, wired to the gantry motor and X endstop, and to the Pi by
   its 5-wire cable, which also powers the Pi (see
   [deploy/SKR_PICO.md](deploy/SKR_PICO.md))
+  - **Rewire the limit switch before you plug it in.** A 3-pin switch plugged
+    straight into X-STOP puts 5V on a 3.3V pin and shorts the 5V rail each
+    time the lever is pressed, which can kill the Pico. Follow *Wiring the
+    home switch* in [deploy/SKR_PICO.md](deploy/SKR_PICO.md) and check it with
+    a multimeter first.
 - The pump, wired to the SKR's HB connector with its fuse and flyback diode
 - The four soil sensors on their hub, each at its own address (see
   [SENSOR_WIRING.md](SENSOR_WIRING.md))
@@ -25,14 +30,22 @@ and reports what it cannot find. Re-running it later is safe.
 
 Skip this if the board has already been flashed.
 
-1. With the board powered off, fit a jumper on the **Boot** pins.
-2. Connect the board's USB-C to a computer and power it, either from 12V or
-   with the USB Power jumper fitted.
+![SKR Pico Boot, Reset and USB Power jumpers](deploy/images/skr-pico-boot-jumpers.png)
+
+*Boot is the 2-pin header below the BIGTREETECH logo, left of the big
+capacitor; USB Power is the 2-pin header beside the USB-C port; Reset is the
+button by the SWD header. Image: BigTreeTech.*
+
+1. With the board unpowered, **12V unplugged and the Pi cable disconnected**,
+   fit jumpers on the **Boot** and **USB Power** pins. With USB Power fitted,
+   the board's 5V rail comes from the USB port, so 12V must not be connected,
+   and the Pi cable would try to power the Pi from your computer's USB port.
+2. Connect the board's USB-C to a computer.
 3. Press **Reset**. A USB drive named `RPI-RP2` appears.
 4. Copy `deploy/klipper/skr-pico/firmware.uf2` onto it. The board reboots by
    itself and the drive goes away.
-5. Remove the Boot jumper, and the USB Power jumper if you fitted it, and
-   press Reset.
+5. Unplug the USB cable, then remove both the Boot and USB Power jumpers. The
+   new firmware runs the next time the board powers up from 12V.
 
 ## 2. Flash the Pi
 

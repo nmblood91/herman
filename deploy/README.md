@@ -323,22 +323,41 @@ passive contact: `^gpio4` enables the MCU's internal pull-up, so the pin idles
 high on its own and the switch only has to pull it to ground. Nothing here
 needs power, so the `5V` pin stays empty.
 
-**Most limit switches sold for printers are 3-pin, so one wire comes off.**
-Which one depends on the board, and the S / G / V silkscreen is not a reliable
-guide — on many of them it is generic connector labeling over a straight
-passthrough of the microswitch's own C / NO / NC terminals, with no LED and no
-supply pin at all. Trace it before cutting: multimeter on continuity, work the
-lever, and find the pair that is **closed with the lever released**. That is
-common and NC, and those are the two you keep.
+**Getting this wrong can kill the board.** X-STOP's middle pin is GND, so a
+3-pin switch plugged in one-to-one ties 5V to IO4, a 3.3V pin, and every
+press shorts 5V to ground. See *Wiring the home switch* in
+[SKR_PICO.md](SKR_PICO.md) for the rewire, and check it on continuity before
+the plug goes on with power on.
 
-A common case is S=C, G=NO, V=NC, which means keeping the *outer* two pins and
-removing the middle one. Lift the retention tab in the connector housing with a
-pin and slide the unwanted contact out rather than re-crimping.
+**Most limit switches sold for printers are 3-pin, so the cable needs
+rearranging at the switch end.** Which switch pins matter depends on the module,
+and the S / G / V silkscreen is not a reliable guide — on many of them it is
+generic connector labeling over a straight passthrough of the microswitch's own
+C / NO / NC terminals, with no LED and no supply pin at all. Trace it first:
+multimeter on continuity, work the lever, and find the pair that is **closed
+with the lever released**. That is common and NC, and those are the two you use.
 
-**That layout is the one confirmed on this build** — S common, V the NC contact —
-so S and V are the pair to keep and G is the wire that comes off. Still trace
-your own module rather than trusting this: it is a property of the module, not of
-the board, and a different batch can differ.
+Then route them to the right Pico pins: **common to X-STOP's middle (GND) pin,
+NC to IO4**, and nothing to 5V. Keeping the switch's outer two wires on a
+straight cable is *not* enough — it lands them on IO4 and 5V and leaves GND
+empty, which is the wiring the warning above is about.
+
+**On this build's module** (S common, G NO, V NC) with a straight 3-wire cable,
+the Pico-end plug stays as it is and all the changes are at the switch end:
+
+1. Leave the wire in the switch's V slot alone. It runs to IO4, and V is NC.
+2. Pull the other two wires out of the switch-end housing: lift each retention
+   tab with a pin and slide the contact out rather than re-crimping.
+3. Put the middle wire (the one from the Pico's GND) into the switch's S slot.
+   G stays empty.
+4. The leftover wire runs to the Pico's 5V and is live, so never leave its end
+   bare: cut it off flush at the Pico plug, or trim it and fold it into the
+   harness heat shrink.
+
+The step-by-step with the continuity check is *Wiring the home switch* in
+[SKR_PICO.md](SKR_PICO.md). Still trace your own module rather than trusting
+this layout: it is a property of the module, not of the board, and a different
+batch can differ.
 
 **Prefer NC over NO** when the switch offers both. A broken wire or an unseated
 connector then reads the same as triggered, so homing fails immediately. Wired
