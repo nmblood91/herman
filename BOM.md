@@ -8,14 +8,19 @@ than estimated, the same way [PRINTED_PARTS.md](PRINTED_PARTS.md) was. A line
 with a `TBD` unit price has a `TBD` line total, and any section containing one
 cannot be subtotalled yet.
 
-**Source** says where a line comes from. `PIY` means it ships in the
-Print-It-Yourself hardware kit. `Herman` means we make it up or supply it
+**Source** says where a line comes from. `Maker` means it ships in the
+Maker Kit's hardware kit. `Herman` means we make it up or supply it
 ourselves. `BYO` is what the builder already has. Any other name is the store
 it is bought from, and blank means the store is still to be filled in. `TBD`
 means it is not decided yet whether the kit includes it. The website's *Buy
 the electronics* step (`herman-web/src/content/steps/buy-the-parts.mdx`)
 lists every line the builder buys, so change both together. The Pre-Wired Kit ships everything except the shelf and the
 reservoir.
+
+**Printed Parts** is an add-on to the Maker Kit: every printed part, printed
+by us with its heat-set inserts already pressed in. A Maker Kit with it ships
+the same lines, but the inserts arrive in the parts instead of loose, and the
+builder buys no filament.
 
 ## Cost summary
 
@@ -204,7 +209,7 @@ shifter is needed.
 | Fuse in an inline holder, 5 A fast-blow | 1 | $0.50 | $0.50 | Herman | charger output into the busbar |
 | Fuse in an inline holder, 1 A fast-blow | 1 | $0.50 | $0.50 | Herman | SKR HB to pump positive |
 | Fuse in an inline holder, 2 A fast-blow | 1 | $0.50 | $0.50 | Herman | busbar to strip +12 V |
-| 1N5822 flyback diode, 3 A Schottky | 1 | $2.00 | $2.00 | PIY | **required**, see [POWER_SYSTEM.md](POWER_SYSTEM.md) |
+| 1N5822 flyback diode, 3 A Schottky | 1 | $2.00 | $2.00 | Maker | **required**, see [POWER_SYSTEM.md](POWER_SYSTEM.md) |
 | Wire, 14 AWG | 12 in | $1.00 | $1.00 | Herman | charger to busbar, busbar to SKR |
 | Wire, 22 AWG | 2 | $0.25 | $0.50 | Herman | LED data and ground reference |
 

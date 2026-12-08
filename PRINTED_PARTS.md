@@ -64,19 +64,19 @@ by hand, so re-total it if the table changes.
 
 | Fastener | Qty | Unit | Line total | Source | Goes into |
 |---|---|---|---|---|---|
-| M4 heat-set insert (long) | 28 | $0.25 | $7.00 | PIY | gantry holders 13, electronics rear 4, sub hubs 8, V-slot adapter 3 (1, plus 2 for the cable chain) |
-| M3 heat-set insert (long) | 6 | $0.24 | $1.44 | PIY | V-slot adapter 4, right gantry holder front 2 |
-| M5 heat-set insert (short) | 4 | $0.25 | $1.00 | PIY | V-slot adapter |
-| M4×12 socket cap | 19 | $0.07 | $1.33 | PIY | M4 inserts — gantry holders 10, sub hubs 8, and the V-slot adapter's first M4 insert |
-| M4×8 socket cap | 6 | $0.07 | $0.42 | PIY | 4 through the electronics front's counterbores into the rear's 4 inserts: the counterbore leaves 2 mm of plastic under the head, so M4×12 would bottom out · 2 at the bought cable chain's end, into the V-slot adapter's other two M4 inserts |
-| M5×16 socket cap | 6 | $0.08 | $0.48 | PIY | 2 into the VITTSJÖ frame, one per rear holder · 4 from the gantry covers, 2 each, into T-nuts on top of and under the rail |
-| M3×10 socket cap | 6 | $0.05 | $0.30 | PIY | 2 into the right gantry holder front's inserts, holding the pump · 4 into the motor's own tapped holes |
-| M3×6 socket cap | 4 | $0.05 | $0.20 | PIY | the gantry face's four corners, into the adapter's four M3 inserts. The face has only 2 mm of plastic under the head and the insert holes are 6.4 mm deep: M3×8 would barely fit and M3×10 bottoms out |
-| M5×10 flat head | 4 | $0.40 | $1.60 | PIY | through the V-slot gantry plate into the adapter's 4 M5 inserts — flat, not socket, see below |
-| #4 × 3/8" | 24 | $0.08 | $1.92 | PIY | electronics rear 12, sub hubs 8, right gantry front 2, cable chain anchor 2 |
-| M5 shoulder bolt | 3 | $1.00 | $3.00 | PIY | M4 inserts — left gantry holder front 2, right gantry holder front 1 |
-| Wago 5-slot | 1 | $0.50 | $0.50 | PIY | main electronics rear: the busbar's ground |
-| Wago 3-slot | 2 | $0.30 | $0.60 | PIY | main electronics rear: the busbar's +12 V, and the junction for the LED strip's grounds |
+| M4 heat-set insert (long) | 28 | $0.25 | $7.00 | Maker | gantry holders 13, electronics rear 4, sub hubs 8, V-slot adapter 3 (1, plus 2 for the cable chain) |
+| M3 heat-set insert (long) | 6 | $0.24 | $1.44 | Maker | V-slot adapter 4, right gantry holder front 2 |
+| M5 heat-set insert (short) | 4 | $0.25 | $1.00 | Maker | V-slot adapter |
+| M4×12 socket cap | 19 | $0.07 | $1.33 | Maker | M4 inserts — gantry holders 10, sub hubs 8, and the V-slot adapter's first M4 insert |
+| M4×8 socket cap | 6 | $0.07 | $0.42 | Maker | 4 through the electronics front's counterbores into the rear's 4 inserts: the counterbore leaves 2 mm of plastic under the head, so M4×12 would bottom out · 2 at the bought cable chain's end, into the V-slot adapter's other two M4 inserts |
+| M5×16 socket cap | 6 | $0.08 | $0.48 | Maker | 2 into the VITTSJÖ frame, one per rear holder · 4 from the gantry covers, 2 each, into T-nuts on top of and under the rail |
+| M3×10 socket cap | 6 | $0.05 | $0.30 | Maker | 2 into the right gantry holder front's inserts, holding the pump · 4 into the motor's own tapped holes |
+| M3×6 socket cap | 4 | $0.05 | $0.20 | Maker | the gantry face's four corners, into the adapter's four M3 inserts. The face has only 2 mm of plastic under the head and the insert holes are 6.4 mm deep: M3×8 would barely fit and M3×10 bottoms out |
+| M5×10 flat head | 4 | $0.40 | $1.60 | Maker | through the V-slot gantry plate into the adapter's 4 M5 inserts — flat, not socket, see below |
+| #4 × 3/8" | 24 | $0.08 | $1.92 | Maker | electronics rear 12, sub hubs 8, right gantry front 2, cable chain anchor 2 |
+| M5 shoulder bolt | 3 | $1.00 | $3.00 | Maker | M4 inserts — left gantry holder front 2, right gantry holder front 1 |
+| Wago 5-slot | 1 | $0.50 | $0.50 | Maker | main electronics rear: the busbar's ground |
+| Wago 3-slot | 2 | $0.30 | $0.60 | Maker | main electronics rear: the busbar's +12 V, and the junction for the LED strip's grounds |
 | **Total** | **113** | | **$19.79** |  | |
 
 **38 heat-set inserts, 72 fasteners and 3 Wago connectors per planter —
