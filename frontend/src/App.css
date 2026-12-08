@@ -670,8 +670,11 @@ input[type='color'] {
     align-items: flex-start;
   }
 
+  /* Still two columns, only without the 180px floor that would not fit. One
+     column interleaved the jogs as Left 10, Right 10, Left 50, Right 50; side
+     by side, left moves stay on the left as on a wide screen. */
   .motion-grid.two-up {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .field-pair {
