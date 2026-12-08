@@ -46,6 +46,30 @@ lengths of wire and tubing, so a finished prototype comes to a little over
 Two lines carry no cost on purpose. The reservoir is bring-your-own, and
 there is no bought nozzle — the tube is held by a printed part.
 
+## Add-on packs
+
+The Maker Kit has add-ons that take one part of the build off the builder's
+hands. Each is priced from the lines below it, plus labour. Printed parts are
+never inside a pack: they are their own add-on, so a builder who can print
+still gets every pack. Counting each line once, all of them plus the Maker
+Kit come to the whole planter except the shelf and the reservoir: **$326.48**
+of parts.
+
+| Add-on | Lines it takes | Parts cost | Work done for the builder |
+|---|---|---|---|
+| Printed Parts | filament, the 38 heat-set inserts | $21.73 | printing, fitting the inserts |
+| Sensor Pack | all of *Sensing* | $61.10 + heat shrink | address pads soldered, cables made up and sealed |
+| Pump Pack | pump, pump harness lines in *Motion and control*, the 1 A fuse, the flyback diode, tubing | $37.90 + heat shrink, 18 AWG wire, ferruled lead | harness built, diode fitted and checked, ferrules crimped |
+| Light Pack | all of *Lighting*, the 2 A fuse, the 22 AWG data and ground wires | $11.60 + hook-up wire | cable soldered to the strip and sealed |
+| Motion Pack | rail, motor, belt, pulleys, tensioner, T nuts, limit switch, cable chain | $90.00 | home switch rewired and checked |
+| Brain Box | SKR Pico, Pi, microSD, power supply, DC jack, 5 A fuse, 14 AWG wire, the 3 Wagos | $94.90 | Pico flashed, SD card set up, busbar wired |
+
+The Maker Kit's own hardware ($21.79) is the same whichever add-ons are
+bought. Three of its lines also come fitted in an add-on: the inserts in
+Printed Parts, the diode in the Pump Pack and the Wagos in the Brain Box. With
+those, the loose ones in the kit are spares. Only the screws and the M5
+shoulder bolts ($9.25) are in no add-on.
+
 ## Core structure
 
 | Item | Qty | Unit | Line total | Source | Notes |
@@ -72,7 +96,7 @@ system.
 
 | Item | Qty | Unit | Line total | Source | Notes |
 |---|---|---|---|---|---|
-| BTT SKR Pico | 1 | $40.00 | $40.00 | BIQU or Alibaba | TMC2209 drivers are **embedded**; often cheaper on Alibaba |
+| BTT SKR Pico | 1 | $40.00 | $40.00 | BIQU or Alibaba | TMC2209 drivers are **embedded**; often cheaper on Alibaba. Comes with the 5-wire cable to the Pi |
 | Heat shrink, 3/4", 3:1 | 20 in | TBD | TBD | Herman | the wiring harness |
 | Wire, 18 AWG | 30 in | TBD | TBD | Herman | the pump run |
 | Lever nuts | 2 | $0.20 | $0.40 | Herman | pump harness: the diode and the pump leads meet in them, beside the pump |
