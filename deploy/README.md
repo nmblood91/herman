@@ -831,7 +831,7 @@ Vertical order matters more than anything else about the water path. Top to
 bottom: **nozzle, pump, reservoir.**
 
 "Nozzle" here is the open end of the outlet tube, held over the pot by the
-lower gantry face. There is no fitting to buy — the tube just dribbles.
+gantry face. There is no fitting to buy — the tube just dribbles.
 
 ```
    HIGH POINT  ──────── top of the outlet run
