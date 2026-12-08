@@ -23,17 +23,18 @@ reservoir.
 |---|---|---|
 | Core structure | $157.00 | complete |
 | Printed parts — filament | $12.29 | complete — 1,024 g at $12 per kg |
-| Printed parts — fasteners and inserts | $20.29 | complete |
-| Motion and control | $43.00 | 3 — harness heat shrink, 18 AWG wire, ferruled lead |
+| Printed parts — fasteners and inserts | $19.79 | complete |
+| Motion and control | $43.40 | 3 — harness heat shrink, 18 AWG wire, ferruled lead |
 | Compute and monitoring | $40.00 | complete |
-| Sensing | $61.10 | complete |
+| Sensing | $61.10 | 1 — heat shrink |
 | Watering system | $45.00 | complete |
 | Lighting | $10.60 | 1 — hook-up wire |
 | Power and electronics | $17.30 | complete |
-| **Running total** | **$406.58** | **4 lines outstanding** |
+| **Running total** | **$406.48** | **5 lines outstanding** |
 
-Close to final. Four lines are left: the pump harness's heat shrink, 18 AWG
-wire and ferruled lead, and the LED strip's hook-up wire. They are short
+Close to final. Five lines are left: the pump harness's heat shrink, 18 AWG
+wire and ferruled lead, the sensor cables' heat shrink, and the LED strip's
+hook-up wire. They are short
 lengths of wire and tubing, so a finished prototype comes to a little over
 **$406**.
 
@@ -56,8 +57,8 @@ there is no bought nozzle — the tube is held by a printed part.
 ## Printed parts
 
 Weights, heat-set inserts, screws and their costs are tracked in
-**[PRINTED_PARTS.md](PRINTED_PARTS.md)** — 16 parts at 1,024 g, plus $20.29 of
-fasteners across 114 pieces. Covers the gantry holders and covers, the V-slot
+**[PRINTED_PARTS.md](PRINTED_PARTS.md)** — 16 parts at 1,024 g, plus $19.79 of
+fasteners across 113 pieces. Covers the gantry holders and covers, the V-slot
 adapter, the gantry face, the electronics holder, the STEMMA QT sub hubs
 and the cable chain anchor. The chain itself is bought, under the watering
 system.
@@ -69,7 +70,7 @@ system.
 | BTT SKR Pico | 1 | $40.00 | $40.00 | BIQU or Alibaba | TMC2209 drivers are **embedded**; often cheaper on Alibaba |
 | Heat shrink, 3/4", 3:1 | 20 in | TBD | TBD | Herman | the wiring harness |
 | Wire, 18 AWG | 30 in | TBD | TBD | Herman | the pump run |
-| Lever nuts | 2 | — | — | Herman | pump to SKR Pico harness. These are the 2 × 3-slot Wagos already priced in [PRINTED_PARTS.md](PRINTED_PARTS.md) |
+| Lever nuts | 2 | $0.20 | $0.40 | Herman | pump harness: the diode and the pump leads meet in them, beside the pump |
 | Ferruled lead, 18 AWG | 4 in | TBD | TBD | Herman | pump to SKR Pico harness, into the HB screw terminal |
 | Mechanical limit switch, X homing | 1 | $3.00 | $3.00 | Herman | wired normally-closed |
 
@@ -139,6 +140,7 @@ latency-sensitive.
 | 5-pin Dupont housing | 1 | $0.10 | $0.10 | Herman | optional; tidies up the Dupont end of the cable above |
 | STEMMA QT 5-port passive hub | 3 | $3.00 | $9.00 | Adafruit | two sub hubs over the plants, and a branch hub in the electronics box |
 | STEMMA QT cable, 500 mm, heat-shrunk | 2 | $3.00 | $6.00 | Herman | each sub hub to the branch hub |
+| Heat shrink | a few lengths | TBD | TBD | Herman | the sensor cables |
 
 **Three hubs.** A left and a right sub hub hang over the plants on the front
 rail, feeding two sensors each over 200 mm cables. Each runs 500 mm back to a
@@ -179,7 +181,7 @@ and what goes wrong if it is inverted.
 |---|---|---|---|---|---|
 | Addressable LED strip, WS2811 12 V, 1 m at 60 LEDs/m | 1 | $10.00 | $10.00 | Amazon, or Herman in the kits | 3 LEDs per pixel — see note |
 | Hook-up wire, 3-conductor, 20 AWG | about 24 in | TBD | TBD | Herman | power and data out to the strip |
-| Lever nut harness, 3-way | 1 | $0.60 | $0.60 | Herman | joins the hook-up wire to the strip |
+| Lever nuts | 3 | $0.20 | $0.60 | Herman | LED harness, inside the electronics box: where the strip's cable meets the box wiring |
 
 Buy it at **60 LEDs per meter**, and use 1 m of it: the length of the table.
 The app works out the pixel count from the strip type on that basis, so a
@@ -206,13 +208,17 @@ shifter is needed.
 | Wire, 14 AWG | 12 in | $1.00 | $1.00 | Herman | charger to busbar, busbar to SKR |
 | Wire, 22 AWG | 2 | $0.25 | $0.50 | Herman | LED data and ground reference |
 
-**The busbar is the Wago connectors**, not a separate part — the two 5-slot
-221s at the main electronics rear are the +12V and ground distribution point
-that every "busbar" in [POWER_SYSTEM.md](POWER_SYSTEM.md) refers to. All four
-Wagos are counted in [PRINTED_PARTS.md](PRINTED_PARTS.md), so there is no line
-for them here. The diode and the pump leads land in the 3-slot pair rather
-than being soldered to the pump terminals; see
-[deploy/README.md](deploy/README.md).
+**The busbar is the Wago connectors**, not a separate part — a 3-slot 221 for
++12V and a 5-slot for ground, at the main electronics rear, are the
+distribution point that every "busbar" in [POWER_SYSTEM.md](POWER_SYSTEM.md)
+refers to. A second 3-slot beside them joins the LED strip's grounds. All
+three are counted in [PRINTED_PARTS.md](PRINTED_PARTS.md), so there
+is no line for them here.
+
+**The harnesses use a different lever nut**, not Wagos, at $0.20 each: two in
+the pump harness (Motion) and three in the LED harness (Lighting). The diode
+and the pump leads land in the pump pair rather than being soldered to the
+pump terminals; see [deploy/README.md](deploy/README.md).
 
 **See [POWER_SYSTEM.md](POWER_SYSTEM.md) for full electrical specifications.**
 

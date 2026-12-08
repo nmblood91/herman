@@ -153,12 +153,14 @@ first power-up checks are in [deploy/SKR_PICO.md](deploy/SKR_PICO.md).
 
 ### Main Busbar
 
-**The busbar is not a separate component.** It is the pair of 5-slot Wago 221
-lever connectors at the main electronics rear — one for +12V, one for ground.
-Every "busbar" in this document means those two.
+**The busbar is not a separate component.** It is two Wago 221
+lever connectors at the main electronics rear: a 3-slot for +12V and a
+5-slot for ground. Every "busbar" in this document means those two. A third
+Wago, another 3-slot, sits beside them and joins the LED strip's grounds;
+see *LED Strip Wiring*.
 
 Lever connectors rather than a solder busbar or a screw block, for the same
-reason the pump leads land in Wagos rather than on the pump terminals: the
+reason the pump leads land in lever nuts rather than on the pump terminals: the
 joints have to open for service without a soldering iron.
 
 - Gauge per run is in *Wire gauge* below
@@ -255,8 +257,11 @@ run, so this costs nothing but stiffness.
   Pi or the SKR's 5V**
 - Data and ground come from the SKR Pico's RGB header (IO24 and GND), which
   buffers the data to 5V; leave its 5V pin empty
-- Tie the strip's ground to the busbar ground and to the RGB header's GND — the
-  data line needs a shared reference or the strip sees noise instead of a signal
+- Tie the strip's ground to the busbar ground and to the RGB header's GND, in
+  the 3-slot Wago at the main electronics rear — the data line needs a shared
+  reference or the strip sees noise instead of a signal
+- The strip's 3-conductor cable meets the box wiring in three lever nuts
+  inside the electronics box, one each for +12V, data and ground
 
 ## Safety Considerations
 

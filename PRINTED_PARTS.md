@@ -44,13 +44,13 @@ be made to run right. Going back to it is on the [ROADMAP.md](ROADMAP.md).
 |---|---|---|---|---|---|---|---|---|
 | Left gantry holder, rear | 1 | 71 g | 5 × M4 (long) | 5 × M4×12, 1 × M5×16 | 0 | 0 | 0 | 0 |
 | Left gantry holder, front | 1 | 45 g | 2 × M4 (long) | 0 | 0 | 2 | 0 | 0 |
-| Right gantry holder, rear | 1 | 205 g | 5 × M4 (long) | 5 × M4×12, 1 × M5×16 | 0 | 0 | 0 | 2 × 3-slot |
+| Right gantry holder, rear | 1 | 205 g | 5 × M4 (long) | 5 × M4×12, 1 × M5×16 | 0 | 0 | 0 | 0 |
 | Right gantry holder, front | 1 | 85 g | 1 × M4 (long), 2 × M3 (long) | 2 × M3×10 (pump, into inserts), 4 × M3×10 (motor, into motor) | 2 | 1 | 0 | 0 |
 | Left gantry cover | 1 | 10 g | 0 | 2 × M5×16 (into T-nuts on top of and under the rail) | 0 | 0 | 0 | 0 |
 | Right gantry cover | 1 | 35 g | 0 | 2 × M5×16 (into T-nuts on top of and under the rail) | 0 | 0 | 0 | 0 |
 | Gantry V-slot adapter | 1 | 30 g | 4 × M5 (short), 3 × M4 (long), 4 × M3 (long) | 1 × M4×12, 2 × M4×8 (cable chain) | 0 | 0 | 4 × M5×10 | 0 |
 | Gantry face (nozzle holder) | 1 | 15 g | 0 | 4 × M3×6 | 0 | 0 | 0 | 0 |
-| Main electronics, rear | 1 | 270 g | 4 × M4 (long) | 4 × M4×8 (holding the front on, in counterbores) | 12 | 0 | 0 | 2 × 3-slot and 1 5 slot |
+| Main electronics, rear | 1 | 270 g | 4 × M4 (long) | 4 × M4×8 (holding the front on, in counterbores) | 12 | 0 | 0 | 1 × 5-slot, 2 × 3-slot |
 | Main electronics, front | 1 | 65 g | 0 | 0 | 0 | 0 | 0 | 0 |
 | STEMMA QT sub hub, rear | 2 | 80 g | 4 × M4 (long) | 4 × M4×12 | 0 | 0 | 0 | 0 |
 | STEMMA QT sub hub, fronts (front and back cover) | 2 | 15 g the pair | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -75,14 +75,14 @@ by hand, so re-total it if the table changes.
 | M5×10 flat head | 4 | $0.40 | $1.60 | PIY | through the V-slot gantry plate into the adapter's 4 M5 inserts — flat, not socket, see below |
 | #4 × 3/8" | 24 | $0.08 | $1.92 | PIY | electronics rear 12, sub hubs 8, right gantry front 2, cable chain anchor 2 |
 | M5 shoulder bolt | 3 | $1.00 | $3.00 | PIY | M4 inserts — left gantry holder front 2, right gantry holder front 1 |
-| Wago 5-slot | 2 | $0.50 | $1.00 | PIY | main electronics rear |
-| Wago 3-slot | 2 | $0.30 | $0.60 | PIY | right gantry holder rear |
-| **Total** | **114** | | **$20.29** |  | |
+| Wago 5-slot | 1 | $0.50 | $0.50 | PIY | main electronics rear: the busbar's ground |
+| Wago 3-slot | 2 | $0.30 | $0.60 | PIY | main electronics rear: the busbar's +12 V, and the junction for the LED strip's grounds |
+| **Total** | **113** | | **$19.79** |  | |
 
-**38 heat-set inserts, 72 fasteners and 4 Wago connectors per planter —
-$20.29 of hardware.**
+**38 heat-set inserts, 72 fasteners and 3 Wago connectors per planter —
+$19.79 of hardware.**
 
-The heat-set inserts are $9.44 of that: 47% of the cost from 33% of the
+The heat-set inserts are $9.44 of that: 48% of the cost from 34% of the
 pieces, and the single biggest line at $7.00 for the long M4s alone. That is
 what a $0.25 part does sitting next to a $0.05 screw, and it is worth knowing
 before a redesign adds two more bosses to something.
@@ -91,7 +91,7 @@ The idler wheels the shoulder bolts carry are not counted here — they are a
 drive component and sit in [BOM.md](BOM.md) under core structure.
 
 Against the filament: 1,024 g is $12.29 at $12 per kg, so
-**$32.58 of raw material per planter** for everything printed and everything
+**$32.08 of raw material per planter** for everything printed and everything
 holding it together.
 
 **The thread-by-thread check**, worth re-running after any edit:
@@ -179,7 +179,9 @@ Only the parts with a constraint worth recording.
   production target. Port faces differ too. It also sits inside the enclosure while the water path stays outside, so
   nothing on it should be reachable by a leak from above. The 12 `#4` screws
   here are half of every `#4` in the build, which fits — that is board
-  mounting. The two 5-slot Wagos are the distribution point. The front is a flat 6 mm
+  mounting. Its three Wagos are the busbar, a 3-slot for +12 V and a
+  5-slot for ground, plus a second 3-slot where the LED strip's grounds meet. The pump and LED
+  harnesses use a cheaper lever nut instead, counted in [BOM.md](BOM.md). The front is a flat 6 mm
   plate over the top of the rear, held by 4 × M4×8 in counterbores into the
   rear's four corner inserts.
 
