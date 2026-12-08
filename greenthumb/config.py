@@ -43,9 +43,9 @@ class Settings(BaseSettings):
     # Set it only for a strip of another density, and then in pixels, not LEDs.
     # At most 60, the chain printer.cfg declares.
     led_count: int = 0
-    # Overrides the chip's usual order, for strips wired differently. BRG is
-    # what the reference build's WS2811 strip turned out to need.
-    led_color_order: str = "BRG"
+    # Overrides the chip's usual order, for strips wired differently. GRB is
+    # what the reference build's WS2811 strip reads through Klipper.
+    led_color_order: str = "GRB"
     # Usable X travel, not the length of the rail. The extrusion is 1000 mm, but
     # the carriage and the end holders take up the rest, leaving 890 mm it can
     # actually move through. Klipper's position_max is the real limit and is

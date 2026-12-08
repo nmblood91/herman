@@ -30,7 +30,7 @@ export function LedStripPanel({ overview }) {
   const zoneCount = lighting?.zones?.length ?? 0
 
   const [chip, setChip] = useState('WS2811')
-  const [colorOrder, setColorOrder] = useState('BRG')
+  const [colorOrder, setColorOrder] = useState('GRB')
   // {text, warn}: "Saved." is not a warning, a refused save is.
   const [status, setStatus] = useState(null)
   const [testing, setTesting] = useState(null)

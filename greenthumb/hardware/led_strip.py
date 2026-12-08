@@ -35,7 +35,9 @@ CHIPS = {
     # Untested on this build since the move to Klipper's timing.
     "GS8208": ChipSpec("GRB", "12V, one pixel per LED, 3 pads"),
     # Drives three LEDs per pixel. 12V WS2811 strips run the 800 kHz mode.
-    "WS2811": ChipSpec("RGB", "12V, three LEDs per pixel", leds_per_pixel=3),
+    # GRB is what the reference build's strip reads through Klipper, confirmed
+    # on the dev unit.
+    "WS2811": ChipSpec("GRB", "12V, three LEDs per pixel", leds_per_pixel=3),
 }
 
 # The strip is always one meter, the length of the table, at 60 LEDs a meter.
