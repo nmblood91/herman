@@ -99,7 +99,7 @@ The installer writes these pins into `printer.cfg`, from
 | Gantry motor | X | gpio11 step, gpio10 dir, gpio12 enable |
 | Home switch | X-STOP (`IO4 GND 5V`) | gpio4: signal and GND only, leave 5V empty |
 | Pump | HB screw terminal (`IO21 12/24V`) | gpio21 |
-| LED strip data | RGB (`GND IO24 5V`), bottom edge next to Y-STOP | gpio24: data and GND only, leave 5V empty. Buffered to 5V on the board. The strip's 12V comes from the busbar, fused at 2A |
+| LED strip data | RGB (`GND IO24 5V`): the left of the two 3-pin connectors set in from the bottom edge, E0-STOP being the right one. Not the edge row: the pinout prints its label under Y-STOP | gpio24: data and GND only, leave 5V empty. Buffered to 5V on the board. The strip's 12V comes from the busbar, fused at 2A |
 | 12 V in | POWER | — |
 
 ![SKR Pico pinout](images/skr-pico-pinout.png)

@@ -917,8 +917,12 @@ SKR Pico RGB header IO24 -----------------+-> Strip DIN
 SKR Pico RGB header 5V: leave empty
 ```
 
-**The strip runs off the SKR Pico's RGB header** (`GND IO24 5V`, on the bottom
-edge next to Y-STOP), driven by Klipper's `[neopixel strip]` on `gpio24`. The
+**The strip runs off the SKR Pico's RGB header** (`GND IO24 5V`), driven by
+Klipper's `[neopixel strip]` on `gpio24`. It is not on the board's edge: it is
+the left one of the two 3-pin connectors set in from the bottom edge, above the
+endstop row, with E0-STOP on its right. The pinout image prints its label
+under Y-STOP, which is not where the connector is. Data on the middle pin, GND
+on the left, 5V (right) empty. The
 board buffers that pin to 5V through a 74HCT365, so the strip gets a clean 5V
 data signal. It used to hang off the Pi's GPIO10 at a bare 3.3V, which one
 batch of WS2811 strip misread (stable colors, with random groups latching the
