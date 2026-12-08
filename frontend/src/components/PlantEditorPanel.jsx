@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { API_BASE } from '../api'
 import { useHoldToConfirm } from '../useHoldToConfirm'
+import { SectionToggle } from './SectionToggle'
+import { useSectionOpen } from '../useSectionOpen'
 import { HoldLabel } from './HoldRing'
 import { describeBrightness, formatClock, lightStop, useClock24h } from '../time'
 import { groupByCategory } from '../profileGroups'
@@ -60,6 +62,7 @@ const DELETE_HOLD_MS = 5000
 // loaded: whether the profile list has arrived yet. Until it has, an empty
 // list means "not heard yet", not "they were all deleted".
 export function PlantEditorPanel({ profiles, soils, loaded = true, onRefresh }) {
+  const [open, toggleOpen] = useSectionOpen('plantEditor')
   const clock24h = useClock24h()
   // 'new' types a free name below; 'existing' turns that field into a picker
   // over the list. Picked is only ever non-empty in 'existing' mode -- every
@@ -199,8 +202,9 @@ export function PlantEditorPanel({ profiles, soils, loaded = true, onRefresh }) 
 
   return (
     <section className="panel-section">
-      <h2>Plant Profile Editor</h2>
+      <SectionToggle title="Plant Profile Editor" open={open} onToggle={toggleOpen} />
 
+      {open && (
       <div className="general-settings-form">
         <div className="field-row">
           <div className="plant-editor-mode">
@@ -416,6 +420,7 @@ export function PlantEditorPanel({ profiles, soils, loaded = true, onRefresh }) 
           {message && <p className="field-hint">{message}</p>}
         </div>
       </div>
+      )}
     </section>
   )
 }

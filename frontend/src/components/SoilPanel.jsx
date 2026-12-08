@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { API_BASE } from '../api'
 import { useHoldToConfirm } from '../useHoldToConfirm'
+import { SectionToggle } from './SectionToggle'
+import { useSectionOpen } from '../useSectionOpen'
 import { HoldLabel } from './HoldRing'
 import { cardTitle } from '../potLabel'
 
@@ -30,6 +32,7 @@ const rawText = (value) => (value == null ? '' : String(value))
 // loaded: whether the soil list has arrived yet. Until it has, an empty list
 // means "not heard yet", not "they were all deleted".
 export function SoilPanel({ soils, plants, loaded = true, onRefresh }) {
+  const [open, toggleOpen] = useSectionOpen('soilEditor')
   // 'new' types a free name below; 'existing' turns that field into a picker
   // over the list. Picked is only ever non-empty in 'existing' mode -- every
   // path back to 'new' clears it, so the two stay in lockstep. Same split as
@@ -320,8 +323,9 @@ export function SoilPanel({ soils, plants, loaded = true, onRefresh }) {
 
   return (
     <section className="panel-section">
-      <h2>Soil Profile Editor</h2>
+      <SectionToggle title="Soil Profile Editor" open={open} onToggle={toggleOpen} />
 
+      {open && (
       <div className="general-settings-form">
         <div className="field-row">
           <div className="plant-editor-mode">
@@ -578,6 +582,7 @@ export function SoilPanel({ soils, plants, loaded = true, onRefresh }) {
           {message && <p className="field-hint">{message}</p>}
         </div>
       </div>
+      )}
     </section>
   )
 }

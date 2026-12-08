@@ -335,6 +335,36 @@ button:disabled.working {
   transform: none;
 }
 
+/* A panel heading that opens and closes the panel (SectionToggle). The h2
+   keeps the heading's size; the button inside fills it and drops the usual
+   button look, like a plant card's header. */
+.section-heading {
+  margin-bottom: 0;
+}
+
+.section-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.section-toggle:not(:disabled):hover {
+  background: transparent;
+  transform: none;
+}
+
+.section-heading + .general-settings-form {
+  margin-top: 16px;
+}
+
 .plant-chevron {
   font-size: 1.5rem;
   line-height: 1;
