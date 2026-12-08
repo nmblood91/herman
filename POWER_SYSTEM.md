@@ -169,13 +169,14 @@ joints have to open for service without a soldering iron.
 
 ### Wire gauge
 
-**Two spools cover the whole build: 14 AWG and 18 AWG.**
+**Three wires cover the power runs: 14 AWG, 18 AWG for the pump, and a
+3-conductor 20 AWG cable out to the LED strip.**
 
 | Run | Current | Fuse | Gauge |
 |---|---|---|---|
 | Charger → Wago busbar | 2.4 A peak | 5 A | **14 AWG** |
 | Wago → SKR, which also feeds the Pi | 0.9 A | none | **14 AWG** |
-| Wago → LED strip, ~750 mm | 1.5 A peak | 2 A | **18 AWG** |
+| Wago → LED strip, ~750 mm | 1.5 A peak | 2 A | **20 AWG**, 3-conductor |
 | SKR HB pin → pump, ~500 mm | 0.3 A | 1 A | **18 AWG** |
 | LED data and ground, from the SKR's RGB header | signal | — | 22 AWG |
 
@@ -186,7 +187,7 @@ upstream of it.
 **Gauge here is set by the fuse, not by the length.** Nothing in this machine
 is long enough or hungry enough for voltage drop to matter: the worst case is
 the LED strip, and even 22 AWG over its 750 mm run loses 119 mV — 1% of 12 V,
-invisible on a light. At 18 AWG it is 47 mV. The pump is further down still at
+invisible on a light. At 20 AWG it is 75 mV. The pump is further down still at
 6 mV.
 
 What does matter is that a wire has to survive its own fuse. A fuse carries
@@ -201,8 +202,15 @@ the harness with nothing to stop it.
 
 Bundled inside an enclosure a conductor carries far less than the same wire in
 free air, and those are the figures to use here: 20 AWG is good for 1.5 A,
-18 AWG for 2.3 A, 14 AWG for 5.9 A. So the LED strip's 2 A fuse wants 18 AWG,
-and anything sitting behind the 5 A main fuse wants 14 AWG.
+18 AWG for 2.3 A, 14 AWG for 5.9 A. So anything sitting behind the 5 A main
+fuse wants 14 AWG.
+
+**The LED strip is the one exception, for now.** Its run is 20 AWG on the
+2 A fuse, which is over the 1.5 A bundled figure. The strip's own peak is
+1.2–1.5 A, so a 1.5 A fuse would risk blowing on a full-white scene, and the
+2 A fuse stays. The 1.5 A figure is the conservative one for wire bundled
+inside an enclosure; 20 AWG carries well over 2 A in free air. Either move
+the strip's power to 18 AWG, or keep its cable out of the bundled harness.
 
 **Mixing gauges along one run is fine** — a fuse holder's heavy pigtail
 spliced into lighter wire, say — as long as every segment clears the fuse on
@@ -240,8 +248,9 @@ run, so this costs nothing but stiffness.
   openable — see [deploy/README.md](deploy/README.md)
 
 ### LED Strip Wiring
-- 18 AWG — set by the 2 A fuse rather than by drop, which is 47 mV over a
-  750 mm run
+- A 3-conductor 20 AWG cable, about 2 ft, carrying +12 V, data and ground out
+  to the strip. It sits on the 2 A fuse as the exception in *Wire gauge*
+  above; the drop is 75 mV over a 750 mm run
 - Power the strip from the busbar through its own 2A fuse; **never from the
   Pi or the SKR's 5V**
 - Data and ground come from the SKR Pico's RGB header (IO24 and GND), which

@@ -18,8 +18,7 @@ All inserts are **Initeq** brass heat-set inserts.
 | Insert | Thread | Length | Outer Ø | Hole Ø | Hole depth | Per planter |
 |---|---|---|---|---|---|---|
 | M3 long | M3 × 0.5 | TBD | TBD | 5.2\* | TBD | 6 |
-| M4 long | M4 × 0.7 | TBD | TBD | 5.8\* | TBD | 25 |
-| M4 short | M4 × 0.7 | TBD | TBD | 5.8\* | TBD | 3 |
+| M4 long | M4 × 0.7 | TBD | TBD | 5.8\* | TBD | 28 |
 | M5 short | M5 × 0.8 | TBD | TBD | 7.8 | TBD | 4 |
 
 - **Length** and **outer Ø** are measured on the insert, at its widest point.
@@ -76,7 +75,6 @@ hole:
 |---|---|
 | M3 long insert | `m3_long_d`, `m3_long_depth` |
 | M4 long insert | `m4_long_d`, `m4_long_depth` |
-| M4 short insert | `m4_short_d`, `m4_short_depth` |
 | M5 short insert | `m5_short_d`, `m5_short_depth` |
 | M3 screw hole | `m3_clear_d`, `m3_cbore_d`, `m3_cbore_depth` |
 | M4 screw hole | `m4_clear_d`, `m4_cbore_d`, `m4_cbore_depth` |

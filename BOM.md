@@ -9,53 +9,49 @@ with a `TBD` unit price has a `TBD` line total, and any section containing one
 cannot be subtotalled yet.
 
 **Source** says where a line comes from. `PIY` means it ships in the
-Print-It-Yourself hardware kit. Anything else is bought by the builder: a
-store name where one is settled, `BYO` for what the builder already has, and
-blank where the store is still to be filled in. `TBD` means it is not decided
-yet whether the kit includes it. The website's *Buy the electronics* step
-(`herman-web/src/content/steps/buy-the-parts.mdx`) lists every line that is
-not `PIY` or `TBD`, so change both together. The Pre-Wired Kit ships everything except the shelf, the
-reservoir and the webcam add-on.
+Print-It-Yourself hardware kit. `Herman` means we make it up or supply it
+ourselves. `BYO` is what the builder already has. Any other name is the store
+it is bought from, and blank means the store is still to be filled in. `TBD`
+means it is not decided yet whether the kit includes it. The website's *Buy
+the electronics* step (`herman-web/src/content/steps/buy-the-parts.mdx`)
+lists every line the builder buys, so change both together. The Pre-Wired Kit ships everything except the shelf and the
+reservoir.
 
 ## Cost summary
 
 | Section | Priced so far | Lines still to price |
 |---|---|---|
-| Core structure | $156.00 | complete |
+| Core structure | $157.00 | complete |
 | Printed parts — filament | $12.29 | complete — 1,024 g at $12 per kg |
 | Printed parts — fasteners and inserts | $20.29 | complete |
-| Motion and control | $43.00 | 1 — wiring harness |
-| Compute and monitoring | $40.00 | complete for the base build |
-| Sensing | $61.00 | complete |
+| Motion and control | $43.00 | 3 — harness heat shrink, 18 AWG wire, ferruled lead |
+| Compute and monitoring | $40.00 | complete |
+| Sensing | $61.10 | complete |
 | Watering system | $45.00 | complete |
-| Lighting | $10.00 | 2 — hook-up wire, connectors |
-| Power and electronics | $14.00 | 9 — fuses, fuse holders, DC jack, wire, heat shrink |
-| **Running total** | **$401.58** | **12 lines outstanding** |
+| Lighting | $10.60 | 1 — hook-up wire |
+| Power and electronics | $17.30 | complete |
+| **Running total** | **$406.58** | **4 lines outstanding** |
 
-Close to final. The frame, motion, compute and sensing are all fully costed.
-What is left is small electrical hardware — three fuses and their holders,
-the DC jack, wire, connectors and heat shrink. Call it another $25, which puts
-a finished prototype around **$430**.
+Close to final. Four lines are left: the pump harness's heat shrink, 18 AWG
+wire and ferruled lead, and the LED strip's hook-up wire. They are short
+lengths of wire and tubing, so a finished prototype comes to a little over
+**$406**.
 
 Two lines carry no cost on purpose. The reservoir is bring-your-own, and
 there is no bought nozzle — the tube is held by a printed part.
-
-The **webcam add-on is $20 on top** and is deliberately in none of the totals
-above, since it is sold as an upgrade rather than built into every unit. It
-needs a printed mount that does not exist yet, so budget that separately.
 
 ## Core structure
 
 | Item | Qty | Unit | Line total | Source | Notes |
 |---|---|---|---|---|---|
 | IKEA VITTSJÖ frame | 1 | $80.00 | $80.00 | IKEA | as-is; includes both shelves |
-| 2020 aluminium extrusion rail, 1000 mm | 1 | $50.00 | $50.00 | VBX.com | VBX.com; comes with the gantry plate. 890 mm usable travel |
-| T nuts | 4 | $0.50 | $2.00 | | M5; one on top of and one under the rail at each end, for the gantry covers' screws |
-| GT2 belt | 1 | $4.00 | $4.00 | | roughly twice the rail plus pulley wrap, so about 2.1 m |
-| GT2 drive pulley | 1 | $2.00 | $2.00 | | motor end |
-| GT2 idler pulley | 3 | $2.00 | $6.00 | | ride on the shoulder bolts in the gantry holder fronts |
-| NEMA 17 stepper motor | 1 | $10.00 | $10.00 | | right-hand gantry holder |
-| Belt tensioner block | 1 | $2.00 | $2.00 | TBD |  |
+| 2020 aluminium extrusion rail, 1000 mm | 1 | $50.00 | $50.00 | VBX.com | comes with the gantry plate. 890 mm usable travel |
+| T nuts | 4 | $0.50 | $2.00 | Herman | M5; one on top of and one under the rail at each end, for the gantry covers' screws |
+| GT2 belt | 1 | $4.00 | $4.00 | Herman | roughly twice the rail plus pulley wrap, so about 2.1 m |
+| GT2 drive pulley | 1 | $2.00 | $2.00 | Herman | motor end |
+| GT2 idler pulley | 3 | $2.00 | $6.00 | Herman | ride on the shoulder bolts in the gantry holder fronts |
+| NEMA 17 stepper motor, 42 × 23 mm, with its cable | 1 | $11.00 | $11.00 | Amazon | right-hand gantry holder |
+| Belt tensioner block | 1 | $2.00 | $2.00 | Herman |  |
 
 ## Printed parts
 
@@ -70,9 +66,12 @@ system.
 
 | Item | Qty | Unit | Line total | Source | Notes |
 |---|---|---|---|---|---|
-| BTT SKR Pico | 1 | $40.00 | $40.00 | | TMC2209 drivers are **embedded**, not a separate purchase; often cheaper on Alibaba |
-| Wiring harness and JST/XH connectors | TBD | TBD | TBD | TBD |  |
-| Mechanical limit switch, X homing | 1 | $3.00 | $3.00 | | wired normally-closed |
+| BTT SKR Pico | 1 | $40.00 | $40.00 | BIQU or Alibaba | TMC2209 drivers are **embedded**; often cheaper on Alibaba |
+| Heat shrink, 3/4", 3:1 | 20 in | TBD | TBD | Herman | the wiring harness |
+| Wire, 18 AWG | 30 in | TBD | TBD | Herman | the pump run |
+| Lever nuts | 2 | — | — | Herman | pump to SKR Pico harness. These are the 2 × 3-slot Wagos already priced in [PRINTED_PARTS.md](PRINTED_PARTS.md) |
+| Ferruled lead, 18 AWG | 4 in | TBD | TBD | Herman | pump to SKR Pico harness, into the HB screw terminal |
+| Mechanical limit switch, X homing | 1 | $3.00 | $3.00 | Herman | wired normally-closed |
 
 The limit switch is wired normally-closed. Printer endstop modules are usually
 sold 3-pin; one wire comes off — see [deploy/README.md](deploy/README.md) for
@@ -85,11 +84,10 @@ being duplicated here; there is one 12 V supply for the whole machine.
 
 | Item | Qty | Unit | Line total | Source | Notes |
 |---|---|---|---|---|---|
-| Raspberry Pi 3 Model A+ | 1 | $30.00 | $30.00 | | production target; allow +$20 for a larger board or a price rise |
-| MicroSD card | 1 | $10.00 | $10.00 | |  |
-| Webcam | 1 | $20.00 | $20.00 | | **optional — future roadmap** |
+| Raspberry Pi 3 Model A+ | 1 | $30.00 | $30.00 | PiShop | production target; allow +$20 for a larger board or a price rise |
+| MicroSD card, 32 GB | 1 | $10.00 | $10.00 | Various |  |
 
-**Base subtotal $40.00**, the webcam excluded as an add-on. The Pi is powered
+**Subtotal $40.00.** The Pi is powered
 from the SKR Pico's own 5 V regulator, so there is no separate step-down to
 buy; see [deploy/SKR_PICO.md](deploy/SKR_PICO.md).
 
@@ -135,11 +133,12 @@ latency-sensitive.
 
 | Item | Qty | Unit | Line total | Source | Notes |
 |---|---|---|---|---|---|
-| Capacitive soil moisture sensor (Adafruit STEMMA) | 4 | $9.00 | $36.00 | | one per plant; its cable is the line below |
-| STEMMA QT cable, 200 mm | 4 | $2.00 | $8.00 | | each sensor to its sub hub |
-| STEMMA QT (Qwiic) to Dupont header cable, 200 mm | 1 | $2.00 | $2.00 | | the branch hub to the Pi's header pins |
-| STEMMA QT 5-port passive hub | 3 | $3.00 | $9.00 | | two sub hubs over the plants, and a branch hub in the electronics box |
-| STEMMA QT cable, 500 mm | 2 | $3.00 | $6.00 | | each sub hub to the branch hub |
+| Capacitive soil moisture sensor (Adafruit STEMMA) | 4 | $9.00 | $36.00 | Adafruit | one per plant; its cable is the line below |
+| STEMMA QT cable, 200 mm | 4 | $2.00 | $8.00 | Adafruit | each sensor to its sub hub |
+| STEMMA QT (Qwiic) to Dupont header cable, 200 mm | 1 | $2.00 | $2.00 | Adafruit | the branch hub to the Pi's header pins |
+| 5-pin Dupont housing | 1 | $0.10 | $0.10 | Herman | optional; tidies up the Dupont end of the cable above |
+| STEMMA QT 5-port passive hub | 3 | $3.00 | $9.00 | Adafruit | two sub hubs over the plants, and a branch hub in the electronics box |
+| STEMMA QT cable, 500 mm, heat-shrunk | 2 | $3.00 | $6.00 | Herman | each sub hub to the branch hub |
 
 **Three hubs.** A left and a right sub hub hang over the plants on the front
 rail, feeding two sensors each over 200 mm cables. Each runs 500 mm back to a
@@ -154,10 +153,10 @@ are solder pads on the sensors rather than a purchased part.
 
 | Item | Qty | Unit | Line total | Source | Notes |
 |---|---|---|---|---|---|
-| 12 V peristaltic pump | 1 | $30.00 | $30.00 | | not tapped — mounts on M3 inserts |
+| 12 V peristaltic pump | 1 | $30.00 | $30.00 | Adafruit | not tapped — mounts on M3 inserts |
 | Reservoir | 1 | BYO | — | BYO | top-loaded; a Nalgene works |
-| Tubing and barb fittings | 1 set | $5.00 | $5.00 | | |
-| Cable chain, S10, 1 m | 1 | $10.00 | $10.00 | Amazon | Amazon; carries the tube to the carriage. Moving end takes 2 × M4×8 into the V-slot adapter, fixed end sits in the printed anchor. Was printed — see [ROADMAP.md](ROADMAP.md) |
+| Tubing and barb fittings | 1 set | $5.00 | $5.00 | Herman | |
+| Cable chain, S10, 1 m | 1 | $10.00 | $10.00 | Amazon | carries the tube to the carriage. Moving end takes 2 × M4×8 into the V-slot adapter, fixed end sits in the printed anchor. Was printed — see [ROADMAP.md](ROADMAP.md) |
 
 **There is no bought nozzle.** The tube dribbles straight out, held by the
 gantry face, which PRINTED_PARTS.md calls the nozzle holder. So the delivery end costs nothing beyond the tube, and
@@ -178,9 +177,9 @@ and what goes wrong if it is inverted.
 
 | Item | Qty | Unit | Line total | Source | Notes |
 |---|---|---|---|---|---|
-| Addressable LED strip, WS2811 12 V, 1 m at 60 LEDs/m | 1 | $10.00 | $10.00 | | 3 LEDs per pixel — see note |
-| Hook-up wire, LED runs | TBD | TBD | TBD | | power and data out to the strip |
-| Connectors | TBD | TBD | TBD | TBD |  |
+| Addressable LED strip, WS2811 12 V, 1 m at 60 LEDs/m | 1 | $10.00 | $10.00 | Amazon, or Herman in the kits | 3 LEDs per pixel — see note |
+| Hook-up wire, 3-conductor, 20 AWG | about 24 in | TBD | TBD | Herman | power and data out to the strip |
+| Lever nut harness, 3-way | 1 | $0.60 | $0.60 | Herman | joins the hook-up wire to the strip |
 
 Buy it at **60 LEDs per meter**, and use 1 m of it: the length of the table.
 The app works out the pixel count from the strip type on that basis, so a
@@ -198,17 +197,14 @@ shifter is needed.
 
 | Item | Qty | Unit | Line total | Source | Notes |
 |---|---|---|---|---|---|
-| 12 V power supply, 5 A min (7 A recommended) | 1 | $12.00 | $12.00 | | the only supply in the build |
-| DC barrel jack, panel-mount, screw-in | 1 | TBD | TBD | | screws into the 12 mm hole in the electronics box's side wall; size must match the supply's plug |
-| Fuse, 5 A fast-blow | 1 | TBD | TBD | | charger output into the busbar |
-| Fuse, 1 A fast-blow | 1 | TBD | TBD | | SKR HB to pump positive |
-| Fuse, 2 A fast-blow | 1 | TBD | TBD | | busbar to strip +12 V |
-| Inline fuse holder, 16 AWG leads | 3 | TBD | TBD | | one per fuse above |
+| 12 V power supply, 5 A min (7 A recommended) | 1 | $12.00 | $12.00 | Amazon | the only supply in the build |
+| DC barrel jack, panel-mount, screw-in | 1 | $0.30 | $0.30 | Herman | screws into the 12 mm hole in the electronics box's side wall; size must match the supply's plug |
+| Fuse in an inline holder, 5 A fast-blow | 1 | $0.50 | $0.50 | Herman | charger output into the busbar |
+| Fuse in an inline holder, 1 A fast-blow | 1 | $0.50 | $0.50 | Herman | SKR HB to pump positive |
+| Fuse in an inline holder, 2 A fast-blow | 1 | $0.50 | $0.50 | Herman | busbar to strip +12 V |
 | 1N5822 flyback diode, 3 A Schottky | 1 | $2.00 | $2.00 | PIY | **required**, see [POWER_SYSTEM.md](POWER_SYSTEM.md) |
-| Wire, 14 AWG | TBD | TBD | TBD | | charger to busbar, busbar to SKR |
-| Wire, 18 AWG | TBD | TBD | TBD | | LED strip and pump runs |
-| Wire, 22 AWG | TBD | TBD | TBD | | LED data and the Pi ground reference |
-| Heat shrink, assorted | TBD | TBD | TBD | TBD | used throughout, not only on the LED runs |
+| Wire, 14 AWG | 12 in | $1.00 | $1.00 | Herman | charger to busbar, busbar to SKR |
+| Wire, 22 AWG | 2 | $0.25 | $0.50 | Herman | LED data and ground reference |
 
 **The busbar is the Wago connectors**, not a separate part — the two 5-slot
 221s at the main electronics rear are the +12V and ground distribution point

@@ -48,9 +48,9 @@ be made to run right. Going back to it is on the [ROADMAP.md](ROADMAP.md).
 | Right gantry holder, front | 1 | 85 g | 1 × M4 (long), 2 × M3 (long) | 2 × M3×10 (pump, into inserts), 4 × M3×10 (motor, into motor) | 2 | 1 | 0 | 0 |
 | Left gantry cover | 1 | 10 g | 0 | 2 × M5×16 (into T-nuts on top of and under the rail) | 0 | 0 | 0 | 0 |
 | Right gantry cover | 1 | 35 g | 0 | 2 × M5×16 (into T-nuts on top of and under the rail) | 0 | 0 | 0 | 0 |
-| Gantry V-slot adapter | 1 | 30 g | 4 × M5 (short), 3 × M4 (short), 4 × M3 (long) | 1 × M4×12, 2 × M4×8 (cable chain) | 0 | 0 | 4 × M5×10 | 0 |
+| Gantry V-slot adapter | 1 | 30 g | 4 × M5 (short), 3 × M4 (long), 4 × M3 (long) | 1 × M4×12, 2 × M4×8 (cable chain) | 0 | 0 | 4 × M5×10 | 0 |
 | Gantry face (nozzle holder) | 1 | 15 g | 0 | 4 × M3×6 | 0 | 0 | 0 | 0 |
-| Main electronics, rear | 1 | 270 g | 4 × M4 (long) | 4 × M4×8 (holding the front on, in counterbores) | 12 | 0 | 0 | 2 × 5-slot |
+| Main electronics, rear | 1 | 270 g | 4 × M4 (long) | 4 × M4×8 (holding the front on, in counterbores) | 12 | 0 | 0 | 2 × 3-slot and 1 5 slot |
 | Main electronics, front | 1 | 65 g | 0 | 0 | 0 | 0 | 0 | 0 |
 | STEMMA QT sub hub, rear | 2 | 80 g | 4 × M4 (long) | 4 × M4×12 | 0 | 0 | 0 | 0 |
 | STEMMA QT sub hub, fronts (front and back cover) | 2 | 15 g the pair | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -64,17 +64,16 @@ by hand, so re-total it if the table changes.
 
 | Fastener | Qty | Unit | Line total | Source | Goes into |
 |---|---|---|---|---|---|
-| M4 heat-set insert (long) | 25 | $0.25 | $6.25 | PIY | gantry holders 13, electronics rear 4, sub hubs 8 |
-| M4 heat-set insert (short) | 3 | $0.25 | $0.75 | PIY | V-slot adapter — 1, plus 2 for the cable chain |
+| M4 heat-set insert (long) | 28 | $0.25 | $7.00 | PIY | gantry holders 13, electronics rear 4, sub hubs 8, V-slot adapter 3 (1, plus 2 for the cable chain) |
 | M3 heat-set insert (long) | 6 | $0.24 | $1.44 | PIY | V-slot adapter 4, right gantry holder front 2 |
 | M5 heat-set insert (short) | 4 | $0.25 | $1.00 | PIY | V-slot adapter |
-| M4×12 socket cap | 19 | $0.07 | $1.33 | TBD | M4 inserts — gantry holders 10, sub hubs 8, and the V-slot adapter's first M4 insert |
-| M4×8 socket cap | 6 | $0.07 | $0.42 | TBD | 4 through the electronics front's counterbores into the rear's 4 inserts: the counterbore leaves 2 mm of plastic under the head, so M4×12 would bottom out · 2 at the bought cable chain's end, into the V-slot adapter's other two M4 inserts |
-| M5×16 socket cap | 6 | $0.08 | $0.48 | TBD | 2 into the VITTSJÖ frame, one per rear holder · 4 from the gantry covers, 2 each, into T-nuts on top of and under the rail |
-| M3×10 socket cap | 6 | $0.05 | $0.30 | TBD | 2 into the right gantry holder front's inserts, holding the pump · 4 into the motor's own tapped holes |
-| M3×6 socket cap | 4 | $0.05 | $0.20 | TBD | the gantry face's four corners, into the adapter's four M3 inserts. The face has only 2 mm of plastic under the head and the insert holes are 6.4 mm deep: M3×8 would barely fit and M3×10 bottoms out |
-| M5×10 flat head | 4 | $0.40 | $1.60 | TBD | through the V-slot gantry plate into the adapter's 4 M5 inserts — flat, not socket, see below |
-| #4 × 3/8" | 24 | $0.08 | $1.92 | TBD | electronics rear 12, sub hubs 8, right gantry front 2, cable chain anchor 2 |
+| M4×12 socket cap | 19 | $0.07 | $1.33 | PIY | M4 inserts — gantry holders 10, sub hubs 8, and the V-slot adapter's first M4 insert |
+| M4×8 socket cap | 6 | $0.07 | $0.42 | PIY | 4 through the electronics front's counterbores into the rear's 4 inserts: the counterbore leaves 2 mm of plastic under the head, so M4×12 would bottom out · 2 at the bought cable chain's end, into the V-slot adapter's other two M4 inserts |
+| M5×16 socket cap | 6 | $0.08 | $0.48 | PIY | 2 into the VITTSJÖ frame, one per rear holder · 4 from the gantry covers, 2 each, into T-nuts on top of and under the rail |
+| M3×10 socket cap | 6 | $0.05 | $0.30 | PIY | 2 into the right gantry holder front's inserts, holding the pump · 4 into the motor's own tapped holes |
+| M3×6 socket cap | 4 | $0.05 | $0.20 | PIY | the gantry face's four corners, into the adapter's four M3 inserts. The face has only 2 mm of plastic under the head and the insert holes are 6.4 mm deep: M3×8 would barely fit and M3×10 bottoms out |
+| M5×10 flat head | 4 | $0.40 | $1.60 | PIY | through the V-slot gantry plate into the adapter's 4 M5 inserts — flat, not socket, see below |
+| #4 × 3/8" | 24 | $0.08 | $1.92 | PIY | electronics rear 12, sub hubs 8, right gantry front 2, cable chain anchor 2 |
 | M5 shoulder bolt | 3 | $1.00 | $3.00 | PIY | M4 inserts — left gantry holder front 2, right gantry holder front 1 |
 | Wago 5-slot | 2 | $0.50 | $1.00 | PIY | main electronics rear |
 | Wago 3-slot | 2 | $0.30 | $0.60 | PIY | right gantry holder rear |
@@ -84,7 +83,7 @@ by hand, so re-total it if the table changes.
 $20.29 of hardware.**
 
 The heat-set inserts are $9.44 of that: 47% of the cost from 33% of the
-pieces, and the single biggest line at $6.25 for the long M4s alone. That is
+pieces, and the single biggest line at $7.00 for the long M4s alone. That is
 what a $0.25 part does sitting next to a $0.05 screw, and it is worth knowing
 before a redesign adds two more bosses to something.
 
@@ -97,8 +96,7 @@ holding it together.
 
 **The thread-by-thread check**, worth re-running after any edit:
 
-- **M4 balances at 28.** 28 inserts — 25 long plus the adapter's three
-  short — against 28 screws: 19 M4×12, 6 M4×8, and the 3 shoulder bolts,
+- **M4 balances at 28.** 28 inserts, all long, against 28 screws: 19 M4×12, 6 M4×8, and the 3 shoulder bolts,
   which are M4 at the thread.
 - **M5 balances.** The adapter's 4 inserts take the 4 M5×10 flat heads. The
   6 M5×16 go elsewhere: 2 into the VITTSJÖ frame and 4 from the gantry covers
