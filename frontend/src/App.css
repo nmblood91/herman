@@ -223,7 +223,8 @@
   stroke: #e6a04a;
 }
 
-button {
+button,
+.button-link {
   background: #2e7d4b;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 10px;
@@ -236,13 +237,20 @@ button {
 
 /* Guarded, or a disabled control still lifts and brightens under the cursor
    and reads as clickable. */
-button:not(:disabled):hover {
+button:not(:disabled):hover,
+.button-link:hover {
   background: #3c935d;
   transform: translateY(-1px);
 }
 
 button.primary {
   background: #1d3d2d;
+}
+
+/* A link that downloads, drawn as a button (the Logs tab's export). */
+.button-link {
+  display: inline-block;
+  text-decoration: none;
 }
 
 button.primary:not(:disabled):hover {

@@ -15,7 +15,7 @@ from greenthumb.config import settings
 from greenthumb.hardware.camera import CameraStream, MJPEG_CONTENT_TYPE, mjpeg_stream
 from greenthumb.hardware.lighting import DEFAULT_RAINBOW_SPEED
 from greenthumb.hardware.soil_sensors import MIN_CALIBRATION_SPAN
-from greenthumb.logging_setup import log_event, read_recent_logs, setup_logging
+from greenthumb.logging_setup import log_event, read_all_logs, read_recent_logs, setup_logging
 from greenthumb import firmware_info, system_clock, system_hostname, system_power, version
 from greenthumb.plants import sweep_edge_limits, zone_for
 from greenthumb.services.automation import (
@@ -421,6 +421,20 @@ def clear_history() -> dict[str, object]:
 @app.get(f"{settings.api_prefix}/logs")
 def get_logs(lines: int = 100) -> list[str]:
     return read_recent_logs(lines)
+
+
+@app.get(f"{settings.api_prefix}/logs/export")
+def export_logs() -> Response:
+    """The whole log as a file, rotated parts included, for the Logs tab's
+    export. Named for the planter and the day, so logs from two planters, or
+    two days, do not overwrite each other in a downloads folder."""
+    stamp = datetime.now().strftime("%Y-%m-%d-%H%M")
+    filename = f"{system_hostname.current()}-logs-{stamp}.log"
+    return Response(
+        content=read_all_logs() or "No logs yet.\n",
+        media_type="text/plain; charset=utf-8",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
 
 
 @app.post(f"{settings.api_prefix}/water/{{plant_id}}")

@@ -75,6 +75,23 @@ def read_recent_logs(lines: int = 200) -> list[str]:
     return entries[-max(1, lines) :]
 
 
+def read_all_logs() -> str:
+    """Every line the planter still has, oldest first, for the Logs tab's
+    export: the rotated files from the oldest (greenthumb.log.3) down, then the
+    current one. At most about (LOG_BACKUPS + 1) * LOG_MAX_BYTES, a few MB.
+
+    errors="replace", because one bad byte from a crash mid-write should not
+    make the export of everything around it fail.
+    """
+    files = [LOG_FILE.with_name(f"{LOG_FILE.name}.{index}") for index in range(LOG_BACKUPS, 0, -1)]
+    files.append(LOG_FILE)
+    parts = []
+    for path in files:
+        if path.exists():
+            parts.append(path.read_text(encoding="utf-8", errors="replace"))
+    return "".join(parts)
+
+
 def log_event(message: str, level: int = logging.INFO) -> None:
     logger = setup_logging()
     logger.log(level, message)

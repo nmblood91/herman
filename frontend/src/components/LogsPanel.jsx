@@ -40,6 +40,16 @@ export function LogsPanel() {
       <div className="log-box">
         {reversedLogs.length ? reversedLogs.join('') : 'No logs yet.'}
       </div>
+      {/* The box shows the last 20 lines; this saves everything the planter
+          still keeps, a few weeks of it, oldest first. A plain link rather
+          than a fetch: the API sends it as an attachment, so the browser
+          saves it without leaving the page. */}
+      <p className="field-hint">
+        Showing the newest {logs.length || 0} lines.
+      </p>
+      <a className="button-link" href={`${API_BASE}/logs/export`} download>
+        Export Full Log
+      </a>
     </section>
   )
 }

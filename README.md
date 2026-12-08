@@ -73,7 +73,7 @@ Everything is under `/api/v1`, grouped roughly as:
 
 | Group | What it covers |
 |---|---|
-| `/overview`, `/sensors`, `/history`, `/logs` | reading current state, readings and history |
+| `/overview`, `/sensors`, `/history`, `/logs` | reading current state, readings and history; `/logs/export` downloads the whole log, rotated files included |
 | `/plants/...` | per-plant name, light window and scheduled light color, moisture target, dose volume, move-to, turning a pot off or on (`/plants/{id}/enabled`), and the pot itself in one save (`/plants/{id}/pot`): rail position, soil profile, watering mode and sweep span |
 | `/plant-profiles`, `/plants/{id}/profile` | the plant profile library: list, read one, write one from a body, snapshot a pot, load onto a pot, delete |
 | `/soils` | the soil library — list, add, remove. Which mix a pot is filled with is part of `/plants/{id}/pot` |
