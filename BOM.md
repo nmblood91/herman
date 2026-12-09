@@ -27,20 +27,20 @@ builder buys no filament.
 | Section | Priced so far | Lines still to price |
 |---|---|---|
 | Core structure | $157.00 | 1 — googly eyes |
-| Printed parts — filament | $12.29 | complete — 1,024 g at $12 per kg |
-| Printed parts — fasteners and inserts | $19.79 | complete |
+| Printed parts — filament | $12.25 | complete — 1,021 g at $12 per kg |
+| Printed parts — fasteners and inserts | $19.63 | complete |
 | Motion and control | $43.40 | 4 — harness heat shrink, pump heat shrink, 18 AWG wire, ferruled lead |
 | Compute and monitoring | $40.00 | complete |
 | Sensing | $61.10 | 1 — heat shrink |
-| Watering system | $45.00 | complete |
+| Watering system | $45.00 | 1 — chain bracket screws |
 | Lighting | $10.60 | 1 — hook-up wire |
 | Power and electronics | $17.30 | 1 — superglue |
-| **Running total** | **$406.48** | **8 lines outstanding** |
+| **Running total** | **$406.28** | **9 lines outstanding** |
 
-Close to final. Eight lines are left: the gantry harness's heat shrink, the
+Close to final. Nine lines are left: the gantry harness's heat shrink, the
 small heat shrink on the pump's solder joints, 18 AWG wire and ferruled lead, the sensor cables' heat shrink, the LED strip's
-hook-up wire, the superglue for the Wagos, and the gantry face's googly eyes. They are short
-lengths of wire and tubing, a dab of glue and two stick-on eyes, so a finished prototype comes to a little over
+hook-up wire, the superglue for the Wagos, the gantry face's googly eyes, and the two screws that hold the cable chain's end bracket to the bottom board. They are short
+lengths of wire and tubing, a dab of glue, two stick-on eyes and two screws, so a finished prototype comes to a little over
 **$406**.
 
 Two lines carry no cost on purpose. The reservoir is bring-your-own, and
@@ -55,21 +55,21 @@ still gets every pack. The rest of the motion parts, the rail, belt,
 pulleys, tensioner, T nuts and cable chain ($76.00), need no work before the
 gantry is built, so they are in no pack. Counting each line once, the
 add-ons, those motion parts and the Maker Kit come to the whole planter except
-the shelf and the reservoir: **$326.48** of parts.
+the shelf and the reservoir: **$326.28** of parts.
 
 | Add-on | Lines it takes | Parts cost | Work done for the builder |
 |---|---|---|---|
-| Printed Parts | filament, the 38 heat-set inserts | $21.73 | printing, fitting the inserts |
+| Printed Parts | filament, the 38 heat-set inserts | $21.69 | printing, fitting the inserts |
 | Sensor Pack | all of *Sensing* | $61.10 + heat shrink | address pads soldered, cables made up and sealed |
 | Gantry Pack | everything on the right-hand gantry end: motor, limit switch, pump, the pump and wiring harness lines in *Motion and control*, the 1 A fuse, the flyback diode, tubing | $51.90 + harness and pump heat shrink, 18 AWG wire, ferruled lead | pump leads soldered and sealed, pump harness built and its diode checked, home switch rewired and checked, motor, switch and pump leads made up into one labeled harness |
 | Light Pack | all of *Lighting*, the 2 A fuse, the 22 AWG data and ground wires | $11.60 + hook-up wire | cable soldered to the strip and sealed |
 | Brain Box | SKR Pico, Pi, microSD, power supply, DC jack, 5 A fuse, 14 AWG wire, the 3 Wagos | $94.90 | Pico flashed, SD card set up, busbar wired |
 
-The Maker Kit's own hardware ($21.79) is the same whichever add-ons are
+The Maker Kit's own hardware ($21.63) is the same whichever add-ons are
 bought. Three of its lines also come fitted in an add-on: the inserts in
 Printed Parts, the diode in the Gantry Pack and the Wagos in the Brain Box. With
 those, the loose ones in the kit are spares. Only the screws and the M5
-shoulder bolts ($9.25) are in no add-on.
+shoulder bolts ($9.09) are in no add-on.
 
 ## Core structure
 
@@ -88,10 +88,10 @@ shoulder bolts ($9.25) are in no add-on.
 ## Printed parts
 
 Weights, heat-set inserts, screws and their costs are tracked in
-**[PRINTED_PARTS.md](PRINTED_PARTS.md)** — 16 parts at 1,024 g, plus $19.79 of
-fasteners across 113 pieces. Covers the gantry holders and covers, the V-slot
-adapter, the gantry face, the electronics holder, the STEMMA QT sub hubs
-and the cable chain anchor. The chain itself is bought, under the watering
+**[PRINTED_PARTS.md](PRINTED_PARTS.md)** — 15 parts at 1,021 g, plus $19.63 of
+fasteners across 111 pieces. Covers the gantry holders and covers, the V-slot
+adapter, the gantry face, the electronics holder, and the STEMMA QT sub
+hubs. The cable chain is bought, with its own end brackets, under the watering
 system.
 
 ## Motion and control
@@ -190,7 +190,8 @@ are solder pads on the sensors rather than a purchased part.
 | 12 V peristaltic pump | 1 | $30.00 | $30.00 | Adafruit | not tapped — mounts on M3 inserts |
 | Reservoir | 1 | BYO | — | BYO | top-loaded; a Nalgene works |
 | Tubing and barb fittings | 1 set | $5.00 | $5.00 | Herman | |
-| Cable chain, S10, 1 m | 1 | $10.00 | $10.00 | Amazon | carries the tube to the carriage. Moving end takes 2 × M4×8 into the V-slot adapter, fixed end sits in the printed anchor. Was printed — see [ROADMAP.md](ROADMAP.md) |
+| Cable chain, S10, 1 m | 1 | $10.00 | $10.00 | Amazon | carries the tube to the carriage. Moving end takes 2 × M4×8 into the V-slot adapter; the chain folds down and lies on the bottom board, and its fixed end's own bracket, which comes with the chain, is screwed to the board. Was printed — see [ROADMAP.md](ROADMAP.md) |
+| Screws, cable chain end bracket to bottom board | 2 | TBD | TBD | TBD | size and length TBD, and the pilot drill to go with them; not bought yet |
 
 **There is no bought nozzle.** The tube dribbles straight out, held by the
 gantry face, which PRINTED_PARTS.md calls the nozzle holder. So the delivery end costs nothing beyond the tube, and

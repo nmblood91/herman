@@ -8,13 +8,15 @@ whether a part is worth redesigning. Inserts and screws are here because they
 are the parts that get ordered in the wrong size, and because a part that has
 already been printed cannot be re-tapped for a different insert.
 
-**One planter is 1,024 g of printed parts**, everything but the camera mount.
-At $12 per kg, PETG or PLA, that is $12.29 of filament per unit. Two parts are 46% of it: the main electronics
+**One planter is 1,021 g of printed parts**, everything but the camera mount.
+At $12 per kg, PETG or PLA, that is $12.25 of filament per unit. Two parts are 46% of it: the main electronics
 rear at 270 g and the right gantry holder rear at 205 g.
 
 The water tube's cable chain is bought, not printed: an S10 chain, 1 m for
 $10, in [BOM.md](BOM.md) under the watering system. The printed one couldn't
-be made to run right. Going back to it is on the [ROADMAP.md](ROADMAP.md).
+be made to run right. The chain comes with its own end brackets, so there is
+no printed anchor either: the fixed end's bracket screws to the bottom board,
+and the moving end into the V-slot adapter's two extra M4 inserts with M4×8. Going back to it is on the [ROADMAP.md](ROADMAP.md).
 
 ## Conventions
 
@@ -54,7 +56,6 @@ be made to run right. Going back to it is on the [ROADMAP.md](ROADMAP.md).
 | Main electronics, front | 1 | 65 g | 0 | 0 | 0 | 0 | 0 | 0 |
 | STEMMA QT sub hub, rear | 2 | 80 g | 4 × M4 (long) | 4 × M4×12 | 0 | 0 | 0 | 0 |
 | STEMMA QT sub hub, fronts (front and back cover) | 2 | 15 g the pair | 0 | 0 | 4 | 0 | 0 | 0 |
-| Cable chain anchor | 1 | 3 g | 0 | 0 | 2 | 0 | 0 | 0 |
 | Camera module mount | 1 | — | — | — | — | — | — | — |
 
 ## Fastener totals
@@ -73,14 +74,14 @@ by hand, so re-total it if the table changes.
 | M3×10 socket cap | 6 | $0.05 | $0.30 | Maker | 2 into the right gantry holder front's inserts, holding the pump · 4 into the motor's own tapped holes |
 | M3×6 socket cap | 4 | $0.05 | $0.20 | Maker | the gantry face's four corners, into the adapter's four M3 inserts. The face has only 2 mm of plastic under the head and the insert holes are 6.4 mm deep: M3×8 would barely fit and M3×10 bottoms out |
 | M5×10 flat head | 4 | $0.40 | $1.60 | Maker | through the V-slot gantry plate into the adapter's 4 M5 inserts — flat, not socket, see below |
-| #4 × 3/8" | 24 | $0.08 | $1.92 | Maker | electronics rear 12, sub hubs 8, right gantry front 2, cable chain anchor 2 |
+| #4 × 3/8" | 22 | $0.08 | $1.76 | Maker | electronics rear 12, sub hubs 8, right gantry front 2 |
 | M5 shoulder bolt | 3 | $1.00 | $3.00 | Maker | M4 inserts — left gantry holder front 2, right gantry holder front 1 |
 | Wago 5-slot | 1 | $0.50 | $0.50 | Maker | main electronics rear: the busbar's ground |
 | Wago 3-slot | 2 | $0.30 | $0.60 | Maker | main electronics rear: the busbar's +12 V, and the junction for the LED strip's grounds |
-| **Total** | **113** | | **$19.79** |  | |
+| **Total** | **111** | | **$19.63** |  | |
 
-**38 heat-set inserts, 72 fasteners and 3 Wago connectors per planter —
-$19.79 of hardware.**
+**38 heat-set inserts, 70 fasteners and 3 Wago connectors per planter —
+$19.63 of hardware.**
 
 The heat-set inserts are $9.44 of that: 48% of the cost from 34% of the
 pieces, and the single biggest line at $7.00 for the long M4s alone. That is
@@ -90,8 +91,8 @@ before a redesign adds two more bosses to something.
 The idler wheels the shoulder bolts carry are not counted here — they are a
 drive component and sit in [BOM.md](BOM.md) under core structure.
 
-Against the filament: 1,024 g is $12.29 at $12 per kg, so
-**$32.08 of raw material per planter** for everything printed and everything
+Against the filament: 1,021 g is $12.25 at $12 per kg, so
+**$31.88 of raw material per planter** for everything printed and everything
 holding it together.
 
 **The thread-by-thread check**, worth re-running after any edit:
@@ -178,7 +179,7 @@ Only the parts with a constraint worth recording.
   3 B+ development boards, and 65 × 56 mm for the Pi 3 A+ that is the
   production target. Port faces differ too. It also sits inside the enclosure while the water path stays outside, so
   nothing on it should be reachable by a leak from above. The 12 `#4` screws
-  here are half of every `#4` in the build, which fits — that is board
+  here are more than half of every `#4` in the build, which fits — that is board
   mounting. Its three Wagos are the busbar, a 3-slot for +12 V and a
   5-slot for ground, plus a second 3-slot where the LED strip's grounds meet. The pump and LED
   harnesses use a cheaper lever nut instead, counted in [BOM.md](BOM.md). The front is a flat 6 mm
@@ -207,11 +208,6 @@ Only the parts with a constraint worth recording.
   gets all four. An earlier design also had four M5×16 from the adapter into
   rail T-nuts; those are gone, and the rail's four T-nuts now belong to the
   gantry covers.
-
-- **Cable chain anchor** — holds the fixed end of the bought S10 chain that
-  carries the outlet tube to the moving carriage, and takes the two `#4`. The
-  chain's moving end screws into the V-slot adapter's two extra M4 inserts
-  with M4×8. The chain itself is in [BOM.md](BOM.md).
 
 ## Still to come
 
