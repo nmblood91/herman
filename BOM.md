@@ -29,16 +29,16 @@ builder buys no filament.
 | Core structure | $157.00 | complete |
 | Printed parts — filament | $12.29 | complete — 1,024 g at $12 per kg |
 | Printed parts — fasteners and inserts | $19.79 | complete |
-| Motion and control | $43.40 | 3 — harness heat shrink, 18 AWG wire, ferruled lead |
+| Motion and control | $43.40 | 4 — harness heat shrink, pump heat shrink, 18 AWG wire, ferruled lead |
 | Compute and monitoring | $40.00 | complete |
 | Sensing | $61.10 | 1 — heat shrink |
 | Watering system | $45.00 | complete |
 | Lighting | $10.60 | 1 — hook-up wire |
 | Power and electronics | $17.30 | 1 — superglue |
-| **Running total** | **$406.48** | **6 lines outstanding** |
+| **Running total** | **$406.48** | **7 lines outstanding** |
 
-Close to final. Six lines are left: the pump harness's heat shrink, 18 AWG
-wire and ferruled lead, the sensor cables' heat shrink, the LED strip's
+Close to final. Seven lines are left: the gantry harness's heat shrink, the
+small heat shrink on the pump's solder joints, 18 AWG wire and ferruled lead, the sensor cables' heat shrink, the LED strip's
 hook-up wire, and the superglue for the Wagos. They are short
 lengths of wire and tubing and a dab of glue, so a finished prototype comes to a little over
 **$406**.
@@ -61,7 +61,7 @@ the shelf and the reservoir: **$326.48** of parts.
 |---|---|---|---|
 | Printed Parts | filament, the 38 heat-set inserts | $21.73 | printing, fitting the inserts |
 | Sensor Pack | all of *Sensing* | $61.10 + heat shrink | address pads soldered, cables made up and sealed |
-| Gantry Pack | everything on the right-hand gantry end: motor, limit switch, pump, the pump and wiring harness lines in *Motion and control*, the 1 A fuse, the flyback diode, tubing | $51.90 + harness heat shrink, 18 AWG wire, ferruled lead | pump harness built and its diode checked, home switch rewired and checked, motor, switch and pump leads made up into one labeled harness |
+| Gantry Pack | everything on the right-hand gantry end: motor, limit switch, pump, the pump and wiring harness lines in *Motion and control*, the 1 A fuse, the flyback diode, tubing | $51.90 + harness and pump heat shrink, 18 AWG wire, ferruled lead | pump leads soldered and sealed, pump harness built and its diode checked, home switch rewired and checked, motor, switch and pump leads made up into one labeled harness |
 | Light Pack | all of *Lighting*, the 2 A fuse, the 22 AWG data and ground wires | $11.60 + hook-up wire | cable soldered to the strip and sealed |
 | Brain Box | SKR Pico, Pi, microSD, power supply, DC jack, 5 A fuse, 14 AWG wire, the 3 Wagos | $94.90 | Pico flashed, SD card set up, busbar wired |
 
@@ -98,7 +98,8 @@ system.
 | Item | Qty | Unit | Line total | Source | Notes |
 |---|---|---|---|---|---|
 | BTT SKR Pico | 1 | $40.00 | $40.00 | BIQU or Alibaba | TMC2209 drivers are **embedded**; often cheaper on Alibaba. Comes with the 5-wire cable to the Pi |
-| Heat shrink, 3/4", 3:1 | 20 in | TBD | TBD | Herman | the wiring harness |
+| Heat shrink, 3/4", 3:1 | 20 in | TBD | TBD | Herman | the gantry harness: motor, home switch and pump leads in one run |
+| Heat shrink, small | 2 pieces | TBD | TBD | Herman | the pump's two solder joints, where its leads meet its terminals |
 | Wire, 18 AWG | 30 in | TBD | TBD | Herman | the pump run |
 | Lever nuts | 2 | $0.20 | $0.40 | Herman | pump harness: the diode and the pump leads meet in them, beside the pump |
 | Ferruled lead, 18 AWG | 4 in | TBD | TBD | Herman | pump to SKR Pico harness, into the HB screw terminal |
@@ -247,9 +248,10 @@ three are counted in [PRINTED_PARTS.md](PRINTED_PARTS.md), so there
 is no line for them here.
 
 **The harnesses use a different lever nut**, not Wagos, at $0.20 each: two in
-the pump harness (Motion) and three in the LED harness (Lighting). The diode
-and the pump leads land in the pump pair rather than being soldered to the
-pump terminals; see [deploy/README.md](deploy/README.md).
+the pump harness (Motion) and three in the LED harness (Lighting). The pump's
+own short leads are soldered to its terminals and sealed in small heat
+shrink; those leads and the diode meet in the pump pair, so the diode is never
+soldered and stays easy to inspect; see [deploy/README.md](deploy/README.md).
 
 **See [POWER_SYSTEM.md](POWER_SYSTEM.md) for full electrical specifications.**
 

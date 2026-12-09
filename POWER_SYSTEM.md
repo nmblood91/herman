@@ -160,8 +160,9 @@ Wago, another 3-slot, sits beside them and joins the LED strip's grounds;
 see *LED Strip Wiring*.
 
 Lever connectors rather than a solder busbar or a screw block, for the same
-reason the pump leads land in lever nuts rather than on the pump terminals: the
-joints have to open for service without a soldering iron.
+reason the flyback diode sits in lever nuts rather than being soldered across
+the pump terminals: the joints have to open for service without a soldering
+iron.
 
 - Gauge per run is in *Wire gauge* below
 - A 221-412/413/415 accepts 24–12 AWG, so **10 AWG will not fit one**. A run
@@ -244,10 +245,10 @@ run, so this costs nothing but stiffness.
 - 18 AWG, straight into the HB screw terminal — see *Wire gauge* above
 - Both pump leads land on the SKR's HB connector, not on the busbar — that is
   what lets Klipper switch it
-- The flyback diode and the pump leads meet at a pair of 3-way lever connectors
-  beside the pump, rather than being soldered to the pump terminals. The diode
-  is the part most worth being able to inspect, and that junction keeps it
-  openable — see [deploy/README.md](deploy/README.md)
+- Short leads are soldered to the pump's two terminals and sealed in small
+  heat shrink. Those leads and the flyback diode meet at a pair of 3-way lever
+  connectors beside the pump, so the diode itself is never soldered. It is the
+  part most worth being able to inspect, and that junction keeps it openable — see [deploy/README.md](deploy/README.md)
 
 ### LED Strip Wiring
 - A 3-conductor 20 AWG cable, about 2 ft, carrying +12 V, data and ground out
