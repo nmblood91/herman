@@ -237,6 +237,22 @@ What it can see follows from where it sits. The 120° lens on the Camera
   the ribbon wants a gentle radius rather than a fold. See [BOM.md](BOM.md) and
   [ROADMAP.md](ROADMAP.md).
 
+## Print settings
+
+Every part prints with the same settings, and every part fits a 256 × 256 mm bed:
+
+| Setting | Value |
+|---|---|
+| Material | PLA or PETG |
+| Nozzle | 0.4 mm |
+| Layer height | 0.2 mm |
+| Infill | 15% gyroid |
+| Supports | Only where a part needs them |
+
+The electronics box rear looks best with its bottom 5 mm in a second colour
+(a filament change after layer 25): the holes in its floor are much easier to
+see when wiring.
+
 ## Worth capturing later
 
 The obvious next columns once the open items above are closed: material and
