@@ -34,13 +34,13 @@ builder buys no filament.
 | Sensing | $61.10 | 1 — heat shrink |
 | Watering system | $45.00 | complete |
 | Lighting | $10.60 | 1 — hook-up wire |
-| Power and electronics | $17.30 | complete |
-| **Running total** | **$406.48** | **5 lines outstanding** |
+| Power and electronics | $17.30 | 1 — superglue |
+| **Running total** | **$406.48** | **6 lines outstanding** |
 
-Close to final. Five lines are left: the pump harness's heat shrink, 18 AWG
-wire and ferruled lead, the sensor cables' heat shrink, and the LED strip's
-hook-up wire. They are short
-lengths of wire and tubing, so a finished prototype comes to a little over
+Close to final. Six lines are left: the pump harness's heat shrink, 18 AWG
+wire and ferruled lead, the sensor cables' heat shrink, the LED strip's
+hook-up wire, and the superglue for the Wagos. They are short
+lengths of wire and tubing and a dab of glue, so a finished prototype comes to a little over
 **$406**.
 
 Two lines carry no cost on purpose. The reservoir is bring-your-own, and
@@ -51,9 +51,11 @@ there is no bought nozzle — the tube is held by a printed part.
 The Maker Kit has add-ons that take one part of the build off the builder's
 hands. Each is priced from the lines below it, plus labour. Printed parts are
 never inside a pack: they are their own add-on, so a builder who can print
-still gets every pack. Counting each line once, all of them plus the Maker
-Kit come to the whole planter except the shelf and the reservoir: **$326.48**
-of parts.
+still gets every pack. There is no motion pack: the motion parts ($90.00)
+need no work before the gantry is built, so they stay with the builder's
+shopping list and the Maker Kit. Counting each line once, the add-ons, the
+motion parts and the Maker Kit come to the whole planter except the shelf and
+the reservoir: **$326.48** of parts.
 
 | Add-on | Lines it takes | Parts cost | Work done for the builder |
 |---|---|---|---|
@@ -61,7 +63,6 @@ of parts.
 | Sensor Pack | all of *Sensing* | $61.10 + heat shrink | address pads soldered, cables made up and sealed |
 | Pump Pack | pump, pump harness lines in *Motion and control*, the 1 A fuse, the flyback diode, tubing | $37.90 + heat shrink, 18 AWG wire, ferruled lead | harness built, diode fitted and checked, ferrules crimped |
 | Light Pack | all of *Lighting*, the 2 A fuse, the 22 AWG data and ground wires | $11.60 + hook-up wire | cable soldered to the strip and sealed |
-| Motion Pack | rail, motor, belt, pulleys, tensioner, T nuts, limit switch, cable chain | $90.00 | home switch rewired and checked |
 | Brain Box | SKR Pico, Pi, microSD, power supply, DC jack, 5 A fuse, 14 AWG wire, the 3 Wagos | $94.90 | Pico flashed, SD card set up, busbar wired |
 
 The Maker Kit's own hardware ($21.79) is the same whichever add-ons are
@@ -236,6 +237,7 @@ shifter is needed.
 | 1N5822 flyback diode, 3 A Schottky | 1 | $2.00 | $2.00 | Maker | **required**, see [POWER_SYSTEM.md](POWER_SYSTEM.md) |
 | Wire, 14 AWG | 12 in | $1.00 | $1.00 | Herman | charger to busbar, busbar to SKR |
 | Wire, 22 AWG | 2 | $0.25 | $0.50 | Herman | LED data and ground reference |
+| Superglue | a few drops | TBD | TBD |  | holds the three Wagos down in the main electronics rear |
 
 **The busbar is the Wago connectors**, not a separate part — a 3-slot 221 for
 +12V and a 5-slot for ground, at the main electronics rear, are the
