@@ -13,8 +13,8 @@ Maker Kit's hardware kit. `Herman` means we make it up or supply it
 ourselves. `BYO` is what the builder already has. Any other name is the store
 it is bought from, and blank means the store is still to be filled in. `TBD`
 means it is not decided yet whether the kit includes it. The website's *Buy
-the electronics* step (`herman-web/src/content/steps/buy-the-parts.mdx`)
-lists every line the builder buys, so change both together. The Pre-Wired Kit ships everything except the shelf and the
+parts* step lists every line the builder buys, with its store, from
+`herman-web/src/data/shopping.ts`, so change both together. The Pre-Wired Kit ships everything except the shelf and the
 reservoir.
 
 **Printed Parts** is an add-on to the Maker Kit: every printed part, printed
@@ -166,8 +166,8 @@ latency-sensitive.
 | Item | Qty | Unit | Line total | Source | Notes |
 |---|---|---|---|---|---|
 | Capacitive soil moisture sensor (Adafruit STEMMA) | 4 | $9.00 | $36.00 | Adafruit | one per plant; its cable is the line below |
-| STEMMA QT cable, 200 mm | 4 | $2.00 | $8.00 | Adafruit | each sensor to its sub hub |
-| STEMMA QT (Qwiic) to Dupont header cable, 200 mm | 1 | $2.00 | $2.00 | Adafruit | the branch hub to the Pi's header pins |
+| STEMMA QT cable, 200 mm | 4 | $2.00 | $8.00 | Herman | each sensor to its sub hub |
+| STEMMA QT (Qwiic) to Dupont header cable, 200 mm | 1 | $2.00 | $2.00 | Herman | the branch hub to the Pi's header pins |
 | 5-pin Dupont housing | 1 | $0.10 | $0.10 | Herman | optional; tidies up the Dupont end of the cable above |
 | STEMMA QT 5-port passive hub | 3 | $3.00 | $9.00 | Adafruit | two sub hubs over the plants, and a branch hub in the electronics box |
 | STEMMA QT cable, 500 mm, heat-shrunk | 2 | $3.00 | $6.00 | Herman | each sub hub to the branch hub |
