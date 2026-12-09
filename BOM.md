@@ -168,7 +168,7 @@ latency-sensitive.
 | Capacitive soil moisture sensor (Adafruit STEMMA) | 4 | $9.00 | $36.00 | Adafruit | one per plant; its cable is the line below |
 | STEMMA QT cable, 200 mm | 4 | $2.00 | $8.00 | Herman | each sensor to its sub hub |
 | STEMMA QT (Qwiic) to Dupont header cable, 200 mm | 1 | $2.00 | $2.00 | Herman | the branch hub to the Pi's header pins |
-| 5-pin Dupont housing | 1 | $0.10 | $0.10 | Herman | optional; tidies up the Dupont end of the cable above |
+| 5-pin Dupont housing | 1 | $0.10 | $0.10 | Herman | in the hardware kit; the builder is encouraged to move the cable above's four Dupont contacts into it: red, blue, yellow, empty, black, so it goes onto Pi pins 1–9 in one piece |
 | STEMMA QT 5-port passive hub | 3 | $3.00 | $9.00 | Adafruit | two sub hubs over the plants, and a branch hub in the electronics box |
 | STEMMA QT cable, 500 mm, heat-shrunk | 2 | $3.00 | $6.00 | Herman | each sub hub to the branch hub |
 | Heat shrink | a few lengths | TBD | TBD | Herman | the sensor cables |
