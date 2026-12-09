@@ -51,23 +51,23 @@ there is no bought nozzle — the tube is held by a printed part.
 The Maker Kit has add-ons that take one part of the build off the builder's
 hands. Each is priced from the lines below it, plus labour. Printed parts are
 never inside a pack: they are their own add-on, so a builder who can print
-still gets every pack. There is no motion pack: the motion parts ($90.00)
-need no work before the gantry is built, so they stay with the builder's
-shopping list and the Maker Kit. Counting each line once, the add-ons, the
-motion parts and the Maker Kit come to the whole planter except the shelf and
-the reservoir: **$326.48** of parts.
+still gets every pack. The rest of the motion parts, the rail, belt,
+pulleys, tensioner, T nuts and cable chain ($76.00), need no work before the
+gantry is built, so they are in no pack. Counting each line once, the
+add-ons, those motion parts and the Maker Kit come to the whole planter except
+the shelf and the reservoir: **$326.48** of parts.
 
 | Add-on | Lines it takes | Parts cost | Work done for the builder |
 |---|---|---|---|
 | Printed Parts | filament, the 38 heat-set inserts | $21.73 | printing, fitting the inserts |
 | Sensor Pack | all of *Sensing* | $61.10 + heat shrink | address pads soldered, cables made up and sealed |
-| Pump Pack | pump, pump harness lines in *Motion and control*, the 1 A fuse, the flyback diode, tubing | $37.90 + heat shrink, 18 AWG wire, ferruled lead | harness built, diode fitted and checked, ferrules crimped |
+| Gantry Pack | everything on the right-hand gantry end: motor, limit switch, pump, the pump and wiring harness lines in *Motion and control*, the 1 A fuse, the flyback diode, tubing | $51.90 + harness heat shrink, 18 AWG wire, ferruled lead | pump harness built and its diode checked, home switch rewired and checked, motor, switch and pump leads made up into one labeled harness |
 | Light Pack | all of *Lighting*, the 2 A fuse, the 22 AWG data and ground wires | $11.60 + hook-up wire | cable soldered to the strip and sealed |
 | Brain Box | SKR Pico, Pi, microSD, power supply, DC jack, 5 A fuse, 14 AWG wire, the 3 Wagos | $94.90 | Pico flashed, SD card set up, busbar wired |
 
 The Maker Kit's own hardware ($21.79) is the same whichever add-ons are
 bought. Three of its lines also come fitted in an add-on: the inserts in
-Printed Parts, the diode in the Pump Pack and the Wagos in the Brain Box. With
+Printed Parts, the diode in the Gantry Pack and the Wagos in the Brain Box. With
 those, the loose ones in the kit are spares. Only the screws and the M5
 shoulder bolts ($9.25) are in no add-on.
 

@@ -215,6 +215,8 @@ Only the parts with a constraint worth recording.
 
 ## Still to come
 
+- **11 mm wrench.** A printed tool for the DC jack's nut, shipped in the
+  print files so a Maker needs no wrench of their own. Not weighed yet.
 - **Camera module mount.** An optional paid add-on, not part of the base build.
   It takes the standard 15-pin CSI ribbon, which the Pi 3 A+ and every
   development board share — the narrow 22-pin connector on the Pi Zero 2 W is
