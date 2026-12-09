@@ -166,11 +166,11 @@ latency-sensitive.
 
 | Item | Qty | Unit | Line total | Source | Notes |
 |---|---|---|---|---|---|
-| Capacitive soil moisture sensor (Adafruit STEMMA) | 4 | $9.00 | $36.00 | Adafruit | one per plant; its cable is the line below |
-| STEMMA QT cable, 200 mm | 4 | $2.00 | $8.00 | Herman | each sensor to its sub hub |
-| STEMMA QT (Qwiic) to Dupont header cable, 200 mm | 1 | $2.00 | $2.00 | Herman | the branch hub to the Pi's header pins |
+| Capacitive soil moisture sensor (Adafruit STEMMA) | 4 | $9.00 | $36.00 | Adafruit | [product 4026](https://www.adafruit.com/product/4026); one per plant; its cable is the line below |
+| STEMMA to STEMMA QT cable (JST PH to JST SH), 200 mm | 4 | $2.00 | $8.00 | Herman | [Adafruit product 4424](https://www.adafruit.com/product/4424); each sensor to its sub hub. The sensor's port is the larger JST PH, so a plain QT cable won't fit it |
+| STEMMA QT (Qwiic) to Dupont header cable, 150 mm | 1 | $2.00 | $2.00 | Herman | [Adafruit product 4397](https://www.adafruit.com/product/4397) (out of stock there in December 2026; Adafruit links to it on DigiKey); the branch hub to the Pi's header pins |
 | 5-pin Dupont housing | 1 | $0.10 | $0.10 | Herman | in the hardware kit; the builder is encouraged to move the cable above's four Dupont contacts into it: red, blue, yellow, empty, black, so it goes onto Pi pins 1–9 in one piece |
-| STEMMA QT 5-port passive hub | 3 | $3.00 | $9.00 | Adafruit | two sub hubs over the plants, and a branch hub in the electronics box |
+| STEMMA QT 5-port passive hub | 3 | $3.00 | $9.00 | Adafruit | [product 5625](https://www.adafruit.com/product/5625); two sub hubs over the plants, and a branch hub in the electronics box |
 | STEMMA QT cable, 500 mm, heat-shrunk | 2 | $3.00 | $6.00 | Herman | each sub hub to the branch hub |
 | Heat shrink, 3 sizes | per sensor, ×4 | TBD | TBD | Herman | sizes, lengths and order TBD. Over each sensor's electronics, the cable's connector and the 200 mm cable, leaving a short free end to plug into the sub hub |
 
@@ -187,7 +187,7 @@ are solder pads on the sensors rather than a purchased part.
 
 | Item | Qty | Unit | Line total | Source | Notes |
 |---|---|---|---|---|---|
-| 12 V peristaltic pump | 1 | $30.00 | $30.00 | Adafruit | not tapped — mounts on M3 inserts |
+| 12 V peristaltic pump | 1 | $30.00 | $30.00 | Adafruit | [product 1150](https://www.adafruit.com/product/1150); not tapped — mounts on M3 inserts |
 | Reservoir | 1 | BYO | — | BYO | top-loaded; a Nalgene works |
 | Tubing and barb fittings | 1 set | $5.00 | $5.00 | Herman | |
 | Cable chain, S10, 1 m | 1 | $10.00 | $10.00 | Amazon | carries the tube to the carriage. Moving end takes 2 × M4×8 into the V-slot adapter; the chain folds down and lies on the bottom board, and its fixed end's own bracket, which comes with the chain, is screwed to the board. Was printed — see [ROADMAP.md](ROADMAP.md) |

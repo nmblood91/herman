@@ -32,7 +32,7 @@ Configure sensor addresses using the A0 and A1 address pads on each sensor accor
 
 Three 5-port passive hubs. Two sit over the plants with two soil sensors
 attached to each. Each joins the third, the branch hub inside the electronics
-box, by a 500 mm STEMMA QT (Qwiic) cable, and a 200 mm Qwiic to Dupont
+box, by a 500 mm STEMMA QT (Qwiic) cable, and a 150 mm Qwiic to Dupont
 header cable takes the branch hub to the Pi's header pins.
 
 | Hub | Where | Ports used | To |

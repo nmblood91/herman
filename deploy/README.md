@@ -753,7 +753,7 @@ electronics box joins them to the Pi:
 | 4 × sensor drops into the two sub-hubs | 200 mm each |
 | Left sub-hub → branch hub in the box | 500 mm |
 | Right sub-hub → branch hub in the box | 500 mm |
-| Branch hub → Pi | 200 mm |
+| Branch hub → Pi | 150 mm |
 | **Total** | **≈ 2.0 m** |
 
 The two sub-hub runs do not have to match — they are separate branches, and only
