@@ -217,6 +217,9 @@ Only the parts with a constraint worth recording.
 
 - **11 mm wrench.** A printed tool for the DC jack's nut, shipped in the
   print files so a Maker needs no wrench of their own. Not weighed yet.
+- **Eccentric nut wrench.** A printed tool for turning the eccentric nuts on
+  the V-slot gantry plate's wheels, to set the carriage's grip on the rail.
+  Shipped in the print files like the 11 mm wrench. Size and weight TBD.
 - **Camera module mount.** An optional paid add-on, not part of the base build.
   It takes the standard 15-pin CSI ribbon, which the Pi 3 A+ and every
   development board share — the narrow 22-pin connector on the Pi Zero 2 W is

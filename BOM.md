@@ -26,7 +26,7 @@ builder buys no filament.
 
 | Section | Priced so far | Lines still to price |
 |---|---|---|
-| Core structure | $157.00 | complete |
+| Core structure | $157.00 | 1 — googly eyes |
 | Printed parts — filament | $12.29 | complete — 1,024 g at $12 per kg |
 | Printed parts — fasteners and inserts | $19.79 | complete |
 | Motion and control | $43.40 | 4 — harness heat shrink, pump heat shrink, 18 AWG wire, ferruled lead |
@@ -35,12 +35,12 @@ builder buys no filament.
 | Watering system | $45.00 | complete |
 | Lighting | $10.60 | 1 — hook-up wire |
 | Power and electronics | $17.30 | 1 — superglue |
-| **Running total** | **$406.48** | **7 lines outstanding** |
+| **Running total** | **$406.48** | **8 lines outstanding** |
 
-Close to final. Seven lines are left: the gantry harness's heat shrink, the
+Close to final. Eight lines are left: the gantry harness's heat shrink, the
 small heat shrink on the pump's solder joints, 18 AWG wire and ferruled lead, the sensor cables' heat shrink, the LED strip's
-hook-up wire, and the superglue for the Wagos. They are short
-lengths of wire and tubing and a dab of glue, so a finished prototype comes to a little over
+hook-up wire, the superglue for the Wagos, and the gantry face's googly eyes. They are short
+lengths of wire and tubing, a dab of glue and two stick-on eyes, so a finished prototype comes to a little over
 **$406**.
 
 Two lines carry no cost on purpose. The reservoir is bring-your-own, and
@@ -83,6 +83,7 @@ shoulder bolts ($9.25) are in no add-on.
 | GT2 idler pulley | 3 | $2.00 | $6.00 | Herman | ride on the shoulder bolts in the gantry holder fronts |
 | NEMA 17 stepper motor, 42 × 23 mm, with its cable | 1 | $11.00 | $11.00 | Amazon | right-hand gantry holder |
 | Belt tensioner block | 1 | $2.00 | $2.00 | Herman |  |
+| Googly eyes, 18 mm | 2 | TBD | TBD | Maker | stick into the two round 18.2 mm recesses on the gantry face |
 
 ## Printed parts
 
@@ -171,7 +172,7 @@ latency-sensitive.
 | 5-pin Dupont housing | 1 | $0.10 | $0.10 | Herman | in the hardware kit; the builder is encouraged to move the cable above's four Dupont contacts into it: red, blue, yellow, empty, black, so it goes onto Pi pins 1–9 in one piece |
 | STEMMA QT 5-port passive hub | 3 | $3.00 | $9.00 | Adafruit | two sub hubs over the plants, and a branch hub in the electronics box |
 | STEMMA QT cable, 500 mm, heat-shrunk | 2 | $3.00 | $6.00 | Herman | each sub hub to the branch hub |
-| Heat shrink | a few lengths | TBD | TBD | Herman | the sensor cables |
+| Heat shrink, 3 sizes | per sensor, ×4 | TBD | TBD | Herman | sizes, lengths and order TBD. Over each sensor's electronics, the cable's connector and the 200 mm cable, leaving a short free end to plug into the sub hub |
 
 **Three hubs.** A left and a right sub hub hang over the plants on the front
 rail, feeding two sensors each over 200 mm cables. Each runs 500 mm back to a
