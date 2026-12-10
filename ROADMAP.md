@@ -22,8 +22,8 @@
 - improve user experience and UI polish
 - harden the physical design and wiring harness
 - simplify installation and setup steps
-- replace `git pull` with a real update mechanism — the package is built
-  (deploy/package/README.md); the update button is not — see below
+- replace `git pull` with a real update mechanism — done: the package and an
+  update button (deploy/package/README.md) — see below
 - maybe print the cable chain again instead of buying it — see below
 - build a service and support process
 - create a replacement parts catalog
@@ -35,8 +35,9 @@
 for Trixie arm64, with both Python environments, Klipper and the web app
 prebuilt, served from a signed apt repository at apt.hermantherobot.com. The
 package adds that repository to the Pi itself, so `apt upgrade` is the update.
-See [deploy/package/README.md](deploy/package/README.md). Still open: the
-update action in the web UI, unattended upgrades, and the factory image.
+The web page also checks daily and offers **Hold to update** on the Calibration
+tab. See [deploy/package/README.md](deploy/package/README.md). Still open:
+unattended upgrades, if wanted, and the factory image.
 Herman is GPL-3.0-only, the same license as Klipper.
 
 `git pull` is not an update mechanism. It brings new source, but the systemd

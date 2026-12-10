@@ -8,3 +8,7 @@ pi ALL=(root) NOPASSWD: /usr/bin/timedatectl set-timezone *
 pi ALL=(root) NOPASSWD: /usr/bin/systemctl poweroff, /usr/bin/systemctl reboot
 # The Network name panel. The helper is root-owned and checks the name itself.
 pi ALL=(root) NOPASSWD: /usr/sbin/greenthumb-set-hostname *
+# The Update section of Software, on the Calibration tab: check for and install
+# an update. Starts the units only; what they run is fixed, in the root-owned
+# /usr/lib/greenthumb/greenthumb-update.
+pi ALL=(root) NOPASSWD: /usr/bin/systemctl start --no-block greenthumb-update.service, /usr/bin/systemctl start --no-block greenthumb-update-check.service

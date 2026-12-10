@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import { API_BASE } from '../api'
+import { UpdateSection } from './UpdateSection'
 
 // What is running: the release, the commit the API process started from, and
 // the commit this page was built from. The two warnings are the point -- a
 // pull without a restart, and a pull without a frontend rebuild, both look
 // like features that do not work.
-export function VersionPanel() {
+export function VersionPanel({ update }) {
   const [build, setBuild] = useState(null)
 
   useEffect(() => {
@@ -68,6 +69,7 @@ export function VersionPanel() {
               </p>
             )}
         </div>
+        {update && <UpdateSection update={update} />}
       </div>
     </section>
   )

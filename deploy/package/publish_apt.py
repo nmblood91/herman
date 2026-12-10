@@ -34,7 +34,13 @@ from pathlib import Path
 
 COMPONENT = "main"
 ARCH = "arm64"
-NAME = re.compile(r"^greenthumb_(?P<version>[^_]+)_(?P<suite>[a-z]+)_arm64\.deb$")
+
+
+def name_pattern(arch: str) -> re.Pattern:
+    return re.compile(rf"^greenthumb_(?P<version>[^_]+)_(?P<suite>[a-z]+)_{arch}\.deb$")
+
+
+NAME = name_pattern(ARCH)
 
 
 def control_fields(deb: Path) -> str:
@@ -178,7 +184,7 @@ def publish_suite(repo: Path, suite: str, key: str) -> None:
     # The newest under a fixed name, for the one manual download a new
     # planter needs before apt takes over.
     newest = max(debs, key=lambda deb: version_key(NAME.match(deb.name)["version"]))
-    shutil.copyfile(newest, repo / f"greenthumb_latest_{suite}_arm64.deb")
+    shutil.copyfile(newest, repo / f"greenthumb_latest_{suite}_{ARCH}.deb")
     print(f"{suite}: {len(debs)} package(s), latest {newest.name}")
 
 
@@ -187,7 +193,12 @@ def main() -> int:
     parser.add_argument("--repo", required=True, type=Path, help="local mirror of the apt site")
     parser.add_argument("--key", required=True, help="the signing key's ID or fingerprint")
     parser.add_argument("debs", nargs="*", type=Path, help=".deb files to add")
+    # Only for testing the update path on a PC with an amd64 test build; a
+    # planter is arm64 and nothing else is ever published.
+    parser.add_argument("--arch", default="arm64", help=argparse.SUPPRESS)
     args = parser.parse_args()
+    global ARCH, NAME
+    ARCH, NAME = args.arch, name_pattern(args.arch)
 
     repo = args.repo.resolve()
     suites = {path.name for path in (repo / "pool").glob("*") if path.is_dir()}

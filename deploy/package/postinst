@@ -34,6 +34,9 @@ case "$1" in
 
     systemctl daemon-reload || true
     systemctl enable klipper.service greenthumb-api.service nginx.service
+    # The daily look for a newer version, so the web page can say one is ready.
+    # Only looks: installing is always the owner's choice.
+    systemctl enable greenthumb-update-check.timer
     # Only on a running system: in a chroot building an image there is no
     # systemd to restart anything, and enabling is enough.
     if [ -d /run/systemd/system ]; then
@@ -52,6 +55,7 @@ case "$1" in
       # and only a restart loads the new.
       systemctl restart klipper.service
       systemctl restart greenthumb-api.service
+      systemctl start greenthumb-update-check.timer || true
       nginx -t
       systemctl reload-or-restart nginx.service
     fi

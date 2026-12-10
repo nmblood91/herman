@@ -5,9 +5,9 @@ case "$1" in
   remove | deconfigure)
     # Not on an upgrade: postinst restarts both onto the new code instead.
     if [ -d /run/systemd/system ]; then
-      systemctl stop greenthumb-api.service klipper.service || true
+      systemctl stop greenthumb-update-check.timer greenthumb-api.service klipper.service || true
     fi
-    systemctl disable greenthumb-api.service klipper.service || true
+    systemctl disable greenthumb-update-check.timer greenthumb-api.service klipper.service || true
     ;;
 esac
 

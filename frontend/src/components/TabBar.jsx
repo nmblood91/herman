@@ -1,4 +1,4 @@
-export function TabBar({ activeTab, onChange }) {
+export function TabBar({ activeTab, onChange, dots = {} }) {
   // Ordered by how often you open them: what the plants are doing, then
   // driving the thing by hand, then what it does unattended, then the trend
   // you check on it, then the build-time facts and checks. Help is last, and
@@ -25,6 +25,8 @@ export function TabBar({ activeTab, onChange }) {
           onClick={() => onChange(tab.key)}
         >
           {tab.label}
+          {/* Something waiting in that tab, such as an update. */}
+          {dots[tab.key] && <span className="tab-dot" aria-label="(new)" />}
         </button>
       ))}
     </nav>

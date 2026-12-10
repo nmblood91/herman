@@ -46,7 +46,7 @@ from greenthumb.hardware.soil_sensors import (
 from greenthumb.history import DEFAULT_DB_PATH, HistoryStore
 from greenthumb.models import SensorSample, PlantSpec, PlantStatus
 from greenthumb.plants import default_plants, label_for, sweep_edge_limits, zone_for
-from greenthumb import care, dances, soak, state, system_power
+from greenthumb import care, dances, soak, state, system_power, system_update
 
 logger = logging.getLogger(__name__)
 
@@ -86,6 +86,12 @@ STARTUP_HOME_MAX_FAILURES = 3
 
 # "Not given" for optional fields where None means "clear it". See save_soil.
 UNCHANGED = object()
+
+
+# How long to wait for a started update unit to show up, and how often to look
+# while it runs, before handing the hardware lock back.
+UPDATE_START_GRACE_SECONDS = 15.0
+UPDATE_POLL_SECONDS = 2.0
 
 
 class HardwareBusyError(RuntimeError):
@@ -1938,6 +1944,45 @@ class GreenThumbAutomation:
         except Exception:
             stay_up()
             raise
+
+    def request_update(self) -> dict[str, object]:
+        """Install the newer package, but never in the middle of a dose or a move.
+
+        Holds the hardware lock for the whole update, for the same reason as a
+        shutdown: the upgrade restarts this API and Klipper, and the pump is
+        switched through Klipper, so a dose that started now would be cut off
+        -- or left running -- by the restart. A successful upgrade restarts the
+        API, which ends the lock with the process. If the update unit finishes
+        without that happening (it failed, or there was nothing to install), a
+        watcher hands the lock back so the planter carries on watering.
+        """
+        current = system_update.status()
+        if not current.get("supported"):
+            raise ValueError(str(current.get("detail")))
+        if current.get("updating"):
+            raise ValueError("An update is already running.")
+        if not current.get("available"):
+            raise ValueError("Already up to date. Check for updates first.")
+        self._take_lock("Update")
+        try:
+            system_update.start()
+        except Exception:
+            self._drop_lock()
+            raise
+        threading.Thread(target=self._release_after_update, daemon=True).start()
+        return {"status": "ok", "updating_to": current["available"]}
+
+    def _release_after_update(self) -> None:
+        # --no-block returns before the unit is up, so first wait for it to
+        # appear; one that never shows within the grace period has already
+        # finished, or never started.
+        deadline = monotonic() + UPDATE_START_GRACE_SECONDS
+        while monotonic() < deadline and not system_update.unit_active(system_update.UPDATE_UNIT):
+            sleep(UPDATE_POLL_SECONDS)
+        while system_update.unit_active(system_update.UPDATE_UNIT):
+            sleep(UPDATE_POLL_SECONDS)
+        logger.warning("Update finished without restarting the API; releasing the hardware")
+        self._drop_lock()
 
     def pump_status(self) -> dict[str, object]:
         """The flow rate in use, and the run a calibration would divide by."""

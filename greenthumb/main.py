@@ -16,7 +16,9 @@ from greenthumb.hardware.camera import CameraStream, MJPEG_CONTENT_TYPE, mjpeg_s
 from greenthumb.hardware.lighting import DEFAULT_RAINBOW_SPEED
 from greenthumb.hardware.soil_sensors import MIN_CALIBRATION_SPAN
 from greenthumb.logging_setup import log_event, read_all_logs, read_recent_logs, setup_logging
-from greenthumb import firmware_info, system_clock, system_hostname, system_power, version
+from greenthumb import (
+    firmware_info, system_clock, system_hostname, system_power, system_update, version,
+)
 from greenthumb.plants import sweep_edge_limits, zone_for
 from greenthumb.services.automation import (
     UNCHANGED,
@@ -246,6 +248,30 @@ def system_power_action(payload: dict[str, object] = Body(default_factory=dict))
     action = str(payload.get("action", ""))
     result = automation.request_power(action)
     log_event(f"{action.capitalize()} requested from the UI")
+    return result
+
+
+@app.get(f"{settings.api_prefix}/system/update")
+def get_update_status() -> dict[str, object]:
+    """Installed version, any newer one available, and how the last update went."""
+    return system_update.status()
+
+
+@app.post(f"{settings.api_prefix}/system/update/check")
+def check_for_update() -> dict[str, object]:
+    """Look for a newer version now. Answers at once; poll GET for the result."""
+    return system_update.check()
+
+
+@app.post(f"{settings.api_prefix}/system/update")
+def install_update() -> dict[str, object]:
+    """Install the newer version. Refused with a 409 while the hardware is busy.
+
+    The update restarts this API, so the reply only says it has begun. The page
+    polls GET /system/update until the API is back on the new version.
+    """
+    result = automation.request_update()
+    log_event(f"Update to {result['updating_to']} started from the UI")
     return result
 
 

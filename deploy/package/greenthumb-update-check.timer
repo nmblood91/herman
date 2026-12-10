@@ -1,0 +1,13 @@
+[Unit]
+Description=Check for newer Herman software daily
+
+[Timer]
+# Only checks, so the web page can say an update is ready. Installing it is
+# always the owner's choice, from the Update button.
+OnBootSec=5min
+OnUnitActiveSec=1d
+RandomizedDelaySec=1h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

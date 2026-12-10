@@ -14,6 +14,9 @@ import { MotorDirectionPanel } from './components/MotorDirectionPanel'
 import { ClockPanel } from './components/ClockPanel'
 import { HostnamePanel } from './components/HostnamePanel'
 import { VersionPanel } from './components/VersionPanel'
+import { UpdateNotice } from './components/UpdateNotice'
+import { updateDismissed } from './updateDismissal'
+import { useUpdateStatus } from './useUpdateStatus'
 import { PumpPanel } from './components/PumpPanel'
 import { PowerPanel } from './components/PowerPanel'
 import { CalibrationPanel } from './components/CalibrationPanel'
@@ -85,6 +88,12 @@ const joinNames = (names) =>
 
 function App() {
   const [activeTab, setActiveTab] = useState('plants')
+  // Whether a newer version is ready, for the Calibration tab's dot and note.
+  const update = useUpdateStatus()
+  const [, setNoticeDismissed] = useState(0)
+  const updateWaiting = Boolean(
+    update.status?.available && !updateDismissed(update.status.available),
+  )
   const [overview, setOverview] = useState(null)
   const clock24h = overview?.clock_24h ?? false
   const [plants, setPlants] = useState([])
@@ -424,7 +433,11 @@ function App() {
     <Clock24hContext.Provider value={clock24h}>
     <div className="app-shell">
       <TopBar />
-      <TabBar activeTab={activeTab} onChange={setActiveTab} />
+      <TabBar
+        activeTab={activeTab}
+        onChange={setActiveTab}
+        dots={{ calibration: updateWaiting }}
+      />
       {/* One line, and it answers "what is my planter doing". Shows feedback
           from something you just did while that is fresh, otherwise the
           planter's own computed state -- never the log, which is a record of
@@ -497,6 +510,7 @@ function App() {
           another as Calibration and Logs were. */}
       {activeTab === 'calibration' && (
         <>
+          <UpdateNotice update={update} onDismiss={() => setNoticeDismissed((n) => n + 1)} />
           <ClockPanel onRefresh={loadDashboard} />
           <HostnamePanel />
           <HomeSwitchPanel />
@@ -505,7 +519,7 @@ function App() {
           <CalibrationPanel />
           <LedStripPanel overview={overview} />
           <SystemValuesPanel />
-          <VersionPanel />
+          <VersionPanel update={update} />
           <LogsPanel />
         </>
       )}

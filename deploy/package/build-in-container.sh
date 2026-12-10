@@ -146,6 +146,11 @@ cp -a "$APP" "$ROOT/opt/"
 
 install -D -m 0644 "$SRC/deploy/systemd/greenthumb-api.service" "$ROOT/usr/lib/systemd/system/greenthumb-api.service"
 install -D -m 0644 "$SRC/deploy/package/klipper.service" "$ROOT/usr/lib/systemd/system/klipper.service"
+# Updating from the web page: the units the API may start, and what they run.
+for unit in greenthumb-update.service greenthumb-update-check.service greenthumb-update-check.timer; do
+  install -D -m 0644 "$SRC/deploy/package/$unit" "$ROOT/usr/lib/systemd/system/$unit"
+done
+install -D -m 0755 "$SRC/deploy/package/greenthumb-update" "$ROOT/usr/lib/greenthumb/greenthumb-update"
 install -D -m 0644 "$SRC/deploy/nginx/greenthumb.conf" "$ROOT/etc/nginx/sites-available/greenthumb.conf"
 install -D -m 0755 "$SRC/deploy/pi/greenthumb-set-hostname" "$ROOT/usr/sbin/greenthumb-set-hostname"
 install -D -m 0755 "$SRC/deploy/pi/greenthumb-configure" "$ROOT/usr/sbin/greenthumb-configure"
@@ -170,7 +175,7 @@ Types: deb
 URIs: $APT_URL
 Suites: $CODENAME
 Components: main
-Architectures: arm64
+Architectures: $ARCH
 Signed-By: /usr/share/keyrings/herman-archive-keyring.gpg
 EOF
   CONFFILES="$CONFFILES

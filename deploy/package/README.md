@@ -13,7 +13,7 @@ What the package contains, all built ahead of time:
 | The web app, already built | `/opt/greenthumb/frontend/dist` |
 | Klipper's host at `KLIPPER_COMMIT`, its environment and compiled C helper | `/opt/greenthumb/klipper`, `/opt/greenthumb/klippy-env` |
 | The SKR firmware and `printer.cfg` template | `/opt/greenthumb/deploy/klipper` |
-| systemd units, nginx site, sudoers rules, journald and Wi-Fi settings | `/usr/lib/systemd/system`, `/etc/nginx`, `/etc/sudoers.d/greenthumb`, ... |
+| systemd units (with the update check and install), nginx site, sudoers rules, journald and Wi-Fi settings | `/usr/lib/systemd/system`, `/etc/nginx`, `/etc/sudoers.d/greenthumb`, ... |
 | The apt source and signing key, so updates follow | `/etc/apt/sources.list.d/herman.sources`, `/usr/share/keyrings` |
 
 What it writes on the Pi, and never replaces on an upgrade:
@@ -41,8 +41,15 @@ sudo apt install ./greenthumb_latest_trixie_arm64.deb
 sudo reboot
 ```
 
-That installs the repository and its key along with the package, so from then
-on:
+That installs the repository and its key along with the package. From then on
+the planter looks for a new version once a day (`greenthumb-update-check.timer`)
+and the web page says when one is ready: a dot on the Calibration tab, a note at
+its top, and **Hold to update** under Software. Nothing installs by itself.
+
+The button starts `greenthumb-update.service` through a sudoers rule that allows
+exactly that. It holds the hardware lock while the install runs, so no dose can
+be cut off by the restart. If the install fails, the lock is handed back and
+the log tail shows on the page. Over SSH the same update is:
 
 ```bash
 sudo apt update && sudo apt upgrade

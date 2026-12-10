@@ -62,6 +62,14 @@ plant profiles, soil profiles and history are kept.
 Version details and a record of what the planter has done recently. You'll only
 need these if support asks for them.
 
+**Updates.** The planter looks for a new version once a day. When one is ready,
+a note appears at the top of this tab and a dot on the tab's name. Nothing
+installs by itself. To install it, hold **Hold to update** under Software. The
+planter pauses watering for a minute or two while it installs and restarts,
+and the page reloads on its own. **Check for updates** looks right away instead
+of waiting for the daily check. If you'd rather wait, **Not now** hides the
+note until the next version comes out.
+
 ### If something looks wrong
 | What you see | What to do |
 |---|---|
