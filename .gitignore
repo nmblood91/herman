@@ -16,3 +16,6 @@ frontend/dist/
 
 # Package builds (deploy/package/build-deb.sh).
 build/
+
+# The apt signing key backup: never commit it (deploy/package/README.md)
+*.asc

@@ -119,8 +119,8 @@ accepts another update until each one is given a new key by hand. **Leaking it**
 means anyone who can also write to the site can push code to every planter.
 
 ```bash
-gpg --quick-generate-key "Herman packages <packages@hermantherobot.com>" ed25519 sign 10y
-gpg --list-keys --keyid-format long packages@hermantherobot.com   # the KEY-ID
+gpg --quick-generate-key "Herman packages <herman@hermantherobot.com>" ed25519 sign 10y
+gpg --list-keys --keyid-format long herman@hermantherobot.com   # the KEY-ID
 gpg --export <KEY-ID> > deploy/package/herman-archive-keyring.gpg
 gpg --export-secret-keys --armor <KEY-ID> > herman-signing-key.asc      # the backup
 ```

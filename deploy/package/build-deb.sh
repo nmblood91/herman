@@ -24,7 +24,7 @@ set -euo pipefail
 
 DEBIAN_RELEASE=${DEBIAN_RELEASE:-trixie}
 APT_URL=${APT_URL:-https://apt.hermantherobot.com}
-MAINTAINER=${MAINTAINER:-Herman <packages@hermantherobot.com>}
+MAINTAINER=${MAINTAINER:-Herman <herman@hermantherobot.com>}
 
 REPO=$(git rev-parse --show-toplevel)
 cd "$REPO"
