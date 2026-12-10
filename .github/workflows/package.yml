@@ -9,6 +9,8 @@ name: package
 on:
   push:
     tags: ["v*"]
+    # Until this branch merges: build every push, for testing on a Pi.
+    branches: [deb-package]
   workflow_dispatch:
 
 permissions:
