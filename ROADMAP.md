@@ -22,7 +22,8 @@
 - improve user experience and UI polish
 - harden the physical design and wiring harness
 - simplify installation and setup steps
-- replace `git pull` with a real update mechanism — see below
+- replace `git pull` with a real update mechanism — the package is built
+  (deploy/package/README.md); the update button is not — see below
 - maybe print the cable chain again instead of buying it — see below
 - build a service and support process
 - create a replacement parts catalog
@@ -30,8 +31,13 @@
 
 ### Updates, eventually
 
-Not a near-term task, but worth recording now so the constraint is not
-rediscovered later.
+**Status (2026-12-10): the package exists.** `greenthumb` is a .deb built in CI
+for Trixie arm64, with both Python environments, Klipper and the web app
+prebuilt, served from a signed apt repository at apt.hermantherobot.com. The
+package adds that repository to the Pi itself, so `apt upgrade` is the update.
+See [deploy/package/README.md](deploy/package/README.md). Still open: the
+update action in the web UI, unattended upgrades, and the factory image.
+Herman is GPL-3.0-only, the same license as Klipper.
 
 `git pull` is not an update mechanism. It brings new source, but the systemd
 units, the nginx config, `printer.cfg.example` and any `requirements.txt` change
@@ -107,10 +113,8 @@ Two further constraints apply to both paths:
   all have problems with the netplan + NetworkManager stack that current
   Raspberry Pi OS is moving to. Newer options exist but are young. Whatever is
   picked, pick it against the OS image actually being shipped.
-- **The OS image is not pinned.** deploy/README.md says "Raspberry Pi OS
-  (64-bit)", which is whatever rpi-imager is offering that week. Bookworm and
-  Trixie behave differently here. Pin the image before choosing a tool, or the
-  choice is made against a moving target.
+- **The OS is pinned to Trixie** by the package, which links against its
+  Python 3.13. Choose the provisioning tool against Trixie.
 
 This belongs with the packaging work above rather than before it. Provisioning,
 the .deb and the factory image are one push: the image is where provisioning is
@@ -316,9 +320,9 @@ the viewer reference counting, the JPEG frame splitting, the multipart
 generator and the tests. Only `_capture_command` and the binary detection
 change, which is the reason the capture command was made injectable.
 
-Prerequisites whenever this starts: there is no CI yet, and the two version
-strings (`pyproject.toml`, `frontend/package.json`) are unmanaged — a release
-artifact needs one source of truth for version.
+The packaging prerequisites are met: CI builds the package
+(`.github/workflows/package.yml`), and the version comes from `pyproject.toml`,
+with the build refusing a `frontend/package.json` that disagrees.
 
 ### The cable chain, maybe printed again
 

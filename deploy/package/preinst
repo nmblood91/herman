@@ -1,0 +1,18 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+  install)
+    # A development checkout already lives at /opt/greenthumb, and unpacking
+    # over it would leave a tree that is neither. Reflash instead: there is no
+    # migration from a checkout to the package.
+    if [ -d /opt/greenthumb/.git ]; then
+      echo "This Pi has a GreenThumb development checkout in /opt/greenthumb." >&2
+      echo "Reflash the card with Raspberry Pi OS and install the package on a" >&2
+      echo "clean system. Note your printer.cfg tuning first." >&2
+      exit 1
+    fi
+    ;;
+esac
+
+exit 0

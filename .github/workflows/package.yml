@@ -1,0 +1,44 @@
+# Builds the greenthumb .deb. On a v* tag it also attaches the package to a
+# GitHub Release, which is where the GPL's source offer points: every package
+# names its commit, and the release page carries both.
+#
+# This workflow never signs or publishes the apt repository. The signing key
+# stays on the maintainer's machine; see deploy/package/README.md.
+name: package
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deb:
+    # Native arm64, so the container build is not emulated.
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build
+        run: bash deploy/package/build-deb.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: greenthumb-deb
+          path: |
+            build/package/out/*.deb
+            build/package/out/klipper-source-*.tar.gz
+      - name: Attach to the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 \
+            || gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes "Herman $GITHUB_REF_NAME"
+          gh release upload "$GITHUB_REF_NAME" build/package/out/*.deb \
+            build/package/out/klipper-source-*.tar.gz --clobber

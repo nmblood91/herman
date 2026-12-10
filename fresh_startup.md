@@ -90,6 +90,10 @@ If `herman.local` does not resolve, use the Pi's IP address from your router.
 
 ## 4. Get the code
 
+> **Shipping planters use the package instead** of steps 4 and 5: download
+> one .deb and `sudo apt install` it, and updates arrive with `apt upgrade`. See
+> [deploy/package/README.md](deploy/package/README.md). The checkout below is for development.
+
 ```bash
 sudo apt update
 sudo apt install -y git

@@ -6,8 +6,10 @@ herman.local can mean a different planter after a reboot. Renaming one fixes
 it, and the UI does that rather than an SSH session.
 
 The rename itself runs as root, in deploy/pi/greenthumb-set-hostname, which the
-installer copies to /usr/local/sbin. This module validates the name, which the
-script checks again, and passes it as a list argument, never a shell string.
+package installs to /usr/sbin and the development installer copies to
+/usr/local/sbin (a package may not write there, nor a script by hand to /usr).
+This module validates the name, which the script checks again, and passes it as
+a list argument, never a shell string.
 """
 
 from __future__ import annotations
@@ -17,9 +19,14 @@ import re
 import socket
 import subprocess
 
+from greenthumb import paths
+
 logger = logging.getLogger(__name__)
 
-HELPER = "/usr/local/sbin/greenthumb-set-hostname"
+HELPER = (
+    "/usr/sbin/greenthumb-set-hostname" if paths.PACKAGED
+    else "/usr/local/sbin/greenthumb-set-hostname"
+)
 COMMAND_TIMEOUT = 20
 # One DNS label: what both a hostname and the part before .local must be.
 VALID = re.compile(r"^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$")

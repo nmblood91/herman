@@ -222,11 +222,13 @@ assert sections[-1] == include, (
 )
 print("ok: printer.cfg.example includes the override as its last section")
 
+# greenthumb-configure, which both the package and the development installer
+# run, is what creates it.
 installer = (
-    Path(__file__).resolve().parent.parent / "deploy" / "pi" / "install-green-thumb.sh"
+    Path(__file__).resolve().parent.parent / "deploy" / "pi" / "greenthumb-configure"
 ).read_text(encoding="utf-8")
-assert DIRECTION_FILE in installer, "the installer must create the override file"
-print("ok: the installer creates the file, since Klipper refuses a missing include")
+assert DIRECTION_FILE in installer, "greenthumb-configure must create the override file"
+print("ok: greenthumb-configure creates the file, since Klipper refuses a missing include")
 
 assert automation_module.DIRECTION_TEST_MM == 10.0
 

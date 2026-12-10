@@ -45,6 +45,10 @@ For a clean installation with the latest OS, start here:
    ssh pi@herman.local
    ```
 
+   > **Shipping planters use the package instead** of steps 4 and 5: download
+   > one .deb and `sudo apt install` it, and updates arrive with `apt upgrade`. See
+   > [deploy/package/README.md](package/README.md). The checkout below is for development.
+
 4. **Install git and clone the repo**:
    ```bash
    sudo apt update

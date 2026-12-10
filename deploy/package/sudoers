@@ -1,0 +1,10 @@
+# Installed as /etc/sudoers.d/greenthumb. The API runs as pi; these are the
+# only three things it may do as root, each scoped to one command.
+#
+# The timezone, from the UI: the lighting schedule runs on wall-clock time.
+# set-timezone only, so no changing the clock or turning NTP off.
+pi ALL=(root) NOPASSWD: /usr/bin/timedatectl set-timezone *
+# The Shutdown and Reboot buttons on the Controls tab. No arguments.
+pi ALL=(root) NOPASSWD: /usr/bin/systemctl poweroff, /usr/bin/systemctl reboot
+# The Network name panel. The helper is root-owned and checks the name itself.
+pi ALL=(root) NOPASSWD: /usr/sbin/greenthumb-set-hostname *

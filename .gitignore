@@ -13,3 +13,6 @@ node_modules/
 # Committing it meant every install rewrote tracked files, which left the
 # checkout permanently dirty and made the next `git pull` abort.
 frontend/dist/
+
+# Package builds (deploy/package/build-deb.sh).
+build/

@@ -1,0 +1,24 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+  remove | purge)
+    rm -f /etc/nginx/sites-enabled/greenthumb.conf
+    if [ -d /run/systemd/system ]; then
+      systemctl daemon-reload || true
+      systemctl reload-or-restart nginx.service 2>/dev/null || true
+    fi
+    ;;
+esac
+
+case "$1" in
+  purge)
+    # The settings go with a purge. The planter's data does not: plant history
+    # and calibration in /var/lib/greenthumb, and printer.cfg in
+    # /home/pi/printer_data, are left for the owner to delete by hand.
+    rm -rf /etc/greenthumb
+    echo "Left in place: /var/lib/greenthumb, /var/log/greenthumb, /home/pi/printer_data"
+    ;;
+esac
+
+exit 0

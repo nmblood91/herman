@@ -1,0 +1,21 @@
+[Unit]
+Description=Klipper host for the planter's motion board
+Documentation=https://www.klipper3d.org/
+
+# Not ordered after the network, which Klipper never uses: it talks to the
+# board over the UART or USB and to the API over a local socket. Waiting for
+# network-online held the gantry and the pump back on a Pi whose Wi-Fi was
+# down, and a planter has to water with or without Wi-Fi.
+
+[Service]
+Type=simple
+User=pi
+RuntimeDirectory=klipper
+# Klipper and its environment ship in the package, at the commit the SKR
+# firmware was built from, with its C helper already compiled.
+ExecStart=/opt/greenthumb/klippy-env/bin/python /opt/greenthumb/klipper/klippy/klippy.py /home/pi/printer_data/config/printer.cfg -l /home/pi/klipper_logs/klippy.log -a /run/klipper/uds
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

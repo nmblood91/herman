@@ -3,15 +3,8 @@ set -euo pipefail
 
 echo "Installing GreenThumb on the Pi..."
 
-# arm64 only (see ROADMAP.md). Checked first, because on 32-bit Pi OS the
-# NodeSource step fails with "Unsupported architecture: armhf" only after
-# I2C and the packages have both been set up.
-ARCH=$(dpkg --print-architecture)
-if [ "$ARCH" != "arm64" ]; then
-  echo "⚠️  This Pi runs $ARCH Pi OS; GreenThumb needs 64-bit (arm64)."
-  echo "    Reflash the card with Raspberry Pi OS (64-bit) and start again."
-  exit 1
-fi
+# For a development checkout. A planter that ships runs the package instead
+# (deploy/package/README.md), which needs neither git, Node nor this script.
 
 # Which motion board drives the gantry. The planter is built around the SKR
 # Pico, on the Pi's GPIO UART, and every run sets up for it unless told
@@ -19,17 +12,9 @@ fi
 #
 #   sudo bash install-green-thumb.sh --board skr-mini-e3
 #
-# The board is recorded, but only so a change of board can be noticed below
-# (the motor direction override and test pass are for the old one). It is not
-# reused as the default: a Pi left on a USB board after the hardware moved to
-# the Pico could never find the board, with nothing saying why. A Pi installed
-# before the board was recorded has a printer.cfg and no record, and was a
-# Mini E3.
-BOARD_FILE=/home/pi/printer_data/motion-board
-SAVED_BOARD=$(cat "$BOARD_FILE" 2>/dev/null || true)
-if [ -z "$SAVED_BOARD" ] && [ -f /home/pi/printer_data/config/printer.cfg ]; then
-  SAVED_BOARD=skr-mini-e3
-fi
+# Always passed on to greenthumb-configure by name, rather than letting it keep
+# the recorded board: a Pi left on a USB board after the hardware moved to the
+# Pico could never find the board, with nothing saying why.
 BOARD=skr-pico
 while [ "$#" -gt 0 ]; do
   case "$1" in
@@ -51,113 +36,11 @@ while [ "$#" -gt 0 ]; do
       ;;
   esac
 done
-case "$BOARD" in
-  skr-mini-e3 | skr-pico) ;;
-  *)
-    echo "Unknown board: $BOARD. Use skr-pico or skr-mini-e3 (V2 or V3)."
-    exit 1
-    ;;
-esac
-echo "Motion board: $BOARD"
-
-# Enable I2C interface for sensor communication
-echo "Enabling I2C interface..."
-sudo raspi-config nonint do_i2c 0
-
-# Halve the I2C clock. The sensor tree is around 2 m of cable across three
-# hubs, and capacitance that long slows the rise time of SDA/SCL; a slower clock
-# leaves more time for the line to reach a valid high. Sensors are read once a
-# minute, so the lost bandwidth costs nothing.
-I2C_BAUDRATE=50000
-BOOT_CONFIG=/boot/firmware/config.txt
-[ -f "$BOOT_CONFIG" ] || BOOT_CONFIG=/boot/config.txt
-I2C_CLOCK_CHANGED=0
-if [ -f "$BOOT_CONFIG" ]; then
-  if grep -q "^dtparam=i2c_arm_baudrate=$I2C_BAUDRATE$" "$BOOT_CONFIG"; then
-    echo "✓ I2C clock already $I2C_BAUDRATE Hz"
-  elif grep -q "^dtparam=i2c_arm_baudrate=" "$BOOT_CONFIG"; then
-    sudo sed -i "s/^dtparam=i2c_arm_baudrate=.*/dtparam=i2c_arm_baudrate=$I2C_BAUDRATE/" "$BOOT_CONFIG"
-    I2C_CLOCK_CHANGED=1
-  else
-    echo "dtparam=i2c_arm_baudrate=$I2C_BAUDRATE" | sudo tee -a "$BOOT_CONFIG" >/dev/null
-    I2C_CLOCK_CHANGED=1
-  fi
-  [ "$I2C_CLOCK_CHANGED" -eq 1 ] && echo "✓ Set I2C clock to $I2C_BAUDRATE Hz (applies after reboot)"
-else
-  echo "⚠️  No boot config found, leaving the I2C clock at its default"
-fi
-
-# The core clock is left to the firmware. It used to be pinned because the LED
-# strip was clocked out of the Pi's SPI, whose clock divides down from it; the
-# strip now hangs off the SKR's RGB header, so nothing on the Pi needs it. A
-# pin left by an earlier install is commented out: on the Pi 3 A+ the pins
-# were tied to resets under load.
-CORE_CLOCK_CHANGED=0
-if [ -f "$BOOT_CONFIG" ] && grep -qE "^core_freq(_min)?=" "$BOOT_CONFIG"; then
-  sudo sed -i -E 's/^(core_freq(_min)?=)/#\1/' "$BOOT_CONFIG"
-  CORE_CLOCK_CHANGED=1
-  echo "✓ Unpinned the core clock (applies after reboot)"
-fi
-
-# The SKR Pico's link: the Pi's GPIO UART on header pins 8 and 10, as
-# /dev/ttyAMA0 at Klipper's 250000 baud. A Pi 3 or 4 gives its good UART, the
-# PL011, to Bluetooth and puts the mini-UART on the header, and the mini-UART's
-# baud rate follows the core clock -- which is deliberately left unpinned on a
-# Pi 3 (above), so Klipper over it would drift as the clock does. disable-bt
-# moves the PL011 to the header instead. That turns Bluetooth off: nothing uses
-# it yet, but BLE provisioning (ROADMAP.md) would need it back, on the
-# mini-UART, which means a pinned core clock. The serial console has to go too,
-# or a login prompt answers Klipper on the same wire. Only for the Pico; a USB
-# board leaves all of this as it was.
-UART_CHANGED=0
-if [ "$BOARD" = "skr-pico" ]; then
-  if [ -f "$BOOT_CONFIG" ]; then
-    if grep -q "^enable_uart=1$" "$BOOT_CONFIG"; then
-      :
-    elif grep -q "^enable_uart=" "$BOOT_CONFIG"; then
-      sudo sed -i "s/^enable_uart=.*/enable_uart=1/" "$BOOT_CONFIG"
-      UART_CHANGED=1
-    else
-      echo "enable_uart=1" | sudo tee -a "$BOOT_CONFIG" >/dev/null
-      UART_CHANGED=1
-    fi
-    if ! grep -q "^dtoverlay=disable-bt$" "$BOOT_CONFIG"; then
-      echo "dtoverlay=disable-bt" | sudo tee -a "$BOOT_CONFIG" >/dev/null
-      UART_CHANGED=1
-    fi
-  else
-    echo "⚠️  No boot config found; the SKR Pico's UART cannot be enabled"
-  fi
-  CMDLINE=/boot/firmware/cmdline.txt
-  [ -f "$CMDLINE" ] || CMDLINE=/boot/cmdline.txt
-  if [ -f "$CMDLINE" ] && grep -qE "console=(serial0|ttyAMA0|ttyS0)," "$CMDLINE"; then
-    sudo sed -i -E "s/ ?console=(serial0|ttyAMA0|ttyS0),[0-9]+//g; s/^ +//" "$CMDLINE"
-    UART_CHANGED=1
-  fi
-  # The Bluetooth modem service would otherwise keep trying the UART it lost.
-  sudo systemctl disable --now hciuart 2>/dev/null || true
-  # /dev/ttyAMA0 belongs to dialout, and Klipper runs as pi.
-  sudo usermod -aG dialout pi
-  if [ "$UART_CHANGED" -eq 1 ]; then
-    echo "✓ GPIO UART set up for the SKR Pico (applies after reboot)"
-  else
-    echo "✓ GPIO UART already set up for the SKR Pico"
-  fi
-fi
-
-# The API runs as pi, so it needs these groups to reach /dev/i2c-1. Raspberry
-# Pi OS usually grants them to the first user, but not
-# to one created later, and the failure looks like a wiring fault.
-sudo usermod -aG i2c,gpio pi
-
-# raspi-config normally applies these live, but on a first boot the device nodes
-# can be absent until the modules load.
-sudo modprobe i2c-dev 2>/dev/null || true
 
 # Keep the system log across reboots. Raspberry Pi OS holds it in RAM, so when
 # a Pi resets or drops off the network its log is gone by the time anyone can
 # look -- the A+ that kept resetting left nothing behind on its card. Capped so
-# the log cannot fill or wear out the SD card.
+# the log cannot fill or wear out the SD card. The package ships the same file.
 JOURNALD_CONF=/etc/systemd/journald.conf.d/greenthumb.conf
 sudo mkdir -p "$(dirname "$JOURNALD_CONF")"
 printf '[Journal]\nStorage=persistent\nSystemMaxUse=50M\n' | sudo tee "$JOURNALD_CONF" >/dev/null
@@ -184,11 +67,11 @@ else
 fi
 
 sudo apt update
-sudo apt install -y git python3-venv python3-pip nginx curl
-
-# Install core dependencies
-echo "Installing build dependencies..."
-sudo apt install -y python3-dev libffi-dev build-essential libncurses-dev libusb-dev avrdude gcc-arm-none-eabi binutils-arm-none-eabi swig i2c-tools
+sudo apt install -y git python3-venv python3-pip nginx curl i2c-tools
+# Klipper compiles its C helper with gcc on first start. The ARM cross
+# compiler, avrdude and the rest that used to be here built SKR firmware, which
+# is committed prebuilt in deploy/klipper and never built on the planter.
+sudo apt install -y python3-dev libffi-dev build-essential
 
 # The checkout has to exist before anything below reads a template out of it.
 # The documented flow clones it as pi first (see deploy/README.md); this is the
@@ -203,105 +86,10 @@ if [ ! -d /opt/greenthumb ]; then
   sudo -u pi git clone --depth 1 https://github.com/nmblood91/herman.git /opt/greenthumb
 fi
 
-# Create printer_data and log directories
-sudo -u pi mkdir -p /home/pi/printer_data/config /home/pi/printer_data/gcodes /home/pi/klipper_logs
-
-KLIPPER_SERIAL=""
-if [ "$BOARD" = "skr-pico" ]; then
-  # Fixed by the UART set up above, and present whether or not the Pico is.
-  KLIPPER_SERIAL=/dev/ttyAMA0
-  echo "✓ SKR Pico on the GPIO UART ($KLIPPER_SERIAL)"
-else
-  # Auto-detect Klipper device with retry (up to 30 seconds)
-  echo "Detecting Klipper device (waiting up to 30 seconds)..."
-  KLIPPER_DEVICE=""
-  for i in {1..30}; do
-    # grep exits non-zero when the board is not up yet, which pipefail would
-    # otherwise turn into an immediate exit instead of a retry.
-    KLIPPER_DEVICE=$(ls /dev/serial/by-id/ 2>/dev/null | grep -i klipper | head -1 || true)
-    if [ -n "$KLIPPER_DEVICE" ]; then
-      echo "✓ Found Klipper device: $KLIPPER_DEVICE"
-      KLIPPER_SERIAL=/dev/serial/by-id/$KLIPPER_DEVICE
-      break
-    fi
-    if [ $i -lt 30 ]; then
-      echo "  Waiting... ($i/30)"
-      sleep 1
-    fi
-  done
-
-  if [ -z "$KLIPPER_DEVICE" ]; then
-    echo ""
-    echo "⚠️  No Klipper device detected after 30 seconds"
-    echo "Make sure your SKR board is connected and powered on."
-    echo "After connecting it, run:"
-    echo "  sudo bash /opt/greenthumb/deploy/pi/install-green-thumb.sh"
-    echo ""
-  fi
-fi
-
-# Generate printer.cfg from template with actual device ID.
-#
-# The template is the source of truth, so this overwrites the live config. That
-# is deliberate -- it is how a config fix in the repo reaches the Pi -- but
-# position_endstop is meant to be measured against your own switch mounting, so
-# back up anything that differs before replacing it rather than discarding it
-# silently. Nothing is written when the generated file already matches, so
-# re-running the script does not pile up backups. make-printer-cfg.py also
-# swaps the template's Mini E3 pins for the Pico's when that is the board.
-PRINTER_CFG=/home/pi/printer_data/config/printer.cfg
-if [ -n "$KLIPPER_SERIAL" ]; then
-  # A name from mktemp rather than a fixed one in /tmp, which anything on the
-  # Pi could have put a link at. Made readable, because pi copies it below.
-  NEW_PRINTER_CFG=$(mktemp)
-  chmod 644 "$NEW_PRINTER_CFG"
-  python3 /opt/greenthumb/deploy/klipper/make-printer-cfg.py "$BOARD" "$KLIPPER_SERIAL" > "$NEW_PRINTER_CFG"
-  if [ -f "$PRINTER_CFG" ] && ! cmp -s "$NEW_PRINTER_CFG" "$PRINTER_CFG"; then
-    PRINTER_CFG_BACKUP="$PRINTER_CFG.$(date +%Y%m%d-%H%M%S).bak"
-    sudo -u pi cp "$PRINTER_CFG" "$PRINTER_CFG_BACKUP"
-    echo "⚠️  Existing printer.cfg differed from the template; backed up to:"
-    echo "    $PRINTER_CFG_BACKUP"
-    echo "    Re-apply any local tuning with:"
-    echo "    diff \"$PRINTER_CFG_BACKUP\" \"$PRINTER_CFG\""
-  fi
-  sudo -u pi cp "$NEW_PRINTER_CFG" "$PRINTER_CFG"
-  rm -f "$NEW_PRINTER_CFG"
-  echo "✓ Generated printer.cfg with device serial ID"
-else
-  # Fallback: copy template as-is if device not detected yet
-  if [ ! -f "$PRINTER_CFG" ]; then
-    sudo -u pi cp /opt/greenthumb/deploy/klipper/printer.cfg.example "$PRINTER_CFG"
-  fi
-fi
-
-# The motor direction override. printer.cfg includes it last, and Klipper
-# refuses to start over a missing include, so it has to exist -- empty until the
-# direction test on the Calibration tab finds the motor turning the wrong way
-# and writes a flipped dir_pin into it. Created only when absent and never
-# rewritten here: that is what lets a corrected direction survive this script
-# regenerating printer.cfg above.
-DIRECTION_CFG=/home/pi/printer_data/config/motor-direction.cfg
-# Except across a change of board. An override names a pin on the board it was
-# written for, which the other board does not have, and Klipper would refuse to
-# start over it. Nor does a passed test carry over: the motor now plugs into a
-# different connector. So the override goes here and the pass is cleared once
-# the API's environment exists, below, and nothing homes until the test on the
-# Calibration tab has been run again.
-BOARD_CHANGED=0
-if [ -n "$SAVED_BOARD" ] && [ "$BOARD" != "$SAVED_BOARD" ]; then
-  BOARD_CHANGED=1
-  sudo rm -f "$DIRECTION_CFG"
-  echo "⚠️  Motion board changed from $SAVED_BOARD to $BOARD: run the motor direction"
-  echo "    test on the Calibration tab again before homing."
-fi
-if [ ! -f "$DIRECTION_CFG" ]; then
-  printf '%s\n' \
-    "# Written by Herman's motor direction test, on the Calibration tab." \
-    "# printer.cfg includes this file last, so a dir_pin here overrides the" \
-    "# one in printer.cfg. Run the test again rather than editing it." \
-    | sudo -u pi tee "$DIRECTION_CFG" >/dev/null
-  echo "✓ Created motor-direction.cfg (no override yet)"
-fi
+# I2C, the motion board's link and printer.cfg: the same script the package
+# runs. It says what it changed in its state file.
+sudo bash /opt/greenthumb/deploy/pi/greenthumb-configure --board "$BOARD"
+. /run/greenthumb-configure.state
 
 # Node 24 LTS. Was 20, which went end of life in April 2026. Checked by major
 # version rather than presence, so a Pi still on 20 is moved up the next time
@@ -567,18 +355,6 @@ fi
 
 sudo cp /opt/greenthumb/deploy/systemd/greenthumb-api.service /etc/systemd/system/greenthumb-api.service
 sudo systemctl daemon-reload
-# The other half of a board change (see motor-direction.cfg above): forget the
-# direction test's pass. With the API stopped first, so it cannot write its
-# own copy of the pass back before the restart below reads this one.
-if [ "$BOARD_CHANGED" -eq 1 ]; then
-  sudo systemctl stop greenthumb-api.service 2>/dev/null || true
-  sudo -u pi /opt/greenthumb/.venv/bin/python -c \
-    "from greenthumb import state; state.update_state({'motor_direction': {'checked': False}})"
-  echo "✓ Cleared the motor direction test's pass"
-fi
-# Recorded only now, with everything above done: an install that stopped
-# partway still sees the board as changed when it is run again.
-echo "$BOARD" | sudo -u pi tee "$BOARD_FILE" >/dev/null
 # Same as Klipper above: `--now` would not restart an already-running service,
 # so a pull that brought new Python kept being served by the old process.
 sudo systemctl enable greenthumb-api.service
@@ -596,7 +372,6 @@ sudo systemctl status greenthumb-api.service --no-pager
 # missing device node here rather than as a silent -1 reading later.
 echo ""
 echo "Verifying hardware interfaces..."
-REBOOT_NEEDED=0
 
 if [ -e /dev/i2c-1 ]; then
   echo "✓ I2C bus present"
@@ -607,17 +382,15 @@ if [ -e /dev/i2c-1 ]; then
     || echo "    ⚠️  Could not scan the bus (i2cdetect failed)"
 else
   echo "⚠️  /dev/i2c-1 missing — soil sensors will not be readable"
-  REBOOT_NEEDED=1
 fi
 
 printf "\nGreenThumb install complete.\n"
 printf "Open: http://$(hostname -I | awk '{print $1}')\n"
 printf "API docs: http://$(hostname -I | awk '{print $1}')/docs\n"
 
-if [ "$REBOOT_NEEDED" -eq 1 ]; then
+# Worked out by greenthumb-configure, which knows what it changed.
+if [ "$I2C_MISSING" -eq 1 ]; then
   printf "\n⚠️  Reboot required to finish enabling I2C, then re-run this script.\n"
-elif [ "$UART_CHANGED" -eq 1 ]; then
-  printf "\n⚠️  Reboot to bring up the SKR Pico's UART: sudo reboot\n"
-elif [ "$I2C_CLOCK_CHANGED" -eq 1 ] || [ "$CORE_CLOCK_CHANGED" -eq 1 ]; then
-  printf "\n⚠️  Reboot to apply the new clock settings.\n"
+elif [ -n "$REBOOT_REASON" ]; then
+  printf "\n⚠️  Reboot %s: sudo reboot\n" "$REBOOT_REASON"
 fi

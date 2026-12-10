@@ -1,0 +1,67 @@
+#!/bin/sh
+# Runs on every install and every upgrade, so every step is safe to repeat.
+set -e
+
+APP=/opt/greenthumb
+
+case "$1" in
+  configure)
+    # Where packaged mode keeps what the planter writes (greenthumb/paths.py),
+    # apart from the code, so an upgrade never touches it.
+    mkdir -p /var/lib/greenthumb /var/log/greenthumb /etc/greenthumb
+    chown pi:pi /var/lib/greenthumb /var/log/greenthumb
+
+    # The settings file. Copied once, never replaced: it is the owner's.
+    if [ ! -f /etc/greenthumb/greenthumb.env ]; then
+      install -m 0644 "$APP/.env.example" /etc/greenthumb/greenthumb.env
+      echo "Created /etc/greenthumb/greenthumb.env"
+    fi
+
+    # I2C, the motion board's link and printer.cfg. With no --board it keeps
+    # the board this Pi was set up for, so an upgrade never changes hardware.
+    /usr/sbin/greenthumb-configure
+    . /run/greenthumb-configure.state
+
+    # The starter soil and plant libraries. Both keep every entry already
+    # there, so an upgrade never replaces a mix or a plant somebody has tuned.
+    # As pi: state.json is replaced on each write by a file only its writer can
+    # read, and the API runs as pi.
+    runuser -u pi -- "$APP/.venv/bin/python" -m greenthumb.soil_library --install
+    runuser -u pi -- "$APP/.venv/bin/python" -m greenthumb.plant_library --install
+
+    ln -sf /etc/nginx/sites-available/greenthumb.conf /etc/nginx/sites-enabled/greenthumb.conf
+    rm -f /etc/nginx/sites-enabled/default
+
+    systemctl daemon-reload || true
+    systemctl enable klipper.service greenthumb-api.service nginx.service
+    # Only on a running system: in a chroot building an image there is no
+    # systemd to restart anything, and enabling is enough.
+    if [ -d /run/systemd/system ]; then
+      # The package's journald.conf.d file keeps the log across reboots, so a
+      # Pi that resets leaves something behind; it takes effect on a restart.
+      systemctl restart systemd-journald || true
+      journalctl --flush || true
+      # Its NetworkManager file turns Wi-Fi power saving off from the next
+      # boot; iw does it now. Every wireless interface the kernel lists, not
+      # just wlan0. Power saving is what took the A+ off the network idle.
+      for WIRELESS in /sys/class/net/*/wireless; do
+        [ -e "$WIRELESS" ] || continue
+        iw dev "$(basename "$(dirname "$WIRELESS")")" set power_save off 2>/dev/null || true
+      done
+      # A restart, not a start: on an upgrade the old code is still running,
+      # and only a restart loads the new.
+      systemctl restart klipper.service
+      systemctl restart greenthumb-api.service
+      nginx -t
+      systemctl reload-or-restart nginx.service
+    fi
+
+    echo ""
+    echo "Herman is installed: http://$(hostname).local"
+    if [ -n "$REBOOT_REASON" ]; then
+      echo "Reboot $REBOOT_REASON: sudo reboot"
+    fi
+    ;;
+esac
+
+exit 0

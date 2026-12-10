@@ -1,0 +1,15 @@
+# Everything that runs or is read on the Pi stays LF in every checkout,
+# including a Windows one with core.autocrlf on: bash stops at a CR, and a
+# sudoers or systemd file with CRLF endings is refused outright.
+*.sh text eol=lf
+deploy/pi/greenthumb-configure text eol=lf
+deploy/pi/greenthumb-set-hostname text eol=lf
+deploy/package/** text eol=lf
+deploy/systemd/** text eol=lf
+deploy/nginx/** text eol=lf
+deploy/klipper/*.py text eol=lf
+deploy/klipper/*.cfg* text eol=lf
+deploy/klipper/*/klipper.config text eol=lf
+*.gpg binary
+*.bin binary
+*.uf2 binary
