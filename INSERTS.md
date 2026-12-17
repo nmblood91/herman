@@ -17,9 +17,11 @@ All inserts are **Initeq** brass heat-set inserts.
 
 | Insert | Thread | Length | Outer Ø | Hole Ø | Hole depth | Per planter |
 |---|---|---|---|---|---|---|
-| M3 long | M3 × 0.5 | TBD | TBD | 5.2\* | 6.4\* | 9 |
-| M4 long | M4 × 0.7 | TBD | TBD | 5.8\* | 8\* | 31 |
-| M5 short | M5 × 0.8 | TBD | TBD | 7.8 | 7\* | 7 |
+| M3 long | M3 × 0.5 | TBD | TBD | 5.5 | 6.4 | 9 |
+| M4 long | M4 × 0.7 | TBD | TBD | 6.1 | 8 | 31 |
+| M5 short | M5 × 0.8 | TBD | TBD | 7.8 | 7 | 7 |
+
+**Hole sizes and depths are final** (Nick, 2026-12-17): M3 Ø5.5, M4 Ø6.1, M5 Ø7.8, at the depths above. Every printed part uses them.
 
 - **Length** and **outer Ø** are measured on the insert, at its widest point.
 - **Hole Ø** is the diameter to model. Use Initeq's recommendation where they
@@ -27,10 +29,11 @@ All inserts are **Initeq** brass heat-set inserts.
 - **Hole depth** must be at least the insert length plus about 1 mm, so melted
   plastic has somewhere to go. It must also be deeper than the screw reaches
   past the part it clamps (see *Screw length* below).
-- **Testing the hole Ø:** `insert test block.sc` has three holes per insert
-  at different diameters (M3 5.5 / 5.6 / 5.7, M4 6.1 / 6.2 / 6.3, M5 7.8 ×3),
-  each at the depth above. Its parameters are `m3_test_d1`–`m5_test_d3`, with
-  the same `_depth` names as the parts.
+- **The insert test block:** `insert test block.sc` now has three holes of the
+  final size per insert (M3 5.5, M4 6.1, M5 7.8), each at the depth above. It
+  ships as a practice print. Its parameters are `m3_test_d1`–`m5_test_d3` (d2
+  and d3 follow d1), with the same `_depth` names as the parts. It was a test of
+  M3 5.5 / 5.6 / 5.7 and M4 6.1 / 6.2 / 6.3 until the sizes were chosen.
 - **Per planter** comes from the fastener totals in
   [PRINTED_PARTS.md](PRINTED_PARTS.md). Re-total it there, not here.
 
@@ -86,3 +89,8 @@ hole:
 | M3 screw hole | `m3_clear_d`, `m3_cbore_d`, `m3_cbore_depth` |
 | M4 screw hole | `m4_clear_d`, `m4_cbore_d`, `m4_cbore_depth` |
 | M5 screw hole | `m5_clear_d`, `m5_cbore_d`, `m5_cbore_depth` |
+
+Since 2026-12-17 every insert hole in every part follows these. The electronics
+box's four M4 holes (typed as 6.2) and the sensor branch's four (typed as 5.8
+and 5.2) were linked to `m4_long_d` / `m4_long_depth` then, and the left gantry
+rear's five (typed as 5.8). Each part's STEP in `cad\prints\` was re-exported.
