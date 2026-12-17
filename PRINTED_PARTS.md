@@ -46,7 +46,7 @@ and the moving end into the V-slot adapter's two extra M4 inserts with M4×8. Go
 |---|---|---|---|---|---|---|---|---|
 | Left gantry holder, rear | 1 | 71 g | 5 × M4 (long) | 5 × M4×12, 1 × M5×16 | 0 | 0 | 0 | 0 |
 | Left gantry holder, front | 1 | 45 g | 2 × M4 (long) | 0 | 0 | 2 | 0 | 0 |
-| Right gantry holder, rear | 1 | 205 g | 5 × M4 (long) | 5 × M4×12, 1 × M5×16 | 0 | 0 | 0 | 0 |
+| Right gantry holder, rear | 1 | 205 g | 5 × M4 (long) | 5 × M4×12, 1 × M5×16 | 0 | 0 | 0 | 2 × 3-slot (the pump's + and − blocks) |
 | Right gantry holder, front | 1 | 85 g | 1 × M4 (long), 2 × M3 (long) | 2 × M3×10 (pump, into inserts), 4 × M3×10 (motor, into motor) | 2 | 1 | 0 | 0 |
 | Left gantry cover | 1 | 10 g | 0 | 2 × M5×16 (into T-nuts on top of and under the rail) | 0 | 0 | 0 | 0 |
 | Right gantry cover | 1 | 35 g | 0 | 2 × M5×16 (into T-nuts on top of and under the rail) | 0 | 0 | 0 | 0 |
@@ -57,6 +57,7 @@ and the moving end into the V-slot adapter's two extra M4 inserts with M4×8. Go
 | STEMMA QT sub hub, rear | 2 | 80 g | 4 × M4 (long) | 4 × M4×12 | 0 | 0 | 0 | 0 |
 | STEMMA QT sub hub, fronts (front and back cover) | 2 | 15 g the pair | 0 | 0 | 4 | 0 | 0 | 0 |
 | Camera module mount | 1 | — | — | — | — | — | — | — |
+| Insert test block (practice) | 1 | not weighed | 3 × M3 (long), 3 × M4 (long), 3 × M5 (short) | 0 | 0 | 0 | 0 | 0 |
 
 ## Fastener totals
 
@@ -65,9 +66,9 @@ by hand, so re-total it if the table changes.
 
 | Fastener | Qty | Unit | Line total | Source | Goes into |
 |---|---|---|---|---|---|
-| M4 heat-set insert (long) | 28 | $0.25 | $7.00 | Maker | gantry holders 13, electronics rear 4, sub hubs 8, V-slot adapter 3 (1, plus 2 for the cable chain) |
-| M3 heat-set insert (long) | 6 | $0.24 | $1.44 | Maker | V-slot adapter 4, right gantry holder front 2 |
-| M5 heat-set insert (short) | 4 | $0.25 | $1.00 | Maker | V-slot adapter |
+| M4 heat-set insert (long) | 31 | $0.25 | $7.75 | Maker | gantry holders 13, electronics rear 4, sub hubs 8, V-slot adapter 3 (1, plus 2 for the cable chain), insert test block 3 |
+| M3 heat-set insert (long) | 9 | $0.24 | $2.16 | Maker | V-slot adapter 4, right gantry holder front 2, insert test block 3 |
+| M5 heat-set insert (short) | 7 | $0.25 | $1.75 | Maker | V-slot adapter 4, insert test block 3 |
 | M4×12 socket cap | 19 | $0.07 | $1.33 | Maker | M4 inserts — gantry holders 10, sub hubs 8, and the V-slot adapter's first M4 insert |
 | M4×8 socket cap | 6 | $0.07 | $0.42 | Maker | 4 through the electronics front's counterbores into the rear's 4 inserts: the counterbore leaves 2 mm of plastic under the head, so M4×12 would bottom out · 2 at the bought cable chain's end, into the V-slot adapter's other two M4 inserts |
 | M5×16 socket cap | 6 | $0.08 | $0.48 | Maker | 2 into the VITTSJÖ frame, one per rear holder · 4 from the gantry covers, 2 each, into T-nuts on top of and under the rail |
@@ -77,14 +78,15 @@ by hand, so re-total it if the table changes.
 | #4 × 3/8" | 22 | $0.08 | $1.76 | Maker | electronics rear 12, sub hubs 8, right gantry front 2 |
 | M5 shoulder bolt | 3 | $1.00 | $3.00 | Maker | M4 inserts — left gantry holder front 2, right gantry holder front 1 |
 | Wago 5-slot | 1 | $0.50 | $0.50 | Maker | main electronics rear: the busbar's ground |
-| Wago 3-slot | 2 | $0.30 | $0.60 | Maker | main electronics rear: the busbar's +12 V, and the junction for the LED strip's grounds |
-| **Total** | **111** | | **$19.63** |  | |
+| Wago 3-slot | 4 | $0.30 | $1.20 | Maker | main electronics rear 2: the busbar's +12 V, and the junction for the LED strip's grounds · right gantry holder rear 2: the pump's + and − blocks, with the flyback diode across them |
+| **Total** | **122** | | **$22.45** |  | |
 
-**38 heat-set inserts, 70 fasteners and 3 Wago connectors per planter —
-$19.63 of hardware.**
+**47 heat-set inserts, 70 fasteners and 5 Wago connectors per planter —
+$22.45 of hardware.** Nine of those inserts are for the insert test block,
+a practice print for learning to set inserts before the real parts.
 
-The heat-set inserts are $9.44 of that: 48% of the cost from 34% of the
-pieces, and the single biggest line at $7.00 for the long M4s alone. That is
+The heat-set inserts are $11.66 of that: 52% of the cost from 39% of the
+pieces, and the single biggest line at $7.75 for the long M4s alone. That is
 what a $0.25 part does sitting next to a $0.05 screw, and it is worth knowing
 before a redesign adds two more bosses to something.
 
@@ -92,17 +94,19 @@ The idler wheels the shoulder bolts carry are not counted here — they are a
 drive component and sit in [BOM.md](BOM.md) under core structure.
 
 Against the filament: 1,021 g is $12.25 at $12 per kg, so
-**$31.88 of raw material per planter** for everything printed and everything
+**$34.70 of raw material per planter** for everything printed and everything
 holding it together.
 
 **The thread-by-thread check**, worth re-running after any edit:
 
-- **M4 balances at 28.** 28 inserts, all long, against 28 screws: 19 M4×12, 6 M4×8, and the 3 shoulder bolts,
-  which are M4 at the thread.
-- **M5 balances.** The adapter's 4 inserts take the 4 M5×10 flat heads. The
+- **M4 balances at 28.** 31 inserts, all long, against 28 screws: 19 M4×12, 6 M4×8, and the 3 shoulder bolts,
+  which are M4 at the thread. The 3 over are the insert test block's, which
+  takes no screws.
+- **M5 balances.** The adapter's 4 inserts take the 4 M5×10 flat heads
+  (the other 3 of the 7 are the insert test block's). The
   6 M5×16 go elsewhere: 2 into the VITTSJÖ frame and 4 from the gantry covers
   into the rail's 4 T-nuts.
-- **M3 balances.** 6 inserts against 10 screws, and the 4 over are
+- **M3 balances.** 6 inserts (9, less the insert test block's 3) against 10 screws, and the 4 over are
   deliberate: the motor is tapped, so its four screws go straight into it.
   The pump is not, which is exactly why the right gantry holder front carries
   two M3 inserts. The gantry face's four corner screws take the adapter's
@@ -127,7 +131,8 @@ into M4 inserts. They are not M5 fasteners and do not belong in that line.
 
 Every fastener is placed.
 
-Every part but the camera mount is weighed.
+Every part but the camera mount and the insert test block is weighed. The
+filament total leaves the test block out until it is.
 
 The pump's two and the motor's four M3 screws are M3×10, the gantry face's four are M3×6, the `#4` are 3/8", and every other
 fastener is dimensioned.
@@ -159,6 +164,26 @@ Only the parts with a constraint worth recording.
   has four #4 holes on a 15 × 15 mm square for the limit switch, but the
   switch uses only two of them, so the part takes 2 × `#4`, not 4.
 
+- **The rail fins hold the rail.** The right gantry holder front has two
+  5 mm fins, 20.2 mm apart, beside the limit-switch tower. The end of the
+  2020 rail sits between them. The right gantry cover goes over the fins, and
+  its two M5×16 pass through the cover and the Ø5.2 hole in each fin into
+  the two T-nuts in the rail's V-slot, one on top and one underneath. So the
+  cover's screws do two jobs: they hold the cover on and they clamp the rail
+  to the holder. Slide the T-nuts into the rail before its end goes between
+  the fins.
+
+- **The right gantry holder rear is hollowed for the wiring.** The motor
+  body sits in a 42.5 mm square pocket under the front plate, and the pump in
+  a 45 mm-deep pocket below it. The pump pocket's floor has two 20 × 20 mm
+  recesses, carved **+** and **−**, for the pump harness's two 3-slot Wagos,
+  superglued in (the flyback diode sits across them). A ramp runs from the pump pocket up
+  into the motor pocket, and a harness channel, 4 mm wide up the outer wall
+  and 8 mm across the top, carries the limit switch, motor and pump wires out
+  under the rail. The channel's bends and floor are rounded so the wires don't
+  catch, without making it any wider, since the walls beside it are only
+  3–4 mm.
+
 - **The pulley count runs the other way.** Two shoulder bolts on the left
   holder front against one on the right, which is the left side doing the
   idler job while the right drives. The bolts are counted above; the wheels
@@ -181,8 +206,9 @@ Only the parts with a constraint worth recording.
   nothing on it should be reachable by a leak from above. The 12 `#4` screws
   here are more than half of every `#4` in the build, which fits — that is board
   mounting. Its three Wagos are the busbar, a 3-slot for +12 V and a
-  5-slot for ground, plus a second 3-slot where the LED strip's grounds meet. The pump and LED
-  harnesses use a cheaper lever nut instead, counted in [BOM.md](BOM.md). The front is a flat 6 mm
+  5-slot for ground, plus a second 3-slot where the LED strip's grounds meet. The pump's two
+  Wagos are glued into the right gantry holder rear instead. The LED harness
+  uses a cheaper lever nut, counted in [BOM.md](BOM.md). The front is a flat 6 mm
   plate over the top of the rear, held by 4 × M4×8 in counterbores into the
   rear's four corner inserts.
 

@@ -14,8 +14,9 @@ ourselves. `BYO` is what the builder already has. Any other name is the store
 it is bought from, and blank means the store is still to be filled in. `TBD`
 means it is not decided yet whether the kit includes it. The website's *Buy
 parts* step lists every line the builder buys, with its store, from
-`herman-web/src/data/shopping.ts`, so change both together. The Pre-Wired Kit ships everything except the shelf and the
-reservoir.
+`herman-web/src/data/shopping.ts`, so change both together. The Ready Kit (called the Pre-Wired Kit until 2026-12-16) ships
+everything except the shelf, the rail and the reservoir: Ready buyers get the
+rail from VXB.com or a local store, like Maker builders.
 
 **Printed Parts** is an add-on to the Maker Kit: every printed part, printed
 by us with its heat-set inserts already pressed in. A Maker Kit with it ships
@@ -28,20 +29,20 @@ builder buys no filament.
 |---|---|---|
 | Core structure | $157.00 | 1 — googly eyes |
 | Printed parts — filament | $12.25 | complete — 1,021 g at $12 per kg |
-| Printed parts — fasteners and inserts | $19.63 | complete |
+| Printed parts — fasteners and inserts | $22.45 | complete |
 | Motion and control | $43.40 | 4 — harness heat shrink, pump heat shrink, 18 AWG wire, ferruled lead |
 | Compute and monitoring | $40.00 | complete |
 | Sensing | $61.10 | 1 — heat shrink |
 | Watering system | $45.00 | 1 — chain bracket screws |
 | Lighting | $10.60 | 1 — hook-up wire |
 | Power and electronics | $17.30 | 1 — superglue |
-| **Running total** | **$406.28** | **9 lines outstanding** |
+| **Running total** | **$409.10** | **9 lines outstanding** |
 
 Close to final. Nine lines are left: the gantry harness's heat shrink, the
 small heat shrink on the pump's solder joints, 18 AWG wire and ferruled lead, the sensor cables' heat shrink, the LED strip's
 hook-up wire, the superglue for the Wagos, the gantry face's googly eyes, and the two screws that hold the cable chain's end bracket to the bottom board. They are short
 lengths of wire and tubing, a dab of glue, two stick-on eyes and two screws, so a finished prototype comes to a little over
-**$406**.
+**$409**.
 
 Two lines carry no cost on purpose. The reservoir is bring-your-own, and
 there is no bought nozzle — the tube is held by a printed part.
@@ -51,23 +52,26 @@ there is no bought nozzle — the tube is held by a printed part.
 The Maker Kit has add-ons that take one part of the build off the builder's
 hands. Each is priced from the lines below it, plus labour. Printed parts are
 never inside a pack: they are their own add-on, so a builder who can print
-still gets every pack. The rest of the motion parts, the rail, belt,
-pulleys, tensioner, T nuts and cable chain ($76.00), need no work before the
-gantry is built, so they are in no pack. Counting each line once, the
+still gets every pack. The rest of the motion parts need no work before the
+gantry is built, so they are in no pack. The belt, pulleys, tensioner and T
+nuts ($16.00) ship in the Maker Kit's hardware kit. The rail ($50.00) and the
+cable chain ($10.00) the builder buys: the rail from VXB.com or a local store,
+the chain from Amazon. Counting each line once, the
 add-ons, those motion parts and the Maker Kit come to the whole planter except
-the shelf and the reservoir: **$326.28** of parts.
+the shelf and the reservoir: **$329.10** of parts.
 
 | Add-on | Lines it takes | Parts cost | Work done for the builder |
 |---|---|---|---|
-| Printed Parts | filament, the 38 heat-set inserts | $21.69 | printing, fitting the inserts |
+| Printed Parts | filament, the 47 heat-set inserts (9 of them for the insert test block) | $23.91 | printing, fitting the inserts |
 | Sensor Pack | all of *Sensing* | $61.10 + heat shrink | address pads soldered, cables made up and sealed |
-| Gantry Pack | everything on the right-hand gantry end: motor, limit switch, pump, the pump and wiring harness lines in *Motion and control*, the 1 A fuse, the flyback diode, tubing | $51.90 + harness and pump heat shrink, 18 AWG wire, ferruled lead | pump leads soldered and sealed, pump harness built and its diode checked, home switch rewired and checked, motor, switch and pump leads made up into one labeled harness |
+| Gantry Pack | everything on the right-hand gantry end: motor, limit switch, pump, the pump and wiring harness lines in *Motion and control*, the 1 A fuse, the flyback diode and its 2 Wagos, tubing | $52.10 + harness and pump heat shrink, 18 AWG wire, ferruled lead | pump leads soldered and sealed, pump harness built and its diode checked, home switch rewired and checked, motor, switch and pump leads made up into one labeled harness |
 | Light Pack | all of *Lighting*, the 2 A fuse, the 22 AWG data and ground wires | $11.60 + hook-up wire | cable soldered to the strip and sealed |
-| Brain Box | SKR Pico, Pi, microSD, power supply, DC jack, 5 A fuse, 14 AWG wire, the 3 Wagos | $94.90 | Pico flashed, SD card set up, busbar wired |
+| Brain Box | SKR Pico, Pi, microSD, power supply, DC jack, 5 A fuse, 14 AWG wire, the 3 Wagos, the pump's red and black lever nuts | $95.30 | Pico flashed, SD card set up, busbar wired |
 
-The Maker Kit's own hardware ($21.63) is the same whichever add-ons are
-bought. Three of its lines also come fitted in an add-on: the inserts in
-Printed Parts, the diode in the Gantry Pack and the Wagos in the Brain Box. With
+The Maker Kit's own hardware ($40.45, with the belt drive and T nuts) is the
+same whichever add-ons are bought. Three of its lines also come fitted in an add-on: the inserts in
+Printed Parts, the diode and the pump's 2 Wagos in the Gantry Pack, and the
+box's 3 Wagos in the Brain Box. With
 those, the loose ones in the kit are spares. Only the screws and the M5
 shoulder bolts ($9.09) are in no add-on.
 
@@ -76,22 +80,22 @@ shoulder bolts ($9.09) are in no add-on.
 | Item | Qty | Unit | Line total | Source | Notes |
 |---|---|---|---|---|---|
 | IKEA VITTSJÖ frame | 1 | $80.00 | $80.00 | IKEA | as-is; includes both shelves |
-| 2020 aluminium extrusion rail, 1000 mm | 1 | $50.00 | $50.00 | VBX.com | comes with the gantry plate. 890 mm usable travel |
-| T nuts | 4 | $0.50 | $2.00 | Herman | M5; one on top of and one under the rail at each end, for the gantry covers' screws |
-| GT2 belt | 1 | $4.00 | $4.00 | Herman | roughly twice the rail plus pulley wrap, so about 2.1 m |
-| GT2 drive pulley | 1 | $2.00 | $2.00 | Herman | motor end |
-| GT2 idler pulley | 3 | $2.00 | $6.00 | Herman | ride on the shoulder bolts in the gantry holder fronts |
+| 2020 aluminium extrusion rail, 1000 mm | 1 | $50.00 | $50.00 | VXB.com or local | comes with the gantry plate. 890 mm usable travel |
+| T nuts | 4 | $0.50 | $2.00 | Maker | M5; one on top of and one under the rail at each end, for the gantry covers' screws |
+| GT2 belt | 1 | $4.00 | $4.00 | Maker | roughly twice the rail plus pulley wrap, so about 2.1 m |
+| GT2 drive pulley | 1 | $2.00 | $2.00 | Maker | motor end |
+| GT2 idler pulley | 3 | $2.00 | $6.00 | Maker | ride on the shoulder bolts in the gantry holder fronts |
 | NEMA 17 stepper motor, 42 × 23 mm, with its cable | 1 | $11.00 | $11.00 | Amazon | right-hand gantry holder |
-| Belt tensioner block | 1 | $2.00 | $2.00 | Herman |  |
+| Belt tensioner block | 1 | $2.00 | $2.00 | Maker |  |
 | Googly eyes, 18 mm | 2 | TBD | TBD | Maker | stick into the two round 18.2 mm recesses on the gantry face |
 
 ## Printed parts
 
 Weights, heat-set inserts, screws and their costs are tracked in
-**[PRINTED_PARTS.md](PRINTED_PARTS.md)** — 15 parts at 1,021 g, plus $19.63 of
-fasteners across 111 pieces. Covers the gantry holders and covers, the V-slot
+**[PRINTED_PARTS.md](PRINTED_PARTS.md)** — 16 parts at 1,021 g, plus $22.45 of
+fasteners across 122 pieces. Covers the gantry holders and covers, the V-slot
 adapter, the gantry face, the electronics holder, and the STEMMA QT sub
-hubs. The cable chain is bought, with its own end brackets, under the watering
+hubs, plus an insert test block to practise setting inserts on. The cable chain is bought, with its own end brackets, under the watering
 system.
 
 ## Motion and control
@@ -102,7 +106,7 @@ system.
 | Heat shrink, 3/4", 3:1 | 20 in | TBD | TBD | Herman | the gantry harness: motor, home switch and pump leads in one run |
 | Heat shrink, small | 2 pieces | TBD | TBD | Herman | the pump's two solder joints, where its leads meet its terminals |
 | Wire, 18 AWG | 30 in | TBD | TBD | Herman | the pump run |
-| Lever nuts | 2 | $0.20 | $0.40 | Herman | pump harness: the diode and the pump leads meet in them, beside the pump |
+| Lever nuts, red and black | 2 | $0.20 | $0.40 | Herman | inside the electronics box, on the leads from the SKR Pico's HB terminal: the pump's red and black leads plug in here |
 | Ferruled lead, 18 AWG | 4 in | TBD | TBD | Herman | pump to SKR Pico harness, into the HB screw terminal |
 | Mechanical limit switch, X homing | 1 | $3.00 | $3.00 | Herman | wired normally-closed |
 
@@ -240,19 +244,21 @@ shifter is needed.
 | 1N5822 flyback diode, 3 A Schottky | 1 | $2.00 | $2.00 | Maker | **required**, see [POWER_SYSTEM.md](POWER_SYSTEM.md) |
 | Wire, 14 AWG | 12 in | $1.00 | $1.00 | Herman | charger to busbar, busbar to SKR |
 | Wire, 22 AWG | 2 | $0.25 | $0.50 | Herman | LED data and ground reference |
-| Superglue | a few drops | TBD | TBD |  | holds the three Wagos down in the main electronics rear |
+| Superglue | a few drops | TBD | TBD |  | holds the three Wagos down in the main electronics rear, and the pump's two in the right gantry holder rear |
 
 **The busbar is the Wago connectors**, not a separate part — a 3-slot 221 for
 +12V and a 5-slot for ground, at the main electronics rear, are the
 distribution point that every "busbar" in [POWER_SYSTEM.md](POWER_SYSTEM.md)
 refers to. A second 3-slot beside them joins the LED strip's grounds. All
 three are counted in [PRINTED_PARTS.md](PRINTED_PARTS.md), so there
-is no line for them here.
+is no line for them here. So are the pump's two.
 
-**The harnesses use a different lever nut**, not Wagos, at $0.20 each: two in
-the pump harness (Motion) and three in the LED harness (Lighting). The pump's
+**The pump's + and − blocks are 3-slot Wagos**, superglued into the 20 × 20 mm
+recesses carved + and − in the right gantry holder rear. The box uses a
+cheaper lever nut where the modules plug in, at $0.20 each: a red and black
+pair for the pump (Motion) and three for the LED strip (Lighting). The pump's
 own short leads are soldered to its terminals and sealed in small heat
-shrink; those leads and the diode meet in the pump pair, so the diode is never
+shrink; those leads and the diode meet in the pump's Wagos, so the diode is never
 soldered and stays easy to inspect; see [deploy/README.md](deploy/README.md).
 
 **See [POWER_SYSTEM.md](POWER_SYSTEM.md) for full electrical specifications.**

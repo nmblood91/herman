@@ -17,9 +17,9 @@ All inserts are **Initeq** brass heat-set inserts.
 
 | Insert | Thread | Length | Outer Ø | Hole Ø | Hole depth | Per planter |
 |---|---|---|---|---|---|---|
-| M3 long | M3 × 0.5 | TBD | TBD | 5.2\* | TBD | 6 |
-| M4 long | M4 × 0.7 | TBD | TBD | 5.8\* | TBD | 28 |
-| M5 short | M5 × 0.8 | TBD | TBD | 7.8 | TBD | 4 |
+| M3 long | M3 × 0.5 | TBD | TBD | 5.2\* | 6.4\* | 9 |
+| M4 long | M4 × 0.7 | TBD | TBD | 5.8\* | 8\* | 31 |
+| M5 short | M5 × 0.8 | TBD | TBD | 7.8 | 7\* | 7 |
 
 - **Length** and **outer Ø** are measured on the insert, at its widest point.
 - **Hole Ø** is the diameter to model. Use Initeq's recommendation where they
@@ -27,6 +27,10 @@ All inserts are **Initeq** brass heat-set inserts.
 - **Hole depth** must be at least the insert length plus about 1 mm, so melted
   plastic has somewhere to go. It must also be deeper than the screw reaches
   past the part it clamps (see *Screw length* below).
+- **Testing the hole Ø:** `insert test block.sc` has three holes per insert
+  at different diameters (M3 5.5 / 5.6 / 5.7, M4 6.1 / 6.2 / 6.3, M5 7.8 ×3),
+  each at the depth above. Its parameters are `m3_test_d1`–`m5_test_d3`, with
+  the same `_depth` names as the parts.
 - **Per planter** comes from the fastener totals in
   [PRINTED_PARTS.md](PRINTED_PARTS.md). Re-total it there, not here.
 
@@ -47,7 +51,10 @@ head in the counterbore.
 
 Two sets of screws in the build don't go into inserts and aren't covered here: the
 motor's four M3s go into the motor's own threads, and the gantry covers' M5s
-go into M5 T-nuts in the V-slot rail through a 5.5 mm hole.
+go into M5 T-nuts in the V-slot rail through a 5.5 mm hole in the cover.
+On the right side they also pass through the right gantry holder front's two
+rail fins, which hold the end of the rail. Those fin holes are Ø5.2
+(`fin_hole_d` in `gantry right.sc`).
 
 ## Screw length
 

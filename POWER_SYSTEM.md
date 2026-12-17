@@ -160,7 +160,7 @@ Wago, another 3-slot, sits beside them and joins the LED strip's grounds;
 see *LED Strip Wiring*.
 
 Lever connectors rather than a solder busbar or a screw block, for the same
-reason the flyback diode sits in lever nuts rather than being soldered across
+reason the flyback diode sits in two Wagos rather than being soldered across
 the pump terminals: the joints have to open for service without a soldering
 iron.
 
