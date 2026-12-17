@@ -26,22 +26,21 @@ builder buys no filament.
 
 | Section | Priced so far | Lines still to price |
 |---|---|---|
-| Core structure | $157.07 | 1 — googly eyes |
+| Core structure | $157.09 | complete |
 | Printed parts — filament | $12.25 | complete — 1,021 g at $12 per kg |
 | Printed parts — fasteners and inserts | $21.85 | complete — $19.63 in PRINTED_PARTS.md, plus $2.22 of spare inserts for the insert test block |
-| Motion and control | $43.40 | 4 — harness heat shrink, pump heat shrink, 18 AWG wire, ferruled lead |
+| Motion and control | $47.65 | 2 — harness heat shrink, pump heat shrink |
 | Compute and monitoring | $40.00 | complete |
 | Sensing | $61.10 | 1 — heat shrink |
 | Watering system | $45.16 | complete |
-| Lighting | $10.60 | 1 — hook-up wire |
+| Lighting | $13.60 | complete |
 | Power and electronics | $17.30 | complete |
-| **Running total** | **$408.73** | **7 lines outstanding** |
+| **Running total** | **$416.00** | **3 lines outstanding** |
 
-Close to final. Seven lines are left: the gantry harness's heat shrink, the
-small heat shrink on the pump's solder joints, 18 AWG wire and ferruled lead, the sensor cables' heat shrink, the LED strip's
-hook-up wire, and the gantry face's googly eyes. They are short
-lengths of wire and tubing and two stick-on eyes, so a finished prototype comes to a little over
-**$408**.
+Close to final. Three lines are left, all heat shrink: the gantry harness's,
+the small pieces on the pump's solder joints, and the sensor cables'. They are
+short lengths of tubing, so a finished prototype comes to a little over
+**$416**.
 
 Two lines carry no cost on purpose: the reservoir and the superglue are the
 builder's own. And there is no bought nozzle — the tube is held by a printed part.
@@ -54,18 +53,18 @@ never inside a pack: they are their own add-on, so a builder who can print
 still gets every pack. The rest of the motion parts, the rail, belt,
 pulleys, tensioner, T nuts and cable chain, need no work before the gantry is
 built, so they are in no pack. Counting each line once, the shopping list
-($248.00), the hardware kit ($68.48) and the filament ($12.25) come to the
-whole planter except the shelf and the reservoir: **$328.73** of parts.
+($248.00), the hardware kit ($75.75) and the filament ($12.25) come to the
+whole planter except the shelf and the reservoir: **$336.00** of parts.
 
 | Add-on | Lines it takes | Parts cost | Work done for the builder |
 |---|---|---|---|
 | Printed Parts Pack | filament, the 38 heat-set inserts | $21.69 | printing, fitting the inserts |
 | Sensor Pack | the 4 sensors and their 200 mm cables, the 2 side hubs and their 500 mm cables, the heat shrink | $56.00 + heat shrink | address pads soldered, cables made up and sealed |
-| Gantry Pack | everything on the right-hand gantry end: motor, limit switch, pump, the pump and wiring harness lines in *Motion and control*, the 1 A fuse, the flyback diode, tubing | $51.90 + harness and pump heat shrink, 18 AWG wire, ferruled lead | pump leads soldered and sealed, pump harness built and its diode checked, home switch rewired and checked, motor, switch and pump leads made up into one labeled harness |
-| Light Pack | the LED strip and its hook-up wire | $10.00 + hook-up wire | cable soldered to the strip and sealed |
+| Gantry Pack | everything on the right-hand gantry end: motor, limit switch, pump, the pump and wiring harness lines in *Motion and control*, the 1 A fuse, the flyback diode, tubing | $56.15 + harness and pump heat shrink | pump leads soldered and sealed, pump harness built and its diode checked, home switch rewired and checked, motor, switch and pump leads made up into one labeled harness |
+| Light Pack | the LED strip and its hook-up wire | $13.00 | cable soldered to the strip and sealed |
 | Boards Pack | SKR Pico, Pi, microSD, power supply, DC jack, 5 A fuse, 14 AWG wire, the 3 Wagos, the branch hub, the QT to Dupont cable and its 5-pin housing, and the LED harness: the 2 A fuse, the 22 AWG wires and the 3 lever nuts | $101.60 | the whole electronics box: Pico flashed, SD card set up, the board's screw terminals wired, busbar wired, the sensor hub's cable made up, the LED harness made up |
 
-The hardware kit ($68.48, plus the lines still to price) is the same
+The hardware kit ($75.75, plus the heat shrink still to price) is the same
 whichever add-ons are bought. A pack brings its own copies of the hardware-kit
 lines it uses, already made up: the inserts in the Printed Parts Pack, the
 pump harness and fuse in the Gantry Pack, the sensor cables in the Sensor
@@ -76,8 +75,8 @@ pack, the matching loose parts in the kit are spares.
 
 Every Maker Kit ships a **hardware kit**: the small, hard-to-find parts, so a
 builder never buys a pack of a hundred to use two. It is every `Maker` line
-in this file and in [PRINTED_PARTS.md](PRINTED_PARTS.md): **$68.48**, plus the
-lines still to price.
+in this file and in [PRINTED_PARTS.md](PRINTED_PARTS.md): **$75.75**, plus the
+heat shrink still to price.
 
 - **Fasteners:** 38 heat-set inserts (28 M4 long, 6 M3 long, 4 M5 short), plus
   9 spares for the insert test block, 3 of each size · M4×12 socket cap ×20
@@ -113,7 +112,7 @@ motor, pump, LED strip), and the builder's own tools, superglue included.
 | NEMA 17 stepper motor, 42 × 23 mm, with its cable | 1 | $11.00 | $11.00 | Amazon | right-hand gantry holder |
 | Belt tensioner block | 1 | $2.00 | $2.00 | Maker | aluminium, 40 × 10 × 5 mm; clamps the belt |
 | M4×12 socket cap, belt clamp bolt | 1 | $0.07 | $0.07 | Maker | holds the belt in the tensioner block |
-| Googly eyes, 18 mm | 2 | TBD | TBD | Maker | stick into the two round 18.2 mm recesses on the gantry face |
+| Googly eyes, 18 mm | 2 | $0.01 | $0.02 | Maker | stick into the two round 18.2 mm recesses on the gantry face |
 
 ## Printed parts
 
@@ -142,9 +141,9 @@ practice print, so a first-timer can ruin a few before the real parts:
 | BTT SKR Pico | 1 | $40.00 | $40.00 | BIQU or Alibaba | TMC2209 drivers are **embedded**; often cheaper on Alibaba. Comes with the 5-wire cable to the Pi |
 | Heat shrink, 3/4", 3:1 | 20 in | TBD | TBD | Maker | the gantry harness: motor, home switch and pump leads in one run |
 | Heat shrink, small | 2 pieces | TBD | TBD | Maker | the pump's two solder joints, where its leads meet its terminals |
-| Wire, 18 AWG | 30 in | TBD | TBD | Maker | the pump run |
+| Wire, 18 AWG | 30 in | $1.50/ft | $3.75 | Maker | the pump run |
 | Lever nuts | 2 | $0.20 | $0.40 | Maker | pump harness: the diode and the pump leads meet in them, beside the pump |
-| Ferruled lead, 18 AWG | 4 in | TBD | TBD | Maker | pump to SKR Pico harness, into the HB screw terminal |
+| Ferruled lead, 18 AWG | 4 in | $1.50/ft | $0.50 | Maker | pump to SKR Pico harness, into the HB screw terminal; the ferrules aren't priced separately |
 | Mechanical limit switch, X homing | 1 | $3.00 | $3.00 | Maker | wired normally-closed |
 
 The limit switch is wired normally-closed. Printer endstop modules are usually
@@ -254,7 +253,7 @@ and what goes wrong if it is inverted.
 | Item | Qty | Unit | Line total | Source | Notes |
 |---|---|---|---|---|---|
 | Addressable LED strip, WS2811 12 V, 1 m at 60 LEDs/m | 1 | $10.00 | $10.00 | Amazon, or in the Light Pack | 3 LEDs per pixel — see note |
-| Hook-up wire, 3-conductor, 20 AWG | about 24 in | TBD | TBD | Maker | power and data out to the strip |
+| Hook-up wire, 3-conductor, 20 AWG | about 24 in | $1.50/ft | $3.00 | Maker | power and data out to the strip |
 | Lever nuts | 3 | $0.20 | $0.60 | Maker | LED harness, inside the electronics box: where the strip's cable meets the box wiring |
 
 Buy it at **60 LEDs per meter**, and use 1 m of it: the length of the table.
