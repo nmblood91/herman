@@ -9,15 +9,15 @@ with a `TBD` unit price has a `TBD` line total, and any section containing one
 cannot be subtotalled yet.
 
 **Source** says where a line comes from. `Maker` means it ships in the
-Maker Kit's hardware kit. `Herman` means we make it up or supply it
-ourselves. `BYO` is what the builder already has. Any other name is the store
+Maker Kit's hardware kit (see *Hardware kit* below). `BYO` is what the
+builder already has, tools included. Any other name is the store
 it is bought from, and blank means the store is still to be filled in. `TBD`
 means it is not decided yet whether the kit includes it. The website's *Buy
 parts* step lists every line the builder buys, with its store, from
-`herman-web/src/data/shopping.ts`, so change both together. The Pre-Wired Kit ships everything except the shelf and the
+`herman-web/src/data/shopping.ts`, so change both together. The Ready Kit ships everything except the shelf and the
 reservoir.
 
-**Printed Parts** is an add-on to the Maker Kit: every printed part, printed
+The **Printed Parts Pack** is an add-on to the Maker Kit: every printed part, printed
 by us with its heat-set inserts already pressed in. A Maker Kit with it ships
 the same lines, but the inserts arrive in the parts instead of loose, and the
 builder buys no filament.
@@ -26,25 +26,25 @@ builder buys no filament.
 
 | Section | Priced so far | Lines still to price |
 |---|---|---|
-| Core structure | $157.00 | 1 — googly eyes |
+| Core structure | $157.07 | 1 — googly eyes |
 | Printed parts — filament | $12.25 | complete — 1,021 g at $12 per kg |
-| Printed parts — fasteners and inserts | $19.63 | complete |
+| Printed parts — fasteners and inserts | $21.85 | complete — $19.63 in PRINTED_PARTS.md, plus $2.22 of spare inserts for the insert test block |
 | Motion and control | $43.40 | 4 — harness heat shrink, pump heat shrink, 18 AWG wire, ferruled lead |
 | Compute and monitoring | $40.00 | complete |
 | Sensing | $61.10 | 1 — heat shrink |
-| Watering system | $45.00 | 1 — chain bracket screws |
+| Watering system | $45.16 | complete |
 | Lighting | $10.60 | 1 — hook-up wire |
-| Power and electronics | $17.30 | 1 — superglue |
-| **Running total** | **$406.28** | **9 lines outstanding** |
+| Power and electronics | $17.30 | complete |
+| **Running total** | **$408.73** | **7 lines outstanding** |
 
-Close to final. Nine lines are left: the gantry harness's heat shrink, the
+Close to final. Seven lines are left: the gantry harness's heat shrink, the
 small heat shrink on the pump's solder joints, 18 AWG wire and ferruled lead, the sensor cables' heat shrink, the LED strip's
-hook-up wire, the superglue for the Wagos, the gantry face's googly eyes, and the two screws that hold the cable chain's end bracket to the bottom board. They are short
-lengths of wire and tubing, a dab of glue, two stick-on eyes and two screws, so a finished prototype comes to a little over
-**$406**.
+hook-up wire, and the gantry face's googly eyes. They are short
+lengths of wire and tubing and two stick-on eyes, so a finished prototype comes to a little over
+**$408**.
 
-Two lines carry no cost on purpose. The reservoir is bring-your-own, and
-there is no bought nozzle — the tube is held by a printed part.
+Two lines carry no cost on purpose: the reservoir and the superglue are the
+builder's own. And there is no bought nozzle — the tube is held by a printed part.
 
 ## Add-on packs
 
@@ -52,24 +52,53 @@ The Maker Kit has add-ons that take one part of the build off the builder's
 hands. Each is priced from the lines below it, plus labour. Printed parts are
 never inside a pack: they are their own add-on, so a builder who can print
 still gets every pack. The rest of the motion parts, the rail, belt,
-pulleys, tensioner, T nuts and cable chain ($76.00), need no work before the
-gantry is built, so they are in no pack. Counting each line once, the
-add-ons, those motion parts and the Maker Kit come to the whole planter except
-the shelf and the reservoir: **$326.28** of parts.
+pulleys, tensioner, T nuts and cable chain, need no work before the gantry is
+built, so they are in no pack. Counting each line once, the shopping list
+($248.00), the hardware kit ($68.48) and the filament ($12.25) come to the
+whole planter except the shelf and the reservoir: **$328.73** of parts.
 
 | Add-on | Lines it takes | Parts cost | Work done for the builder |
 |---|---|---|---|
-| Printed Parts | filament, the 38 heat-set inserts | $21.69 | printing, fitting the inserts |
-| Sensor Pack | all of *Sensing* | $61.10 + heat shrink | address pads soldered, cables made up and sealed |
+| Printed Parts Pack | filament, the 38 heat-set inserts | $21.69 | printing, fitting the inserts |
+| Sensor Pack | the 4 sensors and their 200 mm cables, the 2 side hubs and their 500 mm cables, the heat shrink | $56.00 + heat shrink | address pads soldered, cables made up and sealed |
 | Gantry Pack | everything on the right-hand gantry end: motor, limit switch, pump, the pump and wiring harness lines in *Motion and control*, the 1 A fuse, the flyback diode, tubing | $51.90 + harness and pump heat shrink, 18 AWG wire, ferruled lead | pump leads soldered and sealed, pump harness built and its diode checked, home switch rewired and checked, motor, switch and pump leads made up into one labeled harness |
-| Light Pack | all of *Lighting*, the 2 A fuse, the 22 AWG data and ground wires | $11.60 + hook-up wire | cable soldered to the strip and sealed |
-| Brain Box | SKR Pico, Pi, microSD, power supply, DC jack, 5 A fuse, 14 AWG wire, the 3 Wagos | $94.90 | Pico flashed, SD card set up, busbar wired |
+| Light Pack | the LED strip and its hook-up wire | $10.00 + hook-up wire | cable soldered to the strip and sealed |
+| Boards Pack | SKR Pico, Pi, microSD, power supply, DC jack, 5 A fuse, 14 AWG wire, the 3 Wagos, the branch hub, the QT to Dupont cable and its 5-pin housing, and the LED harness: the 2 A fuse, the 22 AWG wires and the 3 lever nuts | $101.60 | the whole electronics box: Pico flashed, SD card set up, the board's screw terminals wired, busbar wired, the sensor hub's cable made up, the LED harness made up |
 
-The Maker Kit's own hardware ($21.63) is the same whichever add-ons are
-bought. Three of its lines also come fitted in an add-on: the inserts in
-Printed Parts, the diode in the Gantry Pack and the Wagos in the Brain Box. With
-those, the loose ones in the kit are spares. Only the screws and the M5
-shoulder bolts ($9.09) are in no add-on.
+The hardware kit ($68.48, plus the lines still to price) is the same
+whichever add-ons are bought. A pack brings its own copies of the hardware-kit
+lines it uses, already made up: the inserts in the Printed Parts Pack, the
+pump harness and fuse in the Gantry Pack, the sensor cables in the Sensor
+Pack, the power, sensor hub and LED harness parts in the Boards Pack. With a
+pack, the matching loose parts in the kit are spares.
+
+## Hardware kit
+
+Every Maker Kit ships a **hardware kit**: the small, hard-to-find parts, so a
+builder never buys a pack of a hundred to use two. It is every `Maker` line
+in this file and in [PRINTED_PARTS.md](PRINTED_PARTS.md): **$68.48**, plus the
+lines still to price.
+
+- **Fasteners:** 38 heat-set inserts (28 M4 long, 6 M3 long, 4 M5 short), plus
+  9 spares for the insert test block, 3 of each size · M4×12 socket cap ×20
+  (19 into inserts, 1 belt clamp bolt) · M4×8 ×6 · M5×16 ×6 · M3×10 ×6 ·
+  M3×6 ×4 · M5×10 flat head ×4 · #4 × 3/8" ×24 (22 into printed parts, 2 for the
+  cable chain's end bracket) · M5 shoulder bolts ×3
+- **Motion:** GT2 belt (about 2.1 m), GT2 drive pulley, 3 GT2 idler pulleys,
+  belt tensioner block, 4 M5 T nuts, mechanical limit switch
+- **Electrical:** Wagos (one 5-slot, two 3-slot), 5 lever nuts (2 pump,
+  3 LED), 1N5822 flyback diode, 5 A, 2 A and 1 A fast-blow fuses in inline
+  holders, panel-mount DC jack, wire (14 AWG, 18 AWG, 22 AWG, and 3-conductor
+  20 AWG), 18 AWG ferruled lead, heat shrink (3/4" for the gantry harness,
+  small for the pump joints, and the sensor sizes)
+- **Sensing:** 4 STEMMA to STEMMA QT cables (200 mm), 2 STEMMA QT cables
+  (500 mm), STEMMA QT to Dupont cable, 5-pin Dupont housing
+- **Watering:** tubing and barb fittings
+- **Other:** 2 googly eyes, 18 mm
+
+Not in it: the parts on the website's shopping list, which the builder buys
+(rail, cable chain, SKR Pico, Pi, microSD, power supply, soil sensors, hubs,
+motor, pump, LED strip), and the builder's own tools, superglue included.
 
 ## Core structure
 
@@ -77,12 +106,13 @@ shoulder bolts ($9.09) are in no add-on.
 |---|---|---|---|---|---|
 | IKEA VITTSJÖ frame | 1 | $80.00 | $80.00 | IKEA | as-is; includes both shelves |
 | 2020 aluminium extrusion rail, 1000 mm | 1 | $50.00 | $50.00 | VBX.com | comes with the gantry plate. 890 mm usable travel |
-| T nuts | 4 | $0.50 | $2.00 | Herman | M5; one on top of and one under the rail at each end, for the gantry covers' screws |
-| GT2 belt | 1 | $4.00 | $4.00 | Herman | roughly twice the rail plus pulley wrap, so about 2.1 m |
-| GT2 drive pulley | 1 | $2.00 | $2.00 | Herman | motor end |
-| GT2 idler pulley | 3 | $2.00 | $6.00 | Herman | ride on the shoulder bolts in the gantry holder fronts |
+| T nuts | 4 | $0.50 | $2.00 | Maker | M5; one on top of and one under the rail at each end, for the gantry covers' screws |
+| GT2 belt | 1 | $4.00 | $4.00 | Maker | roughly twice the rail plus pulley wrap, so about 2.1 m |
+| GT2 drive pulley | 1 | $2.00 | $2.00 | Maker | motor end |
+| GT2 idler pulley | 3 | $2.00 | $6.00 | Maker | ride on the shoulder bolts in the gantry holder fronts |
 | NEMA 17 stepper motor, 42 × 23 mm, with its cable | 1 | $11.00 | $11.00 | Amazon | right-hand gantry holder |
-| Belt tensioner block | 1 | $2.00 | $2.00 | Herman |  |
+| Belt tensioner block | 1 | $2.00 | $2.00 | Maker | aluminium, 40 × 10 × 5 mm; clamps the belt |
+| M4×12 socket cap, belt clamp bolt | 1 | $0.07 | $0.07 | Maker | holds the belt in the tensioner block |
 | Googly eyes, 18 mm | 2 | TBD | TBD | Maker | stick into the two round 18.2 mm recesses on the gantry face |
 
 ## Printed parts
@@ -94,17 +124,28 @@ adapter, the gantry face, the electronics holder, and the STEMMA QT sub
 hubs. The cable chain is bought, with its own end brackets, under the watering
 system.
 
+The hardware kit also carries spare inserts for the **insert test block**, a
+practice print, so a first-timer can ruin a few before the real parts:
+
+| Item | Qty | Unit | Line total | Source | Notes |
+|---|---|---|---|---|---|
+| Spare heat-set insert, M4 (long) | 3 | $0.25 | $0.75 | Maker | insert test block |
+| Spare heat-set insert, M3 (long) | 3 | $0.24 | $0.72 | Maker | insert test block |
+| Spare heat-set insert, M5 (short) | 3 | $0.25 | $0.75 | Maker | insert test block |
+
+**$2.22**, on top of PRINTED_PARTS.md's $19.63.
+
 ## Motion and control
 
 | Item | Qty | Unit | Line total | Source | Notes |
 |---|---|---|---|---|---|
 | BTT SKR Pico | 1 | $40.00 | $40.00 | BIQU or Alibaba | TMC2209 drivers are **embedded**; often cheaper on Alibaba. Comes with the 5-wire cable to the Pi |
-| Heat shrink, 3/4", 3:1 | 20 in | TBD | TBD | Herman | the gantry harness: motor, home switch and pump leads in one run |
-| Heat shrink, small | 2 pieces | TBD | TBD | Herman | the pump's two solder joints, where its leads meet its terminals |
-| Wire, 18 AWG | 30 in | TBD | TBD | Herman | the pump run |
-| Lever nuts | 2 | $0.20 | $0.40 | Herman | pump harness: the diode and the pump leads meet in them, beside the pump |
-| Ferruled lead, 18 AWG | 4 in | TBD | TBD | Herman | pump to SKR Pico harness, into the HB screw terminal |
-| Mechanical limit switch, X homing | 1 | $3.00 | $3.00 | Herman | wired normally-closed |
+| Heat shrink, 3/4", 3:1 | 20 in | TBD | TBD | Maker | the gantry harness: motor, home switch and pump leads in one run |
+| Heat shrink, small | 2 pieces | TBD | TBD | Maker | the pump's two solder joints, where its leads meet its terminals |
+| Wire, 18 AWG | 30 in | TBD | TBD | Maker | the pump run |
+| Lever nuts | 2 | $0.20 | $0.40 | Maker | pump harness: the diode and the pump leads meet in them, beside the pump |
+| Ferruled lead, 18 AWG | 4 in | TBD | TBD | Maker | pump to SKR Pico harness, into the HB screw terminal |
+| Mechanical limit switch, X homing | 1 | $3.00 | $3.00 | Maker | wired normally-closed |
 
 The limit switch is wired normally-closed. Printer endstop modules are usually
 sold 3-pin; one wire comes off — see [deploy/README.md](deploy/README.md) for
@@ -167,12 +208,12 @@ latency-sensitive.
 | Item | Qty | Unit | Line total | Source | Notes |
 |---|---|---|---|---|---|
 | Capacitive soil moisture sensor (Adafruit STEMMA) | 4 | $9.00 | $36.00 | Adafruit | [product 4026](https://www.adafruit.com/product/4026); one per plant; its cable is the line below |
-| STEMMA to STEMMA QT cable (JST PH to JST SH), 200 mm | 4 | $2.00 | $8.00 | Herman | [Adafruit product 4424](https://www.adafruit.com/product/4424); each sensor to its sub hub. The sensor's port is the larger JST PH, so a plain QT cable won't fit it |
-| STEMMA QT (Qwiic) to Dupont header cable, 150 mm | 1 | $2.00 | $2.00 | Herman | [Adafruit product 4397](https://www.adafruit.com/product/4397) (out of stock there in December 2026; Adafruit links to it on DigiKey); the branch hub to the Pi's header pins |
-| 5-pin Dupont housing | 1 | $0.10 | $0.10 | Herman | in the hardware kit; the builder is encouraged to move the cable above's four Dupont contacts into it: red, blue, yellow, empty, black, so it goes onto Pi pins 1–9 in one piece |
+| STEMMA to STEMMA QT cable (JST PH to JST SH), 200 mm | 4 | $2.00 | $8.00 | Maker | [Adafruit product 4424](https://www.adafruit.com/product/4424); each sensor to its sub hub. The sensor's port is the larger JST PH, so a plain QT cable won't fit it |
+| STEMMA QT (Qwiic) to Dupont header cable, 150 mm | 1 | $2.00 | $2.00 | Maker | [Adafruit product 4397](https://www.adafruit.com/product/4397) (out of stock there in December 2026; Adafruit links to it on DigiKey); the branch hub to the Pi's header pins |
+| 5-pin Dupont housing | 1 | $0.10 | $0.10 | Maker | in the hardware kit; the builder is encouraged to move the cable above's four Dupont contacts into it: red, blue, yellow, empty, black, so it goes onto Pi pins 1–9 in one piece |
 | STEMMA QT 5-port passive hub | 3 | $3.00 | $9.00 | Adafruit | [product 5625](https://www.adafruit.com/product/5625); two sub hubs over the plants, and a branch hub in the electronics box |
-| STEMMA QT cable, 500 mm, heat-shrunk | 2 | $3.00 | $6.00 | Herman | each sub hub to the branch hub |
-| Heat shrink, 3 sizes | per sensor, ×4 | TBD | TBD | Herman | sizes, lengths and order TBD. Over each sensor's electronics, the cable's connector and the 200 mm cable, leaving a short free end to plug into the sub hub |
+| STEMMA QT cable, 500 mm, heat-shrunk | 2 | $3.00 | $6.00 | Maker | each sub hub to the branch hub |
+| Heat shrink, 3 sizes | per sensor, ×4 | TBD | TBD | Maker | sizes, lengths and order TBD. Over each sensor's electronics, the cable's connector and the 200 mm cable, leaving a short free end to plug into the sub hub |
 
 **Three hubs.** A left and a right sub hub hang over the plants on the front
 rail, feeding two sensors each over 200 mm cables. Each runs 500 mm back to a
@@ -189,9 +230,9 @@ are solder pads on the sensors rather than a purchased part.
 |---|---|---|---|---|---|
 | 12 V peristaltic pump | 1 | $30.00 | $30.00 | Adafruit | [product 1150](https://www.adafruit.com/product/1150); not tapped — mounts on M3 inserts |
 | Reservoir | 1 | BYO | — | BYO | top-loaded; a Nalgene works |
-| Tubing and barb fittings | 1 set | $5.00 | $5.00 | Herman | |
+| Tubing and barb fittings | 1 set | $5.00 | $5.00 | Maker | |
 | Cable chain, S10, 1 m | 1 | $10.00 | $10.00 | Amazon | carries the tube to the carriage. Moving end takes 2 × M4×8 into the V-slot adapter; the chain folds down and lies on the bottom board, and its fixed end's own bracket, which comes with the chain, is screwed to the board. Was printed — see [ROADMAP.md](ROADMAP.md) |
-| Screws, cable chain end bracket to bottom board | 2 | TBD | TBD | TBD | size and length TBD, and the pilot drill to go with them; not bought yet |
+| #4 × 3/8" screw, cable chain end bracket to bottom board | 2 | $0.08 | $0.16 | Maker | the same screw as the printed parts' #4s, into 1/8" pilot holes; the bracket's exact position is still to measure |
 
 **There is no bought nozzle.** The tube dribbles straight out, held by the
 gantry face, which PRINTED_PARTS.md calls the nozzle holder. So the delivery end costs nothing beyond the tube, and
@@ -212,9 +253,9 @@ and what goes wrong if it is inverted.
 
 | Item | Qty | Unit | Line total | Source | Notes |
 |---|---|---|---|---|---|
-| Addressable LED strip, WS2811 12 V, 1 m at 60 LEDs/m | 1 | $10.00 | $10.00 | Amazon, or Herman in the kits | 3 LEDs per pixel — see note |
-| Hook-up wire, 3-conductor, 20 AWG | about 24 in | TBD | TBD | Herman | power and data out to the strip |
-| Lever nuts | 3 | $0.20 | $0.60 | Herman | LED harness, inside the electronics box: where the strip's cable meets the box wiring |
+| Addressable LED strip, WS2811 12 V, 1 m at 60 LEDs/m | 1 | $10.00 | $10.00 | Amazon, or in the Light Pack | 3 LEDs per pixel — see note |
+| Hook-up wire, 3-conductor, 20 AWG | about 24 in | TBD | TBD | Maker | power and data out to the strip |
+| Lever nuts | 3 | $0.20 | $0.60 | Maker | LED harness, inside the electronics box: where the strip's cable meets the box wiring |
 
 Buy it at **60 LEDs per meter**, and use 1 m of it: the length of the table.
 The app works out the pixel count from the strip type on that basis, so a
@@ -233,14 +274,14 @@ shifter is needed.
 | Item | Qty | Unit | Line total | Source | Notes |
 |---|---|---|---|---|---|
 | 12 V power supply, 5 A min (7 A recommended) | 1 | $12.00 | $12.00 | Amazon | the only supply in the build |
-| DC barrel jack, panel-mount, screw-in | 1 | $0.30 | $0.30 | Herman | screws into the 12 mm hole in the electronics box's side wall; size must match the supply's plug |
-| Fuse in an inline holder, 5 A fast-blow | 1 | $0.50 | $0.50 | Herman | charger output into the busbar |
-| Fuse in an inline holder, 1 A fast-blow | 1 | $0.50 | $0.50 | Herman | SKR HB to pump positive |
-| Fuse in an inline holder, 2 A fast-blow | 1 | $0.50 | $0.50 | Herman | busbar to strip +12 V |
+| DC barrel jack, panel-mount, screw-in | 1 | $0.30 | $0.30 | Maker | screws into the 12 mm hole in the electronics box's side wall; size must match the supply's plug |
+| Fuse in an inline holder, 5 A fast-blow | 1 | $0.50 | $0.50 | Maker | charger output into the busbar |
+| Fuse in an inline holder, 1 A fast-blow | 1 | $0.50 | $0.50 | Maker | SKR HB to pump positive |
+| Fuse in an inline holder, 2 A fast-blow | 1 | $0.50 | $0.50 | Maker | busbar to strip +12 V |
 | 1N5822 flyback diode, 3 A Schottky | 1 | $2.00 | $2.00 | Maker | **required**, see [POWER_SYSTEM.md](POWER_SYSTEM.md) |
-| Wire, 14 AWG | 12 in | $1.00 | $1.00 | Herman | charger to busbar, busbar to SKR |
-| Wire, 22 AWG | 2 | $0.25 | $0.50 | Herman | LED data and ground reference |
-| Superglue | a few drops | TBD | TBD |  | holds the three Wagos down in the main electronics rear |
+| Wire, 14 AWG | 12 in | $1.00 | $1.00 | Maker | charger to busbar, busbar to SKR |
+| Wire, 22 AWG | 2 | $0.25 | $0.50 | Maker | LED data and ground reference |
+| Superglue | a few drops | — | — | BYO | a builder's tool: holds the three Wagos down in the main electronics rear, and the pump's two in the right gantry holder |
 
 **The busbar is the Wago connectors**, not a separate part — a 3-slot 221 for
 +12V and a 5-slot for ground, at the main electronics rear, are the
