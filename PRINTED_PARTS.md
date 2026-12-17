@@ -58,6 +58,7 @@ and the moving end into the V-slot adapter's two extra M4 inserts with M4×8. Go
 | STEMMA QT sub hub, fronts (front and back cover) | 2 | 15 g the pair | 0 | 0 | 4 | 0 | 0 | 0 |
 | Camera module mount | 1 | — | — | — | — | — | — | — |
 | Insert test block (practice) | 1 | not weighed | 3 × M3 (long), 3 × M4 (long), 3 × M5 (short) | 0 | 0 | 0 | 0 | 0 |
+| T-nut pick (tool) | 1 | about 1.5 g (1.2 cm³ in the STL, 20 × 20 × 4 mm) | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## Fastener totals
 
@@ -237,11 +238,12 @@ Only the parts with a constraint worth recording.
 
 ## Still to come
 
-- **11 mm wrench.** A printed tool for the DC jack's nut, shipped in the
-  print files so a Maker needs no wrench of their own. Not weighed yet.
+- **DC jack wrench.** A printed tool for the DC jack's nut, shipped in the
+  print files so a Maker needs no wrench of their own. The nut is about
+  13 mm, to be confirmed. Not modelled or weighed yet.
 - **Eccentric nut wrench.** A printed tool for turning the eccentric nuts on
   the V-slot gantry plate's wheels, to set the carriage's grip on the rail.
-  Shipped in the print files like the 11 mm wrench. Size and weight TBD.
+  Shipped in the print files like the DC jack wrench. Size and weight TBD.
 - **Camera module mount.** An optional paid add-on, not part of the base build.
   It takes the standard 15-pin CSI ribbon, which the Pi 3 A+ and every
   development board share — the narrow 22-pin connector on the Pi Zero 2 W is
