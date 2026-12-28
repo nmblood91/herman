@@ -58,7 +58,16 @@ What we want instead:
 
 ### Getting onto the customer's WiFi
 
-Also not near-term, and also recorded so the constraints are not rediscovered.
+**Decided 2026-12-27: the setup hotspot (the access point path below) is how a
+Ready Kit or Boards Pack joins the customer's WiFi, and it has to work before
+either ships.** With no working WiFi, the unit broadcasts a password-protected
+`Herman-Setup-…` network, with the password on a card in the box; the setup page
+is built around typing the SSID, opens as a captive portal, and ends by
+showing the unit's IP address. It comes back on its own when the saved network
+can't be reached, which makes it the recovery path too. Preloading credentials
+at checkout and having the customer reflash the card were ruled out. BLE from a
+phone app stays the later upgrade. The guide's "Connect to Wi-Fi" step
+(herman-web) is written around this. The constraints below still apply.
 
 A shipped unit is headless, has no Ethernet and has one USB port with the SKR
 in it. There is no fallback: if it cannot reach WiFi, there is no way in short
